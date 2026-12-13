@@ -34,7 +34,7 @@ Know these four things first. The first three are MuleSoft's rules:
 - **A Console appender is not enough.** The console is off by default in CloudHub 2.0, so a change that you make only there may not appear in Runtime Manager. Use an appender that sends the log to your tool.
 - **The appender has to be asynchronous,** and one that writes to a file is removed by the platform.
 - **MuleSoft Support does not help** with a logging configuration of your own.
-- **Keep the event as plain JSON.** The pattern in MuleSoft's example puts the date and the level before the message. Use `%m%n` alone if your tool has to read the fields.
+- **Keep the event as plain JSON.** The pattern in MuleSoft's example puts the date and the level before the message. Use `%m%n` alone if your tool has to read the fields. The connector puts nothing in the thread context of Log4j, so the line has every field once.
 
 Do not put `additivity="false"` on `tenavu.logger`. In our test, that took every event out of Runtime Manager.
 

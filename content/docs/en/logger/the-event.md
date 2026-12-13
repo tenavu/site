@@ -11,7 +11,7 @@ One line of JSON. The names come from [OpenTelemetry](https://opentelemetry.io/d
 | `tenavu.correlation_id` | the id of the request |
 | `tenavu.business.key` | the [order or record](follow-a-record.md), when you gave one |
 | `tenavu.flow.name` | the flow |
-| `trace_id`, `span_id` | the trace, when Mule puts one in its log. [What a trace is](send-the-events.md#and-the-traces) |
+| `trace_id`, `span_id` | the trace, when Mule gives one to the step. In our tests, that was with Mule 4.11 and its OpenTelemetry export on. [What a trace is](send-the-events.md#and-the-traces) |
 | `tenavu.masked_fields` | what was hidden |
 
 A field with no value is left out.
@@ -22,22 +22,24 @@ A field with no value is left out.
 
 | Trace point | Adds |
 |---|---|
-| `server.start` | the method, the route, the client and the size of the request |
-| `server.end` | the status, the time, the outcome and the summary |
-| `consumer.start`, `consumer.end` | the same idea, for a message or a schedule |
-| `client.start`, `client.end` | the system you called, the time, and how it ended |
+| `server.start` | the method, the route, the client and the size of the request: `http.request.method`, `http.route`, `tenavu.client.id`, `http.request.body.size` |
+| `server.end` | the status, the time, the outcome and the summary: `http.response.status_code`, `tenavu.duration_ms`, `tenavu.outcome`, `tenavu.outcome_category`, `tenavu.summary` |
+| `consumer.start`, `consumer.end` | the same idea, for a message or a schedule. The start says what started the flow, in `tenavu.trigger`. The end has no status |
+| `client.start`, `client.end` | the system you called, the time, and how it ended: `server.service.name`, `tenavu.connector`, `tenavu.duration_ms`, `error.type`. [More for each connector](outbound-calls.md#what-each-connector-gives) |
 | `producer.send` | a message that was sent |
-| `error` | the type, the message, and the place in the flow |
+| `error` | the type, the message, and the place in the flow: `error.type`, `exception.message`, `code.file.path`, `code.line.number`, `tenavu.component.path` |
 | `internal` | nothing: it is a step of your own |
 
 ## Fields that you fill
+
+The ones that you use most. [Operations](operations.md#log) has them all, with their rules.
 
 | In the step | In the event |
 |---|---|
 | `message` | `body` |
 | `eventName` | `otel.event.name`, a fixed name to search for |
 | `processStage` | `tenavu.process.stage`, the step of the business |
-| `outcome` | `tenavu.outcome`, such as `payment_declined` |
+| `outcome` | `tenavu.outcome`, such as `payment_declined`. With none, [the end decides](operations.md#how-an-end-is-decided) |
 | `content` | `tenavu.content`, masked |
 | `attributes` | fields of your own, with dots in the name |
 
@@ -49,13 +51,17 @@ The example adds the amount and the branch of a payment with `attributes`:
 
 {{event-error}}
 
-The address in the message is hidden. A database error and a SOAP fault have no message here, because it can repeat your data. `tenavu.upstream.body` is what the other system answered, also masked. The `tenavu.problem.` fields are what the client got, when [tenavu-errors](../errors/with-logger.md) answers.
+The address in the message is hidden. A database error and a SOAP fault have no message here, because it can repeat your data. The same goes for a `scatter-gather` with one of them inside. The message of an error is cut at 500 characters. `tenavu.upstream.body` is what the other system answered, also masked. The `tenavu.problem.` fields are what the client got, when [tenavu-errors](../errors/with-logger.md) answers.
 
 ## The summary
 
 The end of a flow says which steps it passed, which calls it made, and where it failed:
 
 {{event-end}}
+
+- **It needs the start.** The time and the summary come from the `server.start` or the `consumer.start`. Write it in the flow that has the source, or use [the automatic events](automatic-events.md).
+- **It needs the `error` event.** When your handler ends the error with `on-error-continue`, the summary has the failure only if the handler logged it.
+- **It lists at most** 20 steps and 20 calls, and says how many it left out. A call that nobody logged is not there.
 
 ## Size
 

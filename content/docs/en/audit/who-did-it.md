@@ -18,6 +18,8 @@ Keep the client in a variable, right after the listener:
 
 Then pass it in each step, with `clientId="#[vars.clientId]"`. After a call to another system, the attributes of the message are the ones of that answer. Without the variable, the line could say `anonymous`, or the name of somebody else.
 
+There is another way: give the call a `target`. Then its answer goes to a variable, and the attributes are still the ones of the request.
+
 ## When the action ends in another flow
 
 A message on a queue does not bring the header with it. The example sends the client in the properties of the message:

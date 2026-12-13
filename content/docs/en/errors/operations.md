@@ -58,7 +58,7 @@ Finds the parts of a Salesforce composite response that failed. See [how to use 
 | `causesOmitted` | number | how many more failed |
 | `failedStatuses` | list of numbers | the status of every part that failed |
 
-Each cause has `type`, `title`, `status`, `detail` and `origin`, and `code` when your row has one. It also has Salesforce's `referenceId`, and its `errorCode` as `upstreamCode`, when they are there.
+Each cause has `type`, `title`, `status`, `detail` and `origin`, and `code` when your row has one. It also has Salesforce's `referenceId`, and its `errorCode` as `upstreamCode`. An `errorCode` with anything but letters, digits and `_`, or with more than 80 characters, is left out.
 
 **Errors**
 

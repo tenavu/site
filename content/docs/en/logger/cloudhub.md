@@ -34,9 +34,14 @@ Each kind of event has its own logger. You change its level in Runtime Manager, 
 |---|---|
 | Requests that arrive, and their end | `tenavu.logger.server` |
 | Calls to other systems over HTTP | `tenavu.logger.client.http` |
-| Messages read from a queue | `tenavu.logger.consumer` |
+| Calls of another connector | `tenavu.logger.client.` and its name, such as `db` |
+| Messages read from a queue, and flows started by a schedule or a file | `tenavu.logger.consumer` |
+| Messages sent to a queue | `tenavu.logger.producer.` and the connector, such as `jms` |
+| Steps of your own | `tenavu.logger.internal` |
 | Errors | `tenavu.logger.error` |
 | All of them | `tenavu.logger` |
+
+The level of `tenavu.logger` is for all, and the one of a more exact name wins. You can also give some events [a logger of your own](operations.md#a-logger-of-your-own).
 
 CloudHub restarts the application when you apply it. You do not need a new version of the application.
 
@@ -44,7 +49,7 @@ Change the level there, and not in your `log4j2.xml`: [MuleSoft says](https://do
 
 ## Keep the events in the CloudHub log
 
-If you have your own `log4j2.xml`, never put `additivity="false"` on `tenavu.logger`. In our test on CloudHub, an own console appender with that setting lost every event, with no error.
+If you have your own `log4j2.xml`, never put `additivity="false"` on `tenavu.logger`, or on a logger under it. In our test on CloudHub, an own console appender with that setting lost every event, with no error.
 
 Is the log empty? Check that the application still forwards its logs to Anypoint Platform: [Disable or Enable Logging](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#disable-or-enable-logging). It does by default.
 

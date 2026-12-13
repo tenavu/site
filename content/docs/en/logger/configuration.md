@@ -1,6 +1,6 @@
 # Configuration
 
-A wrong value stops the deployment, and the message names the property. A wrong value in the global element shows up at the first event, as a warning in the log.
+A wrong value stops the deployment, and the message names the property. A wrong value in the global element shows up at the first event, as a warning in the log, and no event is written. An empty `environmentName` does the same. These fields take a text or a property, and not an expression.
 
 ## The global element
 
@@ -43,9 +43,9 @@ Every field is optional when its property is set. If you fill both with differen
 | Property | Default | What it does |
 |---|---|---|
 | `tenavu.policy.mode` | `default` | With `strict`, only the fields of `allow` can be read |
-| `tenavu.policy.hash_key` | None | The key of `hash`. A secret |
+| `tenavu.policy.hash_key` | None | The key of `hash`. A secret. It can also come from MuleSoft's Secure Configuration Properties module, as `secure::tenavu.policy.hash_key`. We did not test that |
 | `tenavu.payload.enabled` | `false` | Lets a `DEBUG` event have the payload |
-| `tenavu.log.headers` | `content-type`, `accept`, `user-agent`, `x-correlation-id` | The headers that a `DEBUG` event has |
+| `tenavu.log.headers` | `content-type`, `accept`, `user-agent`, `x-correlation-id` | The headers that a `DEBUG` event has. Your list replaces this one. One that is always protected, such as `authorization`, is never written |
 
 ## One request in detail
 

@@ -11,6 +11,9 @@
 - um segredo com um nome que não está na lista, como `newPassword` ou `authToken`
 - um texto livre com um dado pessoal sem formato conhecido
 - um número de cartão ao lado de outros dígitos, ou dividido de um jeito incomum
+- um parâmetro da query string, em `DEBUG`, com um nome que só a sua política esconde
+- a mensagem de um erro que você copiou para outro, com `raise-error`
+- a mensagem de um erro de arquivo, quando ela diz o caminho
 - o correlation ID, que nunca é mascarado. Não aceite dado pessoal nele
 
 Ela também pode esconder demais: uma data depois de um `+` pode parecer um telefone.
@@ -30,7 +33,7 @@ Ela também pode esconder demais: uma data depois de um `+` pode parecer um tele
 
 ## Memória
 
-O conector lembra de até 10.000 chamadas ao mesmo tempo, para o tempo e a chave de negócio delas. Acima disso, as mais antigas perdem esses dois campos.
+O conector lembra de até 10.000 chamadas ao mesmo tempo, para o tempo e a chave de negócio delas. Acima disso, as que estão há mais tempo sem uso perdem esses dois campos.
 
 ## O que não foi testado
 

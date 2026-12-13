@@ -18,6 +18,8 @@ Guarde o cliente em uma variável, logo depois do listener:
 
 Depois passe em cada passo, com `clientId="#[vars.clientId]"`. Depois de uma chamada a outro sistema, os atributos da mensagem são os da resposta dele. Sem a variável, a linha poderia dizer `anonymous`, ou o nome de outro.
 
+Há outro jeito: dê um `target` à chamada. Aí a resposta dela vai para uma variável, e os atributos continuam sendo os da chamada que chegou.
+
 ## Quando a ação termina em outro flow
 
 Uma mensagem em uma fila não leva o cabeçalho junto. O exemplo envia o cliente nas propriedades da mensagem:
