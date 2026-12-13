@@ -36,7 +36,7 @@ const en = {
   reason: "The reason stays with you",
   reasonLead: `Search for ${tenavu.id} in the log of the API named in <code>origin</code>.`,
   reasonNote: `This application also uses <a href="${url(lang, "/logger/")}">tenavu-logger</a>. Without it, the event has the type and the status, but not what the other system answered.`,
-  why: "How each status is chosen",
+  why: "Why did the 401 become a 502?",
   event: `The error event of ${origin}, shortened`,
   status: "The status says who has to act",
   statusLead: "These answers are ready to use. You can change any of them.",
@@ -69,7 +69,7 @@ const pt: typeof en = {
   reason: "O motivo fica com você",
   reasonLead: `Procure ${tenavu.id} no log da API que aparece em <code>origin</code>.`,
   reasonNote: `Esta aplicação também usa o <a href="${url(lang, "/logger/")}">tenavu-logger</a>. Sem ele, o evento tem o tipo e o status, mas não o que o outro sistema respondeu.`,
-  why: "Como cada status é escolhido",
+  why: "Por que o 401 virou 502?",
   event: `O evento de erro da ${origin}, encurtado`,
   status: "O status diz quem precisa agir",
   statusLead: "Estas respostas já vêm prontas. Você pode mudar qualquer uma.",
@@ -123,7 +123,7 @@ const t = { en, pt }[lang];
         <h2>{t.reason}</h2>
         <p class="lead" set:html={t.reasonLead} />
         <p set:html={t.reasonNote} />
-        <p><a class="go" href={docs("how-it-decides")}>{t.why}</a></p>
+        <p><a class="go" href={url(lang, "/layers/")}>{t.why}</a></p>
       </div>
       <Fragment
         set:html={shown(
