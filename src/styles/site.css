@@ -204,6 +204,12 @@ footer .name {
     font-size: 16px;
   }
 }
+@media (max-width: 400px) {
+  .top nav {
+    gap: 0 12px;
+    font-size: 15px;
+  }
+}
 /* Code, with the file it belongs to */
 .code {
   position: relative;
@@ -831,5 +837,43 @@ footer .name {
     width: 171.43% !important;
     max-width: none;
     margin-left: -35.71%;
+  }
+}
+
+/* The home: one question, the answer of Mule and the answer of a connector */
+.versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+  gap: 16px 28px;
+  align-items: start;
+  padding: 40px 0;
+  border-top: 1px solid var(--rule);
+}
+.lead + .versus {
+  margin-top: 36px;
+}
+.versus h4 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.versus .soft {
+  margin-top: 10px;
+}
+.versus .so {
+  grid-column: 2/-1;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.alone {
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 860px) {
+  .versus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .versus .so {
+    grid-column: 1;
   }
 }

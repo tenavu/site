@@ -1,0 +1,147 @@
+---
+import Copy from "../../components/Copy.astro";
+import Grid from "../../components/Grid.astro";
+import Story from "../../components/Story.astro";
+import { inFile } from "../../docs/code";
+import { docPath } from "../../docs/products";
+import { hops, refused, refusedCredential } from "../../drawings/orders";
+import { LANGS, type Lang, url } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+import { cut } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (slug: string) => url(lang, docPath("errors", slug));
+
+const MULESOFT = "https://docs.mulesoft.com/";
+const TRUST = cut("tenavu-tests:layers/orders-exp-api/src/main/resources/app.properties", "tenavu.errors.trusted_type_bases=");
+const { id, at, line } = refused;
+
+const en = {
+  title: "The card processor said 401. Why did the client get a 502?",
+  name: "why a 401 becomes a 502",
+  description: "Why a 401 becomes a 500 and then a 502 across three Mule APIs, and where the log keeps the reason.",
+  lead: "Because each API answers for itself. The 401 does not travel up, but the ID takes you to it.",
+  story: "The path of the 401",
+  told: `The client calls the Experience API, which calls Process, which calls System, which calls the card processor. The processor answers 401. System answers 500, Process 502 and Experience 502. The reason stays in the System log, at ${at}, with the ID ${id}.`,
+  steps: [
+    "An order goes through the three APIs and reaches the card processor.",
+    "It answers 401: it refused the System API's credential.",
+    "The System API writes the reason in its own log.",
+    "It answers 500. A 401 would say the caller is at fault.",
+    "The others answer 502: they work, but they depend on it.",
+    `With the ID, you get back to the 401, at line ${line}.`,
+  ],
+  rule: "Each API answers for itself",
+  ruleLead: "The status tells the caller who has to act.",
+  head: ["API", "Got", "Answered", "Why"],
+  why: [
+    "The refused credential is its own. It is the one that needs fixing.",
+    "It works. The system it depends on failed.",
+    "The same. The client knows the fault is not theirs.",
+  ],
+  recorded: "The three APIs ran on CloudHub 2.0, with a simulated card processor.",
+  default: "You write no rule for this. It is the default of tenavu-errors.",
+  how: "How each status is chosen",
+  find: "How to find the 401",
+  manager: "The client's answer has the ID. With the property below, it also names the API in <code>origin</code>. Open the logs of that API and search for the ID.",
+  managerLink: "View the logs, at MuleSoft",
+  monitoring: "One search for the ID reads the log of the three APIs. It needs the Advanced or Titanium plan.",
+  monitoringLink: "Use the logs in Monitoring, at MuleSoft",
+  tested: "We read the logs through the API of Runtime Manager. We have not tried the searches on these two screens yet.",
+  use: "What to use in each API",
+  useLead: "tenavu-errors picks the status. tenavu-logger keeps the reason.",
+  trust: "This property, in each API that calls another one of yours, lets the <code>code</code> and the <code>origin</code> go up to the client.",
+  trustLink: "When to trust another API",
+  file: "The application's properties file",
+  add: "Add them to my application",
+};
+const pt: typeof en = {
+  title: "O processador do cartão disse 401. Por que o cliente recebeu 502?",
+  name: "por que um 401 vira 502",
+  description: "Por que um 401 vira 500 e depois 502 em três APIs Mule, e onde o log guarda o motivo.",
+  lead: "Porque cada API responde por si. O 401 não sobe, mas o ID leva você até ele.",
+  story: "O caminho do 401",
+  told: `O cliente chama a API Experience, que chama a Process, que chama a System, que chama o processador do cartão. O processador responde 401. A System responde 500, a Process 502 e a Experience 502. O motivo fica no log da System, em ${at}, com o ID ${id}.`,
+  steps: [
+    "Um pedido passa pelas três APIs e chega ao processador do cartão.",
+    "Ele responde 401: recusou a credencial da API System.",
+    "A API System escreve o motivo no log dela.",
+    "Ela responde 500. Um 401 diria que o erro é de quem chamou.",
+    "As outras respondem 502: funcionam, mas dependem dela.",
+    `Com o ID, você volta ao 401, na linha ${line}.`,
+  ],
+  rule: "Cada API responde por si",
+  ruleLead: "O status diz a quem chamou quem precisa agir.",
+  head: ["API", "Recebeu", "Respondeu", "Por quê"],
+  why: [
+    "A credencial recusada é dela. É ela que precisa de conserto.",
+    "Ela funciona. O sistema de que ela depende falhou.",
+    "O mesmo. O cliente sabe que o erro não é dele.",
+  ],
+  recorded: "As três APIs rodaram no CloudHub 2.0, com um processador de cartão simulado.",
+  default: "Você não escreve nenhuma regra para isso. É o padrão do tenavu-errors.",
+  how: "Como cada status é escolhido",
+  find: "Como achar o 401",
+  manager: "A resposta do cliente traz o ID. Com a propriedade mais abaixo, ela também diz a API em <code>origin</code>. Abra os logs dessa API e procure o ID.",
+  managerLink: "Ver os logs, na MuleSoft",
+  monitoring: "Uma busca pelo ID lê o log das três APIs. Precisa do plano Advanced ou Titanium.",
+  monitoringLink: "Usar os logs no Monitoring, na MuleSoft",
+  tested: "Lemos os logs pela API do Runtime Manager. Ainda não testamos as buscas nessas duas telas.",
+  use: "O que usar em cada API",
+  useLead: "O tenavu-errors escolhe o status. O tenavu-logger guarda o motivo.",
+  trust: "Esta propriedade, em cada API que chama outra sua, deixa o <code>code</code> e o <code>origin</code> subirem até o cliente.",
+  trustLink: "Quando confiar em outra API",
+  file: "O arquivo de propriedades da aplicação",
+  add: "Colocar na minha aplicação",
+};
+const t = { en, pt }[lang];
+const rows = ["System", "Process", "Experience"].map((name, i) => [name, String(hops[i]!.got), String(hops[i]!.gave), t.why[i]!]);
+---
+
+<Page lang={lang} path="/layers/" title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="in hero">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </section>
+  <Story lang={lang} label={t.story} told={t.told} drawing={refusedCredential(lang)} steps={t.steps} next="rule" />
+  <section class="in band" id="rule">
+    <h2>{t.rule}</h2>
+    <p class="lead">{t.ruleLead}</p>
+    <Grid head={t.head} rows={rows} />
+    <p class="note">{t.recorded} {t.default} <a class="go" href={docs("how-it-decides")}>{t.how}</a></p>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.find}</h2>
+      <div class="split even">
+        <div>
+          <h3>Runtime Manager</h3>
+          <p set:html={t.manager} />
+          <p><a class="go" href={`${MULESOFT}cloudhub-2/ch2-view-logs`}>{t.managerLink}</a></p>
+        </div>
+        <div>
+          <h3>Anypoint Monitoring</h3>
+          <p>{t.monitoring}</p>
+          <p><a class="go" href={`${MULESOFT}monitoring/logs`}>{t.monitoringLink}</a></p>
+        </div>
+      </div>
+      <p class="note">{t.tested}</p>
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <div class="split">
+        <div>
+          <h2>{t.use}</h2>
+          <p class="lead">{t.useLead}</p>
+          <p set:html={t.trust} />
+          <p><a class="go" href={docs("another-api")}>{t.trustLink}</a></p>
+        </div>
+        <Fragment set:html={inFile(lang, t.file, TRUST)} />
+      </div>
+      <p class="actions after"><a class="button" href={url(lang, "/start/?with=errors,logger#application")}>{t.add}</a></p>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>
