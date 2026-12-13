@@ -25,6 +25,15 @@ A operação não levanta erro por uma parte que falhou e não escreve log. O qu
 
 Os campos do resultado estão em [Operações](operations.md#read-composite).
 
+## Diga isso no log
+
+Quando você não lança um erro, o flow termina bem e o log diz `success`. Com [os eventos automáticos](../logger/automatic-events.md) do tenavu-logger, coloque estes dois dentro do `when`, e o fim diz `partial`:
+
+```xml
+<set-variable variableName="tenavuOutcome" value="partial"/>
+<set-variable variableName="tenavuFailedStatuses" value="#[vars.composite.failedStatuses]"/>
+```
+
 ## Bom saber
 
 - A resposta é o payload, por padrão. Se ela está dentro de outro objeto, passe essa parte: `response="#[payload.payload]"`.

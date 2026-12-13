@@ -98,6 +98,7 @@ export const PRODUCTS: Product[] = [
         name: REFERENCE,
         pages: [
           page("configuration", "Configuration", "Configuração"),
+          page("operations", "Operations", "Operações"),
           page("the-event", "The event", "O evento"),
           page("limits", "Limits", "Limites"),
         ],

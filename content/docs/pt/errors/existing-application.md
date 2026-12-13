@@ -12,6 +12,14 @@ Até a 1.0.0 sair, adicione isto dentro de `<repositories>` também:
 
 {{repo}}
 
+O elemento `<mule>` também precisa do namespace. Se você escreve o XML à mão, adicione, e adicione o par ao `xsi:schemaLocation` que já está lá:
+
+```text
+xmlns:tenavu-errors="http://tenavu.com/schema/mule/tenavu-errors"
+
+http://tenavu.com/schema/mule/tenavu-errors http://tenavu.com/schema/mule/tenavu-errors/current/mule-tenavu-errors.xsd
+```
+
 Defina `tenavu.environment.name` em um arquivo de propriedades que a aplicação carrega com `<configuration-properties>`. Depois configure o conector, junto dos seus outros elementos globais:
 
 {{config}}

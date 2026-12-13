@@ -34,9 +34,14 @@ Cada tipo de evento tem o próprio logger. Você muda o nível no Runtime Manage
 |---|---|
 | Chamadas que chegam, e o fim delas | `tenavu.logger.server` |
 | Chamadas a outros sistemas por HTTP | `tenavu.logger.client.http` |
+| Chamadas de outro conector | `tenavu.logger.client.` e o nome dele, como `db` |
 | Mensagens lidas de uma fila | `tenavu.logger.consumer` |
+| Mensagens enviadas a uma fila | `tenavu.logger.producer.` e o conector, como `jms` |
+| Passos seus | `tenavu.logger.internal` |
 | Erros | `tenavu.logger.error` |
 | Todos | `tenavu.logger` |
+
+O nível de `tenavu.logger` vale para todos, e o de um nome mais exato vence. Você também pode dar a alguns eventos [um logger só seu](operations.md#um-logger-so-seu).
 
 O CloudHub reinicia a aplicação quando você aplica. Você não precisa de uma nova versão dela.
 
@@ -44,7 +49,7 @@ Mude o nível lá, e não no seu `log4j2.xml`: [a MuleSoft diz](https://docs.mul
 
 ## Mantenha os eventos no log do CloudHub
 
-Se você tem um `log4j2.xml` próprio, nunca coloque `additivity="false"` em `tenavu.logger`. No nosso teste no CloudHub, um appender de console próprio com essa opção perdeu todos os eventos, sem nenhum erro.
+Se você tem um `log4j2.xml` próprio, nunca coloque `additivity="false"` em `tenavu.logger`, nem em um logger abaixo dele. No nosso teste no CloudHub, um appender de console próprio com essa opção perdeu todos os eventos, sem nenhum erro.
 
 O log está vazio? Confira se a aplicação ainda envia os logs para a Anypoint Platform: [Disable or Enable Logging](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#disable-or-enable-logging). Por padrão, ela envia.
 

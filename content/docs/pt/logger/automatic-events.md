@@ -35,4 +35,5 @@ Quando a aplicação começa, o log tem uma linha que inicia com `tenavu-logger:
 
 - Nenhum `trace_id`. Só os eventos que você escreve têm.
 - Nenhum payload e nenhum cabeçalho, a não ser em [uma sessão de debug](debug-one-request.md).
+- Nenhum nome de evento, etapa do negócio ou campo seu.
 - Um flow que outro flow chama com `flow-ref` não escreve nada próprio.

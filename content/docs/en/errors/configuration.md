@@ -2,7 +2,7 @@
 
 ## Properties
 
-Set them in a properties file that the application loads, or in the Properties tab [on CloudHub](cloudhub.md#2-deploy-it). The tab wins over the file.
+Set them in a properties file that the application loads, or in the Properties tab [on CloudHub](cloudhub.md#2-deploy-it). The tab wins over the file. A system property works too.
 
 | Property | Required | Default | What it does |
 |---|---|---|---|
@@ -51,6 +51,9 @@ The connector checks its settings when the application starts. The deployment fa
 | Mistake | Message |
 |---|---|
 | No environment | `tenavu-errors: tenavu.environment.name is not set` |
+| Another layer | `tenavu-errors: tenavu.api.layer must be experience, process or system` |
+| A base that is not an address | `tenavu-errors: tenavu.errors.type_base must be an absolute URI` |
+| A trusted base with the wrong end | `tenavu-errors: tenavu.errors.trusted_type_bases: every base must end in / or :` |
 | A key with `*` and no quotes | `tenavu/errors.yaml: it cannot be read as YAML`, and the kind of the error |
 | A status that is not allowed | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: status must be from 400 to 599 and not 408` |
 | A default slug with another status | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: the slug conflict has a fixed status and title; use a slug of your own to change them` |

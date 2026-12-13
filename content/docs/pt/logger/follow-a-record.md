@@ -10,7 +10,13 @@ No começo do flow que recebe a chamada:
 
 Dali em diante, todo evento dessa execução tem a chave, em `tenavu.business.key`: nos flows que ela chama, no error handler e em cada chamada.
 
-Use o número de um registro, nunca um dado pessoal. Se a chave parece um número de cartão ou um e-mail, ela não é escrita. Um número longo é mais seguro com uma letra antes, como `O-1042`.
+Informe no flow que tem a origem, ou no flow do endpoint quando você usa APIkit. Só um começo aceita uma chave.
+
+## O que pode ser uma chave
+
+- O número de um registro, nunca um dado pessoal. Se ela parece um número de cartão ou um e-mail, não é escrita.
+- Um texto ou um número inteiro, com no máximo 128 caracteres. Uma chave maior fica de fora, e não é cortada.
+- Um número longo é mais seguro com uma letra antes, como `O-1042`.
 
 ## Envie para a próxima aplicação
 
@@ -18,13 +24,15 @@ A chave não viaja sozinha. Adicione um cabeçalho à chamada:
 
 {{headers}}
 
-Esta linha está na chamada do [exemplo](outbound-calls.md). Se a outra aplicação tem o conector, ela pega a chave quando registra o começo da chamada: com um passo `server.start`, ou com os [eventos automáticos](automatic-events.md). Dali em diante, os eventos dela têm a mesma chave.
+Esta linha está na chamada do [exemplo](outbound-calls.md). O cabeçalho é `x-tenavu-business-key`. Para enviar também os seus cabeçalhos, junte com `++`. Se a outra aplicação tem o conector, ela pega a chave quando registra o começo da chamada: com um passo `server.start`, ou com os [eventos automáticos](automatic-events.md). Dali em diante, os eventos dela têm a mesma chave.
 
-Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem. A outra aplicação pega a chave no `consumer.start`, ou com os eventos automáticos. Uma fila VM não leva a chave: informe de novo no `consumer.start`.
+Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem. Ele envia `tenavu_business_key`. A outra aplicação pega a chave no `consumer.start`, ou com os eventos automáticos. Uma fila VM não leva a chave: informe de novo no `consumer.start`.
+
+Uma chave com vírgula, acento ou dado pessoal não é enviada: a função entrega um objeto vazio.
 
 ## Quem pode enviar uma chave
 
-Uma aplicação aceita a chave que vem na chamada, a não ser que a camada dela seja `experience`: quem chama essa camada está fora da sua empresa. Mude com `tenavu.business_key.adopt`.
+Uma aplicação aceita a chave que vem na chamada, a não ser que a camada dela seja `experience`: quem chama essa camada está fora da sua empresa. Mude com `tenavu.business_key.adopt`. Uma `businessKey` que você informa sempre vence. Um cabeçalho que vem duas vezes não é aceito.
 
 ## Procure por ela
 

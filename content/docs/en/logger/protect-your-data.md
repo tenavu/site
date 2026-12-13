@@ -16,7 +16,9 @@ Leave out the `extends` line if you do not have [a policy of the company](#one-p
 | `remove` | nothing: the field is not there | texts that nobody needs |
 | `hash` | `hmac:7892a01a…`, always the same for the same value | following a customer without saying who it is |
 
-A name matches in any level of the JSON. Capital letters, `_` and `-` do not matter.
+A name matches in any level of the JSON. Capital letters, `_`, `-` and `.` do not matter. For one place only, give the path in place of the name, such as `content.customer.nickname`.
+
+A file with a mistake stops the deployment. The log also says which policy was loaded, or that none was found.
 
 ## See it work
 
@@ -34,13 +36,24 @@ Your company publishes one file, and each application extends it. The example ha
 
 In a real company this file is in a jar, at this same path, and each application adds the jar as a dependency. An application can add rules, and it cannot remove the protection of cards, passwords and tokens.
 
+For a list of names alone, use a pack. This one is not in the example. It goes in `tenavu/packs/acme-retail.yaml`, and its name needs a `-`:
+
+```yaml
+tenavu_pack: 1
+name: acme-retail
+names:
+  personal: [nickname, loyaltyId]
+```
+
+Then write `packs: [acme-retail]` in the policy. The connector brings one pack, `uk`.
+
 ## The key of the hash
 
 `hash` needs the property `tenavu.policy.hash_key`. It is a secret: on CloudHub, give it in the Properties tab, as a [protected property](https://docs.mulesoft.com/cloudhub-2/ch2-protect-app-props). Without it, the value is written as `[REDACTED]`.
 
 ## Only what you list
 
-For an application with very sensitive data, turn it around with `tenavu.policy.mode=strict`. Then only the fields of `allow` can be read, and everything else is hidden.
+For an application with very sensitive data, turn it around with `tenavu.policy.mode=strict`. Then only the fields of `allow` can be read, and everything else is hidden. `allow` takes names, such as `orderId`, or paths, such as `content.orderId`.
 
 ## What can pass
 

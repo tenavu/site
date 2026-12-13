@@ -16,7 +16,9 @@ Tire a linha `extends` se você não tem [uma política da empresa](#uma-politic
 | `remove` | nada: o campo não aparece | textos de que ninguém precisa |
 | `hash` | `hmac:7892a01a…`, sempre igual para o mesmo valor | seguir um cliente sem dizer quem ele é |
 
-Um nome vale em qualquer nível do JSON. Letras maiúsculas, `_` e `-` não fazem diferença.
+Um nome vale em qualquer nível do JSON. Letras maiúsculas, `_`, `-` e `.` não fazem diferença. Para um lugar só, informe o caminho no lugar do nome, como `content.customer.nickname`.
+
+Um arquivo com um engano impede a aplicação de subir. O log também diz qual política foi carregada, ou que nenhuma foi encontrada.
 
 ## Veja funcionando
 
@@ -34,13 +36,24 @@ A sua empresa publica um arquivo, e cada aplicação estende esse arquivo. O exe
 
 Em uma empresa de verdade, este arquivo fica em um jar, neste mesmo caminho, e cada aplicação adiciona o jar como dependência. Uma aplicação pode acrescentar regras, mas não pode tirar a proteção de cartões, senhas e tokens.
 
+Para uma lista só de nomes, use um pack. Este não está no exemplo. Ele fica em `tenavu/packs/acme-retail.yaml`, e o nome dele precisa de um `-`:
+
+```yaml
+tenavu_pack: 1
+name: acme-retail
+names:
+  personal: [nickname, loyaltyId]
+```
+
+Depois escreva `packs: [acme-retail]` na política. O conector traz um pack, o `uk`.
+
 ## A chave do hash
 
 O `hash` precisa da propriedade `tenavu.policy.hash_key`. Ela é um segredo: no CloudHub, informe na aba Properties, como [propriedade protegida](https://docs.mulesoft.com/cloudhub-2/ch2-protect-app-props). Sem ela, o valor é escrito como `[REDACTED]`.
 
 ## Só o que você listar
 
-Para uma aplicação com dados muito sensíveis, inverta com `tenavu.policy.mode=strict`. Aí só os campos de `allow` podem ser lidos, e todo o resto é escondido.
+Para uma aplicação com dados muito sensíveis, inverta com `tenavu.policy.mode=strict`. Aí só os campos de `allow` podem ser lidos, e todo o resto é escondido. O `allow` aceita nomes, como `orderId`, ou caminhos, como `content.orderId`.
 
 ## O que pode passar
 

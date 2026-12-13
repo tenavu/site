@@ -10,6 +10,14 @@ Until 1.0.0 is released, add this inside `<repositories>` too:
 
 {{repo}}
 
+The `<mule>` element needs the namespace too. If you write the XML by hand, add it, and add the pair to the `xsi:schemaLocation` that is already there:
+
+```text
+xmlns:tenavu-logger="http://tenavu.com/schema/mule/tenavu-logger"
+
+http://tenavu.com/schema/mule/tenavu-logger http://tenavu.com/schema/mule/tenavu-logger/current/mule-tenavu-logger.xsd
+```
+
 ## 2. Configure the connector
 
 Once, with your other global elements:

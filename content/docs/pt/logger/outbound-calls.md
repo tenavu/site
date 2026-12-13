@@ -32,4 +32,6 @@ Um comando SQL, os valores dele e o nome de um arquivo nunca são escritos. Uma 
 - Se você precisa de um `target`, coloque no scope, como acima. Na chamada de dentro, o evento ficaria sem status.
 - Dentro de `until-successful`, cada tentativa escreve os seus dois eventos.
 
+[Operações](operations.md#log-request) tem todos os campos do scope.
+
 Você também pode ter estes dois eventos [sem nenhum scope](automatic-events.md).

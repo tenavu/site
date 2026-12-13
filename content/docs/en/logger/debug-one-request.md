@@ -23,10 +23,15 @@ Each event of that order that has more to show now gets a second one, with `tena
 | `tenavu.debug.client_ids` | a client, by its header `client_id` |
 | `tenavu.debug.correlation_ids` | one request |
 
-Put commas between the values: at most 10.
+Put commas between the values: at most 10, counting the three properties together.
+
+- The client is read at the `server.start`. A flow with no start, automatic or yours, cannot follow a client.
+- A business key follows only the events after the start that took it.
+
+> **Who calls you can choose these values.** A caller that knows the id, the key or the client that you follow also turns on the detail for its own requests. Keep the time short.
 
 ## It ends by itself
 
-- `tenavu.debug.until` is required, and it can be at most 24 hours ahead.
+- `tenavu.debug.until` is required, and it can be at most 24 hours ahead. Write `Z` for UTC, or the offset, such as `+01:00`.
 - Each value writes at most 1,000 extra lines in each replica.
 - After the end, the application works as before, even if the properties are still there.

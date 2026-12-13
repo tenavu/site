@@ -23,10 +23,15 @@ Cada evento desse pedido que tem mais para mostrar ganha agora um segundo, com `
 | `tenavu.debug.client_ids` | um cliente, pelo cabeçalho `client_id` |
 | `tenavu.debug.correlation_ids` | uma chamada |
 
-Separe os valores com vírgulas: no máximo 10.
+Separe os valores com vírgulas: no máximo 10, contando as três propriedades juntas.
+
+- O cliente é lido no `server.start`. Um flow sem começo, automático ou seu, não consegue seguir um cliente.
+- Uma chave de negócio segue só os eventos depois do começo que a pegou.
+
+> **Quem chama você pode escolher esses valores.** Quem souber o ID, a chave ou o cliente que você segue também liga o detalhe para as próprias chamadas. Deixe o tempo curto.
 
 ## Termina sozinha
 
-- `tenavu.debug.until` é obrigatória e pode ser no máximo 24 horas à frente.
+- `tenavu.debug.until` é obrigatória e pode ser no máximo 24 horas à frente. Escreva `Z` para UTC, ou a diferença, como `+01:00`.
 - Cada valor escreve no máximo 1.000 linhas extras em cada réplica.
 - Depois do fim, a aplicação volta a funcionar como antes, mesmo com as propriedades ainda lá.

@@ -32,4 +32,6 @@ A statement, its values, and the name of a file are never written. A call that p
 - If you need a `target`, put it on the scope, as above. On the call inside it, the event would have no status.
 - Inside `until-successful`, each attempt writes its own two events.
 
+[Operations](operations.md#log-request) has every field of the scope.
+
 You can also get these two events [with no scope at all](automatic-events.md).
