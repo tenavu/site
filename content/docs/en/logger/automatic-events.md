@@ -35,4 +35,5 @@ When the application starts, the log has a line that begins with `tenavu-logger:
 
 - No `trace_id`. Only the events that you write have it.
 - No payload and no headers, except in [a debug session](debug-one-request.md).
+- No event name, step of the business or fields of your own.
 - A flow that another flow calls with `flow-ref` writes nothing of its own.

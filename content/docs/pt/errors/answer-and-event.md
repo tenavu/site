@@ -33,7 +33,7 @@ Isso vale para as falhas que o handler recebe, em um listener que tem o bloco de
 
 ## O que o log recebe
 
-Uma linha de JSON para cada falha, no logger log4j2 `tenavu.logger.error`. É `ERROR` para um status de 500 ou mais, e `WARN` abaixo disso.
+Uma linha de JSON para cada falha, no logger log4j2 `tenavu.logger.error`. É `ERROR` para um status de 500 ou mais, e `WARN` abaixo disso. Para levar só estas linhas a uma ferramenta sua, use esse nome na [sua configuração do Log4j](../logger/send-the-events.md#na-sua-ferramenta-de-log).
 
 | Campo | Sempre | O que é |
 |---|---|---|

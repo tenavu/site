@@ -18,11 +18,11 @@ Coloque a chamada dentro de `tenavu-logger:log-request`. Você recebe um evento 
 
 | Conector | O que você recebe |
 |---|---|
-| HTTP | o status |
-| Database | a operação, as linhas que mudaram e o SQL state de uma falha |
-| Web Service Consumer | o status e o código do SOAP fault |
-| JMS, quando lê | a fila, o ID da mensagem e quantas vezes ela foi entregue |
-| File e SFTP, quando leem | o tamanho |
+| HTTP | o status: `http.response.status_code` |
+| Database | a operação, as linhas que mudaram e o SQL state de uma falha: `db.operation.name`, `tenavu.db.affected_rows`, `db.response.status_code` |
+| Web Service Consumer | o status e o código do SOAP fault: `http.response.status_code`, `rpc.status_code` |
+| JMS, quando lê | a fila, o ID da mensagem e quantas vezes ela foi entregue: `messaging.destination.name`, `messaging.message.id`, `tenavu.messaging.delivery_count` |
+| File e SFTP, quando leem | o tamanho: `file.size` |
 
 Um comando SQL, os valores dele e o nome de um arquivo nunca são escritos. Uma chamada que publica uma mensagem escreve um evento, não dois.
 
@@ -31,5 +31,7 @@ Um comando SQL, os valores dele e o nome de um arquivo nunca são escritos. Uma 
 - Deixe só a chamada dentro do scope. O tempo é de tudo o que está nele.
 - Se você precisa de um `target`, coloque no scope, como acima. Na chamada de dentro, o evento ficaria sem status.
 - Dentro de `until-successful`, cada tentativa escreve os seus dois eventos.
+
+[Operações](operations.md#log-request) tem todos os campos do scope.
 
 Você também pode ter estes dois eventos [sem nenhum scope](automatic-events.md).

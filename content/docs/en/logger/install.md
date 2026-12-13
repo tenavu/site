@@ -10,6 +10,14 @@ Until 1.0.0 is released, add this inside `<repositories>` too:
 
 {{repo}}
 
+The `<mule>` element needs the namespace too. If you write the XML by hand, add it, and add the pair to the `xsi:schemaLocation` that is already there:
+
+```text
+xmlns:tenavu-logger="http://tenavu.com/schema/mule/tenavu-logger"
+
+http://tenavu.com/schema/mule/tenavu-logger http://tenavu.com/schema/mule/tenavu-logger/current/mule-tenavu-logger.xsd
+```
+
 ## 2. Configure the connector
 
 Once, with your other global elements:
@@ -32,7 +40,7 @@ Each event says its environment, so you can tell `dev` from `prod` in a tool tha
 
 ## 4. Write your first event
 
-At the start of the flow that receives the request. With APIkit, as in the example, it is the flow of the endpoint:
+At the start of the flow that receives the request. With APIkit, as in the example, it is the flow of the endpoint. Then turn on the [automatic events](automatic-events.md) too: without them, the main flow does not have the time, the summary or the key of this start.
 
 {{start}}
 

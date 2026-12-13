@@ -11,6 +11,9 @@
 - a secret under a name that is not on the list, such as `newPassword` or `authToken`
 - a free text with personal data that has no known format
 - a card number next to other digits, or split in an unusual way
+- a parameter of the query string, at `DEBUG`, with a name that only your policy hides
+- the message of an error that you copied into another one, with `raise-error`
+- the message of a file error, when it names the path
 - the correlation id, which is never masked. Do not accept personal data in it
 
 It can also hide too much: a date after a `+` can look like a phone number.
@@ -30,7 +33,7 @@ It can also hide too much: a date after a `+` can look like a phone number.
 
 ## Memory
 
-The connector remembers up to 10,000 requests at a time, for their time and their business key. Above that, the oldest ones lose those two fields.
+The connector remembers up to 10,000 requests at a time, for their time and their business key. Above that, the ones not used for the longest time lose those two fields.
 
 ## What was not tested
 

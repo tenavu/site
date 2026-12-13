@@ -18,6 +18,8 @@ To take only the audit, use the name of its logger, `tenavu.audit`. In the [Log4
 </AsyncLogger>
 ```
 
+The lines also go on to the normal log, with everything else.
+
 Do not put `additivity="false"` on it. In our test on CloudHub, with the logger of tenavu-logger, that took every event out of Runtime Manager.
 
 ## What the connector cannot promise

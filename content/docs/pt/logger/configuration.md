@@ -1,6 +1,6 @@
 # Configuração
 
-Um valor errado impede a aplicação de subir, e a mensagem diz qual é a propriedade. Um valor errado no elemento global aparece no primeiro evento, como um aviso no log.
+Um valor errado impede a aplicação de subir, e a mensagem diz qual é a propriedade. Um valor errado no elemento global aparece no primeiro evento, como um aviso no log, e nenhum evento é escrito. Um `environmentName` vazio faz o mesmo. Estes campos aceitam um texto ou uma propriedade, e não uma expressão.
 
 ## O elemento global
 
@@ -43,9 +43,9 @@ Cada campo é opcional quando a propriedade dele está definida. Se você preenc
 | Propriedade | Padrão | O que faz |
 |---|---|---|
 | `tenavu.policy.mode` | `default` | Com `strict`, só os campos de `allow` podem ser lidos |
-| `tenavu.policy.hash_key` | Nenhuma | A chave do `hash`. É um segredo |
+| `tenavu.policy.hash_key` | Nenhuma | A chave do `hash`. É um segredo. Também pode vir do módulo Secure Configuration Properties da MuleSoft, como `secure::tenavu.policy.hash_key`. Isso não foi testado |
 | `tenavu.payload.enabled` | `false` | Deixa um evento `DEBUG` ter o payload |
-| `tenavu.log.headers` | `content-type`, `accept`, `user-agent`, `x-correlation-id` | Os cabeçalhos que um evento `DEBUG` tem |
+| `tenavu.log.headers` | `content-type`, `accept`, `user-agent`, `x-correlation-id` | Os cabeçalhos que um evento `DEBUG` tem. A sua lista substitui esta. Um que é sempre protegido, como `authorization`, nunca é escrito |
 
 ## Uma chamada em detalhe
 

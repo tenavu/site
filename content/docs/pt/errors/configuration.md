@@ -2,7 +2,7 @@
 
 ## Propriedades
 
-Defina em um arquivo de propriedades que a aplicação carrega, ou na aba Properties [do CloudHub](cloudhub.md#2-publique). A aba vence o arquivo.
+Defina em um arquivo de propriedades que a aplicação carrega, ou na aba Properties [do CloudHub](cloudhub.md#2-publique). A aba vence o arquivo. Uma propriedade de sistema também funciona.
 
 | Propriedade | Obrigatória | Padrão | O que faz |
 |---|---|---|---|
@@ -51,6 +51,9 @@ O conector confere a configuração quando a aplicação começa. Ela não sobe,
 | Engano | Mensagem |
 |---|---|
 | Sem ambiente | `tenavu-errors: tenavu.environment.name is not set` |
+| Outra camada | `tenavu-errors: tenavu.api.layer must be experience, process or system` |
+| Uma base que não é uma URI absoluta, como `errors` | `tenavu-errors: tenavu.errors.type_base must be an absolute URI` |
+| Uma base confiável com o final errado | `tenavu-errors: tenavu.errors.trusted_type_bases: every base must end in / or :` |
 | Uma chave com `*` e sem aspas | `tenavu/errors.yaml: it cannot be read as YAML`, e o tipo do erro |
 | Um status que não é permitido | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: status must be from 400 to 599 and not 408` |
 | Um slug padrão com outro status | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: the slug conflict has a fixed status and title; use a slug of your own to change them` |

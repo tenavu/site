@@ -18,6 +18,8 @@ Para levar só a auditoria, use o nome do logger dela, `tenavu.audit`. No [guia 
 </AsyncLogger>
 ```
 
+As linhas também continuam indo para o log normal, com todo o resto.
+
 Não coloque `additivity="false"` nele. No nosso teste no CloudHub, com o logger do tenavu-logger, isso tirou todos os eventos do Runtime Manager.
 
 ## O que o conector não pode prometer

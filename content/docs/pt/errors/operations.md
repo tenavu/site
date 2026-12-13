@@ -58,7 +58,7 @@ Acha as partes que falharam na resposta de um composite do Salesforce. Veja [com
 | `causesOmitted` | número | quantas mais falharam |
 | `failedStatuses` | lista de números | o status de cada parte que falhou |
 
-Cada causa tem `type`, `title`, `status`, `detail` e `origin`, e `code` quando a sua linha tem um. Também tem o `referenceId` do Salesforce, e o `errorCode` dele como `upstreamCode`, quando existem.
+Cada causa tem `type`, `title`, `status`, `detail` e `origin`, e `code` quando a sua linha tem um. Também tem o `referenceId` do Salesforce, e o `errorCode` dele como `upstreamCode`. Um `errorCode` com algo além de letras, dígitos e `_`, ou com mais de 80 caracteres, fica de fora.
 
 **Erros**
 
