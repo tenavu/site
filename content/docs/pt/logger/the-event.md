@@ -1,6 +1,6 @@
 # O evento
 
-Uma linha de JSON. Os nomes vêm do [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), e o que ele não tem começa com `tenavu.`. O schema está no [contrato](https://github.com/tenavu/tenavu-contract).
+Uma linha de JSON. Os nomes vêm do [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), e o que ele não tem começa com `tenavu.`. O schema está no [contrato](https://github.com/tenavu/tenavu-contract/blob/main/schemas/log-event.schema.json).
 
 ## Em todo evento
 

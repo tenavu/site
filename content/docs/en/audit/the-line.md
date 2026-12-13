@@ -28,7 +28,7 @@ One line of JSON, always at `INFO`, also when the action was refused. This one i
 | `tenavu.masked_fields` | no | what was hidden or left out |
 | `tenavu.truncated` | no | the line has more than 7168 bytes, and a tool may cut it |
 
-The format is in the [contract](https://github.com/tenavu/tenavu-contract), shared by the three connectors.
+The format is in the [contract](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#4-audit-event), shared by the three connectors.
 
 ## You cannot add a field
 

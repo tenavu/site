@@ -19,6 +19,8 @@
 
 O cabeçalho `Retry-After` vai para o cliente quando o outro sistema enviou um válido com um 429 ou um 503, e a sua resposta também é 429 ou 503.
 
+Este formato segue o [contrato](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#3-error-body) da família.
+
 ### O que pode vir de dentro
 
 O cliente nunca recebe a descrição que o Mule dá a um erro, o corpo original do sistema que você chamou, nem um stack trace. Três textos saem, porque você escolheu:

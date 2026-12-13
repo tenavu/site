@@ -20,6 +20,6 @@ No CloudHub, esse é o log que você abre no Runtime Manager. [A mesma linha tam
 
 ## De onde vem o código
 
-Quase todo o código destas páginas é do [tenavu-examples](https://github.com/tenavu/tenavu-examples), uma API de pagamentos com os três conectores. O caminho do arquivo está acima de cada trecho. Quando uma página mostra um código que não está no exemplo, ela avisa.
+Quase todo o código destas páginas é do [tenavu-examples](https://github.com/tenavu/tenavu-examples), uma API de pagamentos com os três conectores. [Veja o que ele tem e o que os testes dele conferem](../../example/). O caminho do arquivo está acima de cada trecho. Quando uma página mostra um código que não está no exemplo, ela avisa.
 
 > A versão 1.0.0 ainda não saiu. O que você pode testar hoje é a `1.0.0-SNAPSHOT`, que pode mudar.

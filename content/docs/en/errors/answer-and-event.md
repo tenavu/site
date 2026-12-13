@@ -19,6 +19,8 @@
 
 The `Retry-After` header goes to the client when the other system sent a valid one with a 429 or a 503, and your answer is also a 429 or a 503.
 
+This format follows the [contract](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#3-error-body) of the family.
+
 ### What can come from inside
 
 The client never gets the description that Mule gives to an error, the raw body of the system you called, or a stack trace. Three texts do go out, because you chose them:
