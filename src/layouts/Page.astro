@@ -85,7 +85,10 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
           <a class="button plain up" href="#top">{ui.top}</a>
         </div>
         {ui.footer.map((text) => <p set:html={text} />)}
-        <p><a href={url(lang, CONTRIBUTE)}>{ui.contribute}</a></p>
+        <p class="more">
+          <a href={url(lang, "/about/")}>{ui.about}</a>
+          <a href={url(lang, CONTRIBUTE)}>{ui.contribute}</a>
+        </p>
       </div>
     </footer>
   </body>

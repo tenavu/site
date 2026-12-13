@@ -225,6 +225,11 @@ footer .name {
   gap: 12px 24px;
   margin-bottom: 8px;
 }
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
 .up {
   padding: 9px 16px;
 }
