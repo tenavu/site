@@ -13,7 +13,7 @@ Mule's correlation ID does not come from the connectors, so it goes on.
 
 ## tenavu-errors
 
-- Put your own error handler in the place of the global one, and your own `<http:error-response>` in each listener. Change the `<on-error ref>` of the flows that use it too, and remove the `<import>` of the ready handler, if you have it. Without them, the client gets Mule's error text, which can have an internal address.
+- Put your own error handler in the place of the global one, and your own `<http:error-response>` in each listener. Without them, the client gets Mule's error text, which can have an internal address. Change the `<on-error ref>` of the flows that use the global handler too, and remove the `<import>` of the ready handler, if you have it.
 - Remove `tenavu/errors.yaml`.
 - If tenavu-logger stays, [log the error in your own handler](../logger/install.md#5-write-the-errors). Keep the status of the answer in the variable `httpStatus`, so that [the end of the flow](../logger/operations.md#how-an-end-is-decided) says the right one. Remove `tenavuErrorStatus` from your handlers, because it wins over `httpStatus`.
 - Tell your clients first: the body of the errors changes, and some statuses too.
