@@ -1,2 +1,47 @@
-# site
-The tenavu website and docs
+# tenavu site
+
+The website and the documentation of [tenavu](https://github.com/tenavu), the open-source connectors for Mule 4. It will be at `tenavu.com`, in English at the root and in Portuguese under `/pt/`.
+
+Today it has the docs of tenavu-audit. The docs of tenavu-logger, tenavu-errors and the skills, and the pages of the products, come next. Nothing is deployed yet.
+
+## Run it
+
+You need Node 22.12 or later.
+
+```bash
+npm ci
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | writes the site to `dist/` |
+| `npm run check` | checks the types |
+| `npm test` | checks the links and the two languages. Build first |
+
+## Change a page
+
+Each page of the docs is a Markdown file in both languages, with the same name:
+
+- `content/docs/en/<product>/<page>.md`
+- `content/docs/pt/<product>/<page>.md`
+
+`npm test` fails when one of them is missing, or when their headings, code, tables or links are not the same. It cannot tell if the translation is right: read it.
+
+To add a page, write the two files and put the page in the menu, in [`src/docs/products.ts`](src/docs/products.ts).
+
+## The code in the pages
+
+A line such as `{{denied}}` is replaced by code from [tenavu-examples](https://github.com/tenavu/tenavu-examples), so that the docs show what really runs. Each product has its list in `src/docs/snippets/`.
+
+The files are copied to `examples/`, at the commit in `examples/tenavu-examples/COMMIT`. To take a newer version:
+
+```bash
+npm run sync-example -- <commit>
+```
+
+The build fails when the code that a page shows is no longer there. `recordings/` has what the example wrote on CloudHub 2.0.
+
+## Licence
+
+Apache-2.0. tenavu is not affiliated with or endorsed by Salesforce or MuleSoft.

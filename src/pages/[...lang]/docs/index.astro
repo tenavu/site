@@ -1,0 +1,39 @@
+---
+import { PRODUCTS, docPath } from "../../../docs/products";
+import { LANGS, type Lang, UI, url } from "../../../i18n";
+import Page from "../../../layouts/Page.astro";
+import { mark } from "../../../lib/mark";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const ui = UI[lang];
+---
+
+<Page lang={lang} path="/docs/" title={`tenavu: ${ui.docs}`} description={ui.docsSearch}>
+  <section class="in hero small">
+    <h1>{ui.docs}</h1>
+    <p class="lead">{ui.docsLead}</p>
+  </section>
+  <section class="rule">
+    <div class="in band docs-home">
+      {
+        PRODUCTS.map((product) => (
+          <section>
+            <h2>
+              <Fragment set:html={mark(40, product.sign)} />
+              <span>tenavu-{product.key}</span>
+            </h2>
+            <p>{product.what[lang]}</p>
+            <ul>
+              {product.groups[0]!.pages.map((page) => (
+                <li>
+                  <a href={url(lang, docPath(product.key, page.slug))}>{page.name[lang]}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</Page>
