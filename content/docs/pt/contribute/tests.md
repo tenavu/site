@@ -16,7 +16,7 @@ git clone https://github.com/tenavu/tenavu-errors.git
 git clone https://github.com/tenavu/tenavu-tests.git
 ```
 
-Se você vai enviar a mudança, clone o seu fork do conector.
+Se você vai enviar a mudança, clone o seu fork do conector no lugar do primeiro.
 
 Faça a sua mudança em `tenavu-errors`. Depois, dentro de `tenavu-tests`:
 
