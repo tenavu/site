@@ -131,7 +131,7 @@ In a log or audit line, no configuration turns these off:
 - A card number never appears whole: at most its last four digits.
 - The whole message and the stack trace never appear at `INFO` or above.
 
-E-mails, IBANs, phones and IP addresses are hidden too. Only tenavu-logger can change that, with a policy. All of this knows names and formats, so it is not a guarantee: see [what can pass](../logger/protect-your-data.md#what-can-pass).
+E-mails, IBANs, phones and IP addresses are hidden too. Only tenavu-logger can change that, with a policy. The one exception is the person in the audit, when you allow it. All of this knows names and formats, so it is not a guarantee: see [what can pass](../logger/protect-your-data.md#what-can-pass).
 
 ## When the contract changes
 

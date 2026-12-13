@@ -131,7 +131,7 @@ Em uma linha de log ou de auditoria, nenhuma configuração desliga isto:
 - Um número de cartão nunca aparece inteiro: no máximo, os quatro últimos dígitos.
 - A mensagem inteira e o stack trace nunca aparecem em `INFO` ou acima.
 
-E-mails, IBANs, telefones e endereços IP também são escondidos. Só o tenavu-logger pode mudar isso, com uma política. Tudo isto conhece nomes e formatos, então não é uma garantia: veja [o que pode passar](../logger/protect-your-data.md#o-que-pode-passar).
+E-mails, IBANs, telefones e endereços IP também são escondidos. Só o tenavu-logger pode mudar isso, com uma política. A única exceção é a pessoa na auditoria, quando você permite. Tudo isto conhece nomes e formatos, então não é uma garantia: veja [o que pode passar](../logger/protect-your-data.md#o-que-pode-passar).
 
 ## Quando o contrato muda
 
