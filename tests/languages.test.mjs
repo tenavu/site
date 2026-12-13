@@ -14,6 +14,12 @@ const PLACEHOLDERS = {
   "<sua aplicação>": "<your application>",
   "<nome>": "<name>",
   "<configuração>": "<configuration>",
+  "sua-empresa": "your-company",
+  "o modelo de projeto da empresa tem as suas próprias pastas": "the company's project template has its own folders",
+  "aqui todo build já usa Maven 3.9 e Java 17": "every build here already uses Maven 3.9 and Java 17",
+  "Todo flow de endpoint novo grava uma linha na entrada e uma na saída.": "Every new endpoint flow logs one line on entry and one on exit.",
+  "O time de suporte procura as duas linhas.": "The support team looks for both lines.",
+  "cada flow de endpoint novo tem dois loggers": "each new endpoint flow has two loggers",
 };
 const neutral = (code) =>
   Object.entries(PLACEHOLDERS)

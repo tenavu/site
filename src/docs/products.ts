@@ -3,13 +3,15 @@ import type { Sign } from "../lib/mark";
 import { AUDIT } from "./snippets/audit";
 import { ERRORS } from "./snippets/errors";
 import { LOGGER } from "./snippets/logger";
+import { SKILLS } from "./snippets/skills";
 import type { Snippets } from "./code";
 
 type Text = Record<Lang, string>;
 export interface Product {
   key: string;
   sign?: Sign;
-  version: string;
+  /** What the menu says under the name. */
+  version: Text;
   /** One line for the home of the docs. */
   what: Text;
   groups: { name: Text; pages: { slug: string; name: Text }[] }[];
@@ -17,6 +19,7 @@ export interface Product {
   snippets: Snippets;
 }
 
+const SNAPSHOT: Text = { en: "1.0.0-SNAPSHOT", pt: "1.0.0-SNAPSHOT" };
 const START: Text = { en: "Start", pt: "Começar" };
 const HOW_TO: Text = { en: "How to", pt: "Como fazer" };
 const REFERENCE: Text = { en: "Reference", pt: "Referência" };
@@ -28,7 +31,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "errors",
     sign: "errors",
-    version: "1.0.0-SNAPSHOT",
+    version: SNAPSHOT,
     what: { en: "The right error answer for the client.", pt: "Uma resposta de erro certa para o cliente." },
     groups: [
       {
@@ -68,7 +71,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "logger",
     sign: "log",
-    version: "1.0.0-SNAPSHOT",
+    version: SNAPSHOT,
     what: { en: "One log line for each event, with the id.", pt: "Uma linha de log para cada evento, com o ID." },
     groups: [
       {
@@ -105,7 +108,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "audit",
     sign: "audit",
-    version: "1.0.0-SNAPSHOT",
+    version: SNAPSHOT,
     what: { en: "Who did what, and when.", pt: "Quem fez o quê, e quando." },
     groups: [
       {
@@ -135,6 +138,22 @@ export const PRODUCTS: Product[] = [
       },
     ],
     snippets: AUDIT,
+  },
+  {
+    key: "skills",
+    version: { en: "For Claude Code", pt: "Para o Claude Code" },
+    what: { en: "Claude Code, from the requirement to the test.", pt: "O Claude Code, do requisito ao teste." },
+    groups: [
+      { name: START, pages: [page("index", "Overview", "Visão geral"), page("install", "Install", "Instalar")] },
+      {
+        name: HOW_TO,
+        pages: [
+          page("the-request", "Write a good request", "Escrever um bom pedido"),
+          page("your-rules", "Use your own rules", "Usar as suas regras"),
+        ],
+      },
+    ],
+    snippets: SKILLS,
   },
 ];
 

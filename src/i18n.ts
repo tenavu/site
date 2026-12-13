@@ -12,7 +12,7 @@ export const UI = {
     language: "EN: read in English",
     footer: [
       "Open source, by Bruno Souza. Connectors and tools under the Apache-2.0 licence, skills under MIT.",
-      "Version 1.0.0 is not out yet. What exists today is <code>1.0.0-SNAPSHOT</code>, to try.",
+      "Version 1.0.0 of the connectors is not out yet. What exists today is <code>1.0.0-SNAPSHOT</code>, to try.",
       "tenavu is not a product of Salesforce or MuleSoft. Mule and MuleSoft are trademarks of Salesforce, Inc.",
     ],
     all: "All documentation",
@@ -30,7 +30,7 @@ export const UI = {
     cloudhubLog: "the application's log on CloudHub",
     copyFile: (path: string) => `Copy the code for ${path}`,
     docsLead: "Choose what you use.",
-    docsSearch: "The documentation of tenavu, the open-source connectors for Mule 4.",
+    docsSearch: "The documentation of tenavu: open-source connectors for Mule 4, and skills for Claude Code.",
   },
   pt: {
     html: "pt-BR",
@@ -39,7 +39,7 @@ export const UI = {
     language: "PT: ler em português",
     footer: [
       "Código aberto, por Bruno Souza. Conectores e ferramentas com licença Apache-2.0, skills com MIT.",
-      "A versão 1.0.0 ainda não saiu. O que existe hoje é o <code>1.0.0-SNAPSHOT</code>, para testar.",
+      "A versão 1.0.0 dos conectores ainda não saiu. O que existe hoje é o <code>1.0.0-SNAPSHOT</code>, para testar.",
       "O tenavu não é um produto da Salesforce nem da MuleSoft. Mule e MuleSoft são marcas da Salesforce, Inc.",
     ],
     all: "Todas as docs",
@@ -57,6 +57,6 @@ export const UI = {
     cloudhubLog: "o log da aplicação no CloudHub",
     copyFile: (path: string) => `Copiar o código de ${path}`,
     docsLead: "Escolha o que você usa.",
-    docsSearch: "A documentação do tenavu, os conectores de código aberto para o Mule 4.",
+    docsSearch: "A documentação do tenavu: conectores de código aberto para o Mule 4 e skills para o Claude Code.",
   },
 } as const;

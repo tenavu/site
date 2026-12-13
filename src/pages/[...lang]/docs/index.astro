@@ -25,7 +25,7 @@ const ui = UI[lang];
             </h2>
             <p>{product.what[lang]}</p>
             <ul>
-              {product.groups[0]!.pages.map((page) => (
+              {product.groups.flatMap((group) => group.pages).slice(0, 4).map((page) => (
                 <li>
                   <a href={url(lang, docPath(product.key, page.slug))}>{page.name[lang]}</a>
                 </li>
