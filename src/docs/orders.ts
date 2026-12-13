@@ -25,9 +25,8 @@ export const found = (name: Name, fields: Event): Event => {
   return all[0]!;
 };
 
-/** A row of a log: when it was written, since the first one, and by which API. */
+/** A row of a log, with the API that wrote it. No times: each side ran once, and that does not compare speed. */
 export interface Row {
-  ms: number;
   app: string;
   text: string;
   more?: string;

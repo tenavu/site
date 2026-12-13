@@ -52,7 +52,7 @@ const en = {
   step: "You write one step",
   stepLead: "It goes at the point of the flow where the action ends.",
   stepClient:
-    "Keep the <code>client_id</code> in a variable at the start of the flow, as here. After an HTTP call, the attributes may belong to another response.",
+    "Keep the <code>client_id</code> in a variable at the start of the flow: here it is <code>vars.clientId</code>. After an HTTP call, the attributes may belong to another response.",
   stepSafe: "The step never breaks the flow. When a line cannot be written, the log has a warning that says why.",
   code: `The code is from the <a href="https://github.com/tenavu/tenavu-tests/tree/main/layers">three test APIs</a>.`,
   outcome: "The outcome is always one of three",
@@ -69,7 +69,7 @@ const en = {
   user: "You can also give the user. It comes out hidden, unless you allow it.",
   not: "What it does not do",
   notText:
-    "It does not store the lines or guarantee their delivery. They go to the application's log, and how long they stay there depends on your log tool.",
+    "It does not store the lines or guarantee their delivery. They go to the application's log, and CloudHub keeps 100 MB or 30 days of it, whichever comes first.",
   keep: "Keep the lines for longer",
 };
 const pt: typeof en = {
@@ -87,7 +87,7 @@ const pt: typeof en = {
   step: "Você escreve um passo",
   stepLead: "Ele fica no ponto do flow em que a ação termina.",
   stepClient:
-    "Guarde o <code>client_id</code> em uma variável no começo do flow, como aqui. Depois de uma chamada HTTP, os atributos podem ser de outra resposta.",
+    "Guarde o <code>client_id</code> em uma variável no começo do flow: aqui, é a <code>vars.clientId</code>. Depois de uma chamada HTTP, os atributos podem ser de outra resposta.",
   stepSafe: "O passo nunca derruba o flow. Quando uma linha não pode ser escrita, o log tem um aviso com o motivo.",
   code: `O código é das <a href="https://github.com/tenavu/tenavu-tests/tree/main/layers">três APIs de teste</a>.`,
   outcome: "O resultado é sempre um de três",
@@ -104,13 +104,13 @@ const pt: typeof en = {
   user: "Você também pode informar o usuário. Ele sai escondido, a não ser que você libere.",
   not: "O que ele não faz",
   notText:
-    "Ele não guarda as linhas nem garante a entrega. Elas vão para o log da aplicação, e o tempo que ficam lá depende da sua ferramenta de log.",
+    "Ele não guarda as linhas nem garante a entrega. Elas vão para o log da aplicação, e o CloudHub guarda 100 MB ou 30 dias dele, o que vier primeiro.",
   keep: "Guardar as linhas por mais tempo",
 };
 const t = { en, pt }[lang];
-const rows = lines.map(({ app, timestamp, level, message }) => {
+const rows = lines.map(({ app, level, message }) => {
   const bad = level === "ERROR";
-  return { ms: timestamp - lines[0]!.timestamp, app, bad, text: bad ? t.block : message, more: bad ? inBlock(message) : undefined };
+  return { app, bad, text: bad ? t.block : message, more: bad ? inBlock(message) : undefined };
 });
 ---
 

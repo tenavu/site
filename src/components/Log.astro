@@ -9,9 +9,8 @@ const { rows } = Astro.props;
 
 <ol class="log">
   {
-    rows.map(({ ms, app, text, more, bad }) => (
+    rows.map(({ app, text, more, bad }) => (
       <li class:list={{ bad }}>
-        <span class="mono">{ms} ms</span>
         <span>{LAYERS[app]}</span>
         <span>
           <strong>{text}</strong>
