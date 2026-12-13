@@ -19,6 +19,9 @@ interface Props {
 }
 const { lang, path, title, description, missing = false } = Astro.props;
 const ui = UI[lang];
+const CONTRIBUTE = "/docs/contribute/";
+const contributing = path.startsWith(CONTRIBUTE);
+const here = (section: string, active: boolean) => (path === section ? "page" : active ? "true" : undefined);
 const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
 ---
 
@@ -44,10 +47,10 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
       )
     }
   </head>
-  <body>
+  <body id="top">
     <header class="top">
       <a class="name" href={url(lang, "/")}><Fragment set:html={mark(30)} /><span>tenavu</span></a>
-      <nav aria-label={ui.main}>
+      <nav class="menu" aria-label={ui.main}>
         <a href={url(lang, "/#connectors")}>{ui.connectors}</a>
         {
           (["skills", "tools"] as const).map((key) => (
@@ -56,28 +59,32 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
             </a>
           ))
         }
-        <a href={url(lang, "/docs/")} aria-current={path === "/docs/" ? "page" : path.startsWith("/docs/") ? "true" : undefined}>{ui.docs}</a>
-        <span class="lang">
-          {
-            LANGS.map((l) =>
-              l === lang ? (
-                <strong>{l.toUpperCase()}</strong>
-              ) : (
-                <a href={url(l, path)} lang={UI[l].html} hreflang={UI[l].html} aria-label={UI[l].language}>
-                  {l.toUpperCase()}
-                </a>
-              ),
-            )
-          }
-        </span>
+        <a href={url(lang, "/docs/")} aria-current={here("/docs/", path.startsWith("/docs/") && !contributing)}>{ui.docs}</a>
+        <a href={url(lang, CONTRIBUTE)} aria-current={here(CONTRIBUTE, contributing)}>{ui.contributeMenu}</a>
+      </nav>
+      <nav class="lang" aria-label={ui.languages}>
+        {
+          LANGS.map((l) =>
+            l === lang ? (
+              <strong aria-current="true">{l.toUpperCase()}</strong>
+            ) : (
+              <a href={url(l, path)} lang={UI[l].html} hreflang={UI[l].html} aria-label={UI[l].language}>
+                {l.toUpperCase()}
+              </a>
+            ),
+          )
+        }
       </nav>
     </header>
     <main><slot /></main>
     <footer>
       <div class="in">
-        <p class="name"><Fragment set:html={mark(30)} /><span>tenavu</span></p>
+        <div class="ends">
+          <p class="name"><Fragment set:html={mark(30)} /><span>tenavu</span></p>
+          <a class="button plain up" href="#top">{ui.top}</a>
+        </div>
         {ui.footer.map((text) => <p set:html={text} />)}
-        <p><a href={url(lang, "/docs/contribute/")}>{ui.contribute}</a></p>
+        <p><a href={url(lang, CONTRIBUTE)}>{ui.contribute}</a></p>
       </div>
     </footer>
   </body>

@@ -8,7 +8,7 @@ export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang 
 const { lang } = Astro.props as { lang: Lang };
 const ui = UI[lang];
 const CONTRIBUTE = url(lang, docPath("contribute", "index"));
-const CONTRACT = "https://github.com/tenavu/tenavu-contract";
+const CONTRACT = url(lang, docPath("contribute", "contract"));
 const t = {
   en: {
     example: "The example application",
@@ -20,7 +20,7 @@ const t = {
     change: "Do you want to change a connector?",
     changeText: "Where the code is, what a change in the contract reaches, and how to test it.",
     changeLink: "See how to contribute",
-    contractLink: "Read the contract, on GitHub",
+    contractLink: "See what each field means",
   },
   pt: {
     example: "O aplicativo de exemplo",
@@ -32,7 +32,7 @@ const t = {
     change: "Quer mudar um conector?",
     changeText: "Onde está o código, até onde vai uma mudança no contrato e como testar.",
     changeLink: "Ver como contribuir",
-    contractLink: "Ler o contrato, no GitHub (em inglês)",
+    contractLink: "Ver o que cada campo significa",
   },
 }[lang];
 ---
@@ -48,7 +48,7 @@ const t = {
         PRODUCTS.map((product) => (
           <section>
             <h2>
-              <Fragment set:html={mark(40, product.sign)} />
+              <a class="sign" href={url(lang, `/${product.key}/`)} tabindex="-1" aria-hidden="true"><Fragment set:html={mark(40, product.sign)} /></a>
               <a href={url(lang, `/${product.key}/`)}>tenavu-{product.key}</a>
             </h2>
             <p>{product.what[lang]}</p>
@@ -76,7 +76,7 @@ const t = {
           <h2>{t.contract}</h2>
           <p>{t.contractText}</p>
           <p>{t.contractWhen}</p>
-          <p><a class="go" href={`${CONTRACT}/blob/main/docs/contract.md`}>{t.contractLink}</a></p>
+          <p><a class="go" href={CONTRACT}>{t.contractLink}</a></p>
         </div>
       </div>
     </div>

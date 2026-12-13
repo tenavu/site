@@ -1,6 +1,6 @@
 # The event
 
-One line of JSON. The names come from [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), and what it does not have starts with `tenavu.`. The schema is in the [contract](https://github.com/tenavu/tenavu-contract/blob/main/schemas/log-event.schema.json).
+One line of JSON. The names come from [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), and what it does not have starts with `tenavu.`. This page has the ones that you use most. [The contract](../contribute/contract.md) explains every field, and there is a [schema](https://github.com/tenavu/tenavu-contract/blob/main/schemas/log-event.schema.json).
 
 ## In every event
 
