@@ -1,0 +1,185 @@
+---
+import Copy from "../../components/Copy.astro";
+import { inFile, shown } from "../../docs/code";
+import { LANGS, type Lang } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+
+const MULESOFT = "https://docs.mulesoft.com/";
+const SECURE = `${MULESOFT}mule-runtime/latest/secure-configuration-properties`;
+/** The example of MuleSoft's documentation. A test of tenavu-tools checks that the tool gives the same result. */
+const RESULT = "![8q5e1+jy0cND2iV2WPThahmz6XsDwB6Z]";
+
+const en = {
+  title: "Encrypt a password without pasting it into a website",
+  name: "Tools",
+  description: "Secure Properties encrypts the values of your Mule properties on your own machine, with MuleSoft's tool.",
+  lead: "Secure Properties opens in your browser, but runs on your machine. The key and the value never leave it.",
+  use: "Use it now",
+  example: "You type, it gives back a value ready to paste",
+  typed: "What you type",
+  fields: "Algorithm  Blowfish\nMode       CBC\nKey        mulesoft\nValue      some value to encrypt",
+  result: "The result, in a .properties file",
+  exampleNote:
+    "It is the example from MuleSoft's documentation, with the same result. MuleSoft's own tool does the encryption, and Mule reads the value when the application uses the same key, algorithm and mode. In a YAML file, put the value in quotes. Do not use this key for a secret of yours.",
+  why: "Why it does not live on a website",
+  whyLead:
+    "Because, to encrypt a password, you have to send it in the clear. If the tool is on a website, the password leaves your environment before it is protected.",
+  website: "On a website",
+  risks: [
+    "The key goes with the password. Whoever has the key can decrypt everything you encrypted with it.",
+    "They can stay in the log of a server that is not yours.",
+    "The website's code can change without you knowing.",
+  ],
+  machine: "On your machine",
+  gains: [
+    "The server only answers your own computer. Not even the company network can reach it.",
+    "The tool does not write the key or the value to its log.",
+    "MuleSoft's file is checked before it runs.",
+  ],
+  official:
+    "MuleSoft says that its file, which runs on your machine, is the only supported method, and that it does not support third-party tools. This one is only a screen for that file, and it is not official.",
+  read: "Read it at MuleSoft",
+  used: "Have you used a website like that?",
+  usedText:
+    "There is no way to know what it kept. The safest thing is to change the password and the key. And do not put this tool on a server, not even on the internal network: each person runs their own.",
+  need: "You need Git, Python 3 and Java 17.",
+  start: "Download and start",
+  startText: "The first time, it asks before it downloads MuleSoft's tool, and checks the file.",
+  terminal: "In the terminal",
+  open: "Open it in the browser",
+  openText: "Pick your application's algorithm and mode. With the same fields, it also decrypts.",
+  address: "The address",
+  app: "Use it in the application",
+  appText: "The key does not go in the file. MuleSoft explains how the application gets it.",
+  secure: "Secure Configuration Properties, at MuleSoft",
+  protect: "Protect properties on CloudHub 2.0, at MuleSoft",
+};
+const pt: typeof en = {
+  title: "Cifre uma senha sem colar ela em um site",
+  name: "Ferramentas",
+  description: "O Secure Properties cifra os valores das suas propriedades do Mule na sua máquina, com a ferramenta da MuleSoft.",
+  lead: "O Secure Properties abre no seu navegador, mas roda na sua máquina. A chave e o valor não saem dela.",
+  use: "Usar agora",
+  example: "Você digita, ele devolve pronto para colar",
+  typed: "O que você digita",
+  fields: en.fields,
+  result: "O resultado, em um arquivo .properties",
+  exampleNote:
+    "É o exemplo da documentação da MuleSoft, com o mesmo resultado. Quem cifra é a ferramenta oficial dela, e o Mule lê o valor quando a chave, o algoritmo e o modo da aplicação são os mesmos. Em um arquivo YAML, coloque o valor entre aspas. Não use essa chave em um segredo seu.",
+  why: "Por que ela não fica em um site",
+  whyLead:
+    "Porque, para cifrar, é preciso mandar a senha aberta. Se a ferramenta fica em um site, a senha sai do seu ambiente antes de ser protegida.",
+  website: "Em um site",
+  risks: [
+    "A chave vai junto com a senha. Quem tem a chave decifra tudo o que você cifrou com ela.",
+    "Elas podem ficar no log de um servidor que não é seu.",
+    "O código do site pode mudar sem você saber.",
+  ],
+  machine: "Na sua máquina",
+  gains: [
+    "O servidor só atende o seu computador. Nem a rede da empresa alcança.",
+    "A ferramenta não escreve a chave nem o valor no log dela.",
+    "O arquivo da MuleSoft é conferido antes de rodar.",
+  ],
+  official:
+    "A MuleSoft diz que o arquivo dela, que roda na sua máquina, é o único método suportado, e que não dá suporte a ferramentas de terceiros. Esta é só uma tela para esse arquivo, e não é oficial.",
+  read: "Ler na MuleSoft",
+  used: "Já usou um site desses?",
+  usedText:
+    "Não dá para saber o que ele guardou. O mais seguro é trocar a senha e a chave. E não publique esta ferramenta em um servidor, nem na rede interna: cada pessoa roda a sua.",
+  need: "Você precisa do Git, do Python 3 e do Java 17.",
+  start: "Baixe e inicie",
+  startText: "Na primeira vez, ele pergunta antes de baixar a ferramenta da MuleSoft, e confere o arquivo.",
+  terminal: "No terminal",
+  open: "Abra no navegador",
+  openText: "Escolha o algoritmo e o modo da sua aplicação. Com os mesmos campos, ele também decifra.",
+  address: "O endereço",
+  app: "Use na aplicação",
+  appText: "A chave não vai no arquivo. A MuleSoft explica como a aplicação a recebe.",
+  secure: "Secure Configuration Properties, na MuleSoft",
+  protect: "Proteger propriedades no CloudHub 2.0, na MuleSoft",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/tools/" title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="in hero">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="actions">
+      <a class="button" href="#use">{t.use}</a>
+      <a class="button plain" href="https://github.com/tenavu/tenavu-tools">GitHub</a>
+    </p>
+  </section>
+  <section class="in band first">
+    <h2>{t.example}</h2>
+    <div class="split even">
+      <Fragment set:html={shown(lang, t.typed, t.fields)} />
+      <Fragment set:html={shown(lang, t.result, `db.password=${RESULT}`, { lit: [RESULT] })} />
+    </div>
+    <p class="note">{t.exampleNote}</p>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.why}</h2>
+      <p class="lead">{t.whyLead}</p>
+      <div class="split even">
+        <div>
+          <h3>{t.website}</h3>
+          <ul class="plain-list">{t.risks.map((text) => <li>{text}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{t.machine}</h3>
+          <ul class="plain-list">{t.gains.map((text) => <li>{text}</li>)}</ul>
+        </div>
+      </div>
+      <p class="note">{t.official} <a class="go" href={SECURE}>{t.read}</a></p>
+      <div class="notice">
+        <h3>{t.used}</h3>
+        <p>{t.usedText}</p>
+      </div>
+    </div>
+  </section>
+  <section class="rule" id="use">
+    <div class="in band">
+      <h2>{t.use}</h2>
+      <p class="lead">{t.need}</p>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>{t.start}</h3>
+            <p>{t.startText}</p>
+          </div>
+          <Fragment
+            set:html={inFile(
+              lang,
+              t.terminal,
+              "git clone https://github.com/tenavu/tenavu-tools.git\ncd tenavu-tools/secure-properties\npython3 server.py",
+            )}
+          />
+        </li>
+        <li>
+          <div>
+            <h3>{t.open}</h3>
+            <p>{t.openText}</p>
+          </div>
+          <Fragment set:html={inFile(lang, t.address, "http://127.0.0.1:8765")} />
+        </li>
+        <li>
+          <div>
+            <h3>{t.app}</h3>
+            <p>{t.appText}</p>
+          </div>
+          <div>
+            <p><a class="go" href={SECURE}>{t.secure}</a></p>
+            <p><a class="go" href={`${MULESOFT}cloudhub-2/ch2-protect-app-props`}>{t.protect}</a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>

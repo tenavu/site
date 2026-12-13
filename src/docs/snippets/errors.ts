@@ -18,11 +18,14 @@ const SUITE = "src/test/munit/payments-test-suite.xml";
 const SHIPPED = "tenavu-errors:src/main/resources/tenavu/errors.xml";
 const EXPERIENCE = "tenavu-tests:layers/orders-exp-api/src/main/resources/app.properties";
 
-const withLogger = plain(cut(GLOBAL, "<tenavu-errors:config"));
-const alone = swap(withLogger, / loggerWritesEvent="true"/, "");
-const handlerWithLogger = plain(`${cut(HANDLER, "<configuration ")}\n\n${block(HANDLER, "<error-handler name=")}`);
+export const withLogger = plain(cut(GLOBAL, "<tenavu-errors:config"));
+export const alone = swap(withLogger, / loggerWritesEvent="true"/, "");
+export const handlerWithLogger = plain(
+  `${cut(HANDLER, "<configuration ")}\n\n${block(HANDLER, "<error-handler name=")}`,
+);
 /** The same handler for an application without tenavu-logger: step 3 is the event of the logger. */
-const handlerAlone = swap(handlerWithLogger, /\n *<!-- 3\. One error event[\s\S]*?<\/choice>/, "");
+export const LOGGER_STEP = /\n *<!-- 3\. One error event[\s\S]*?<\/choice>/;
+const handlerAlone = swap(handlerWithLogger, LOGGER_STEP, "");
 
 const environment = ["<global-property", 'file="properties/config.yaml"', 'file="properties/config-$'];
 /** The call to the card processor, with only its error mapping. */

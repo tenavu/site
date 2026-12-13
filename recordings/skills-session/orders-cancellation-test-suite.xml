@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
+      xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:os="http://www.mulesoft.org/schema/mule/os"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+        http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+
+  <!-- POST /orders/{orderId}/cancellation, tested through the listener and the router (MUNIT-5).
+       Test names cite the requirement IDs of docs/order-cancellation/requirements.md (R1 to R12) and of the profile (R13, R14).
+       The backend call is mocked by its doc:name; every test starts with an empty idempotency store. -->
+  <munit:config name="orders-cancellation-test-suite.xml"/>
+
+  <http:request-config name="cancel-test-client-config">
+    <http:request-connection host="localhost" port="${http.port}"/>
+  </http:request-config>
+
+  <!-- Sends a cancellation. In: vars.orderId, vars.key (null leaves the header out), vars.body (JSON text). -->
+  <sub-flow name="send-cancellation" doc:description="Test helper: sends POST /api/orders/{orderId}/cancellation with the Idempotency-Key and body in vars.">
+    <http:request config-ref="cancel-test-client-config" method="POST" path="#['/api/orders/' ++ vars.orderId ++ '/cancellation']" doc:name="Send cancellation">
+      <http:body>#[output application/json --- read(vars.body, 'application/json')]</http:body>
+      <http:headers>#[{ 'Content-Type': 'application/json' } ++ (if (vars.key == null) {} else { 'Idempotency-Key': vars.key })]</http:headers>
+      <http:response-validator><http:success-status-code-validator values="100..599"/></http:response-validator>
+    </http:request>
+  </sub-flow>
+
+  <munit:before-test name="clear-idempotency-store" description="Each test starts with no remembered key">
+    <os:clear objectStore="orders-cancellation-idempotency-store"/>
+  </munit:before-test>
+
+  <munit:test name="r1-r3-r4-cancel-order-gives-201-test" description="R1, R3, R4: the backend gets the reason; the client gets 201 with orderId, status CANCELLED, reason and a Location">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 201 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+      <munit-tools:spy processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:before-call>
+          <munit-tools:assert-that expression="#[output application/java --- payload]" is='#[MunitTools::equalTo({ reason: "WRONG_ITEM" })]'/>
+          <munit-tools:assert-that expression="#[vars.orderId]" is='#[MunitTools::equalTo("ORD-000123")]'/>
+        </munit-tools:before-call>
+      </munit-tools:spy>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-201"/>
+      <set-variable variableName="body" value='{"reason":"WRONG_ITEM"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(201)]"/>
+      <munit-tools:assert-that expression="#[payload.orderId]" is='#[MunitTools::equalTo("ORD-000123")]'/>
+      <munit-tools:assert-that expression="#[payload.status]" is='#[MunitTools::equalTo("CANCELLED")]'/>
+      <munit-tools:assert-that expression="#[payload.reason]" is='#[MunitTools::equalTo("WRONG_ITEM")]'/>
+      <munit-tools:assert-that expression="#[attributes.headers.location]" is='#[MunitTools::equalTo("/api/orders/ORD-000123/cancellation")]'/>
+      <munit-tools:verify-call processor="http:request" times="1">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r2-every-allowed-reason-is-accepted-test" description="R2: CHANGED_MIND, WRONG_ITEM and LATE are each accepted">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 201 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="statuses" value="#[[]]"/>
+      <foreach collection="#[['CHANGED_MIND', 'WRONG_ITEM', 'LATE']]">
+        <set-variable variableName="key" value="#['key-' ++ payload]"/>
+        <set-variable variableName="body" value="#[write({ reason: payload }, 'application/json')]"/>
+        <flow-ref name="send-cancellation"/>
+        <set-variable variableName="statuses" value="#[vars.statuses + attributes.statusCode]"/>
+      </foreach>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[vars.statuses]" is="#[MunitTools::equalTo([201, 201, 201])]"/>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r5-missing-reason-gives-400-test" description="R5: a body without reason is a 400 and never reaches the backend">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-400a"/>
+      <set-variable variableName="body" value="{}"/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(400)]"/>
+      <munit-tools:verify-call processor="http:request" times="0">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r2-r6-unknown-reason-gives-400-test" description="R2, R6: a reason outside the list is a 400 and never reaches the backend">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-400b"/>
+      <set-variable variableName="body" value='{"reason":"BORED"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(400)]"/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("BAD_REQUEST")]'/>
+      <munit-tools:verify-call processor="http:request" times="0">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r10-missing-idempotency-key-gives-400-test" description="R10: a request without Idempotency-Key is a 400 and never reaches the backend">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="#[null]"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(400)]"/>
+      <munit-tools:verify-call processor="http:request" times="0">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r7-unknown-order-gives-404-test" description="R7: the backend's 404 reaches the client as 404 ORDER_NOT_FOUND">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 404 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-999999"/>
+      <set-variable variableName="key" value="key-404"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(404)]"/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("ORDER_NOT_FOUND")]'/>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r8-shipped-order-gives-409-order-already-shipped-test" description="R8: the backend's 409 reaches the client as 409 ORDER_ALREADY_SHIPPED">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 409 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-409"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(409)]"/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("ORDER_ALREADY_SHIPPED")]'/>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r9-r14-backend-timeout-gives-504-with-retry-after-test" description="R9, R14: a backend timeout is a 504 with Retry-After: 30, never the raw error">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:error typeId="HTTP:TIMEOUT"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-504"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(504)]"/>
+      <munit-tools:assert-that expression="#[attributes.headers.'retry-after']" is='#[MunitTools::equalTo("30")]'/>
+      <munit-tools:assert-that expression="#[payload]" is='#[MunitTools::equalTo({ code: "BACKEND_TIMEOUT", message: "The orders backend did not answer in time" })]'/>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r14-backend-unreachable-gives-503-with-retry-after-test" description="R14: a backend that cannot be reached is a 503 with Retry-After: 30">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:error typeId="HTTP:CONNECTIVITY"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-503"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(503)]"/>
+      <munit-tools:assert-that expression="#[attributes.headers.'retry-after']" is='#[MunitTools::equalTo("30")]'/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("BACKEND_UNAVAILABLE")]'/>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r11-r12-repeated-key-cancels-once-and-gets-first-answer-test" description="R11, R12: the same key twice calls the backend once; the repeat gets the same 201, body and Location">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 201 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-repeat"/>
+      <set-variable variableName="body" value='{"reason":"CHANGED_MIND"}'/>
+      <flow-ref name="send-cancellation"/>
+      <set-variable variableName="first" value="#[output application/java --- { status: attributes.statusCode, location: attributes.headers.location, body: payload }]"/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[vars.first.status]" is="#[MunitTools::equalTo(201)]"/>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(201)]"/>
+      <munit-tools:assert-that expression="#[attributes.headers.location]" is="#[MunitTools::equalTo(vars.first.location)]"/>
+      <munit-tools:assert-that expression="#[output application/java --- payload]" is="#[MunitTools::equalTo(vars.first.body)]"/>
+      <munit-tools:verify-call processor="http:request" times="1">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r12-repeat-after-already-shipped-gets-the-same-409-test" description="R12: a repeat of a request answered 409 ORDER_ALREADY_SHIPPED gets that answer again, without calling the backend">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 409 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-repeat-409"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(409)]"/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("ORDER_ALREADY_SHIPPED")]'/>
+      <munit-tools:verify-call processor="http:request" times="1">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r11-different-keys-each-reach-the-backend-test" description="R11: the store does not over-block, two different keys are two cancellations">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:payload value='#[output application/json --- {}]' mediaType="application/json"/>
+          <munit-tools:attributes value="#[{ statusCode: 201 }]"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-a"/>
+      <flow-ref name="send-cancellation"/>
+      <set-variable variableName="orderId" value="ORD-000124"/>
+      <set-variable variableName="key" value="key-b"/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(201)]"/>
+      <munit-tools:verify-call processor="http:request" times="2">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r13-repeat-after-504-gives-409-and-keeps-the-key-test" description="R13 (ACME-IDEM-1): after a 504 the outcome is unknown; the repeat gets 409 IDEMPOTENCY_KEY_IN_PROGRESS and the backend is not called again">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:error typeId="HTTP:TIMEOUT"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-after-504"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+      <set-variable variableName="firstStatus" value="#[attributes.statusCode]"/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[vars.firstStatus]" is="#[MunitTools::equalTo(504)]"/>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(409)]"/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("IDEMPOTENCY_KEY_IN_PROGRESS")]'/>
+      <munit-tools:verify-call processor="http:request" times="1">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+
+  <munit:test name="r11-backend-rejection-releases-the-key-test" description="R11: a backend 400 means nothing was cancelled; the key is released, so a resend reaches the backend again">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="orders-api-main"/>
+      <munit:enable-flow-source value="post:\orders\(orderId)\cancellation:application\json:orders-api-config"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:error typeId="HTTP:BAD_REQUEST"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <set-variable variableName="orderId" value="ORD-000123"/>
+      <set-variable variableName="key" value="key-rejected"/>
+      <set-variable variableName="body" value='{"reason":"LATE"}'/>
+      <flow-ref name="send-cancellation"/>
+      <flow-ref name="send-cancellation"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:assert-that expression="#[attributes.statusCode]" is="#[MunitTools::equalTo(502)]"/>
+      <munit-tools:assert-that expression="#[payload.code]" is='#[MunitTools::equalTo("BACKEND_ERROR")]'/>
+      <munit-tools:verify-call processor="http:request" times="2">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Cancel order in backend"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+    </munit:validation>
+  </munit:test>
+</mule>

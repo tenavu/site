@@ -35,6 +35,13 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
     <header class="top">
       <a class="name" href={url(lang, "/")}><Fragment set:html={mark(30)} /><span>tenavu</span></a>
       <nav aria-label={ui.main}>
+        {
+          (["skills", "tools"] as const).map((key) => (
+            <a href={url(lang, `/${key}/`)} aria-current={path === `/${key}/` ? "page" : undefined}>
+              {ui[key]}
+            </a>
+          ))
+        }
         <a href={url(lang, "/docs/")} aria-current={path === "/docs/" ? "page" : path.startsWith("/docs/") ? "true" : undefined}>{ui.docs}</a>
         <span class="lang">
           {

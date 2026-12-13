@@ -19,7 +19,7 @@ const COMPANY = "src/main/resources/tenavu/policies/acme-baseline.yaml";
 
 const config = cut(GLOBAL, "<tenavu-logger:config", "/>");
 /** The smallest configuration: the one of the example, with only the field that is required. */
-const smallest = `<tenavu-logger:config ${["name", "environmentName"]
+export const smallest = `<tenavu-logger:config ${["name", "environmentName"]
   .map((field) => {
     const found = config.match(new RegExp(`\\s${field}="[^"]*"`));
     if (!found) throw new Error(`${GLOBAL}: the configuration of the logger has no ${field}`);
@@ -33,7 +33,7 @@ const logCall = uncommented(
 );
 having(logCall.slice(0, logCall.indexOf("<http:request")), 'peer="', 'target="');
 having(block(SETTLEMENTS, '<try doc:name="The file is a copy"'), "<file:write", "<on-error-continue");
-const automatic = having(
+export const automatic = having(
   cut(PROPERTIES, "trace.flows.enabled:", "trace.peers."),
   'trace.flows.enabled: "true"',
   'trace.calls.enabled: "true"',

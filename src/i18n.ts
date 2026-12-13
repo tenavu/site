@@ -9,6 +9,9 @@ export const UI = {
     html: "en",
     main: "Main",
     docs: "Docs",
+    skills: "Skills",
+    tools: "Tools",
+    skip: "Skip the animation",
     add: "Add it to my application",
     language: "EN: read in English",
     footer: [
@@ -37,6 +40,9 @@ export const UI = {
     html: "pt-BR",
     main: "Principal",
     docs: "Docs",
+    skills: "Skills",
+    tools: "Ferramentas",
+    skip: "Pular a animação",
     add: "Colocar na minha aplicação",
     language: "PT: ler em português",
     footer: [

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+      xmlns:os="http://www.mulesoft.org/schema/mule/os"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd
+        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+
+  <!-- The listener flow: every request goes through the router, which checks it against the spec. -->
+  <flow name="orders-api-main" doc:description="Receives every request under /api, routes it through the APIkit router, and maps the router's errors to responses.">
+    <http:listener config-ref="orders-api-listener-config" path="/api/*" doc:name="Listen for API requests">
+      <http:response statusCode="#[vars.httpStatus default 200]">
+        <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+      </http:response>
+      <http:error-response statusCode="#[vars.httpStatus default 500]">
+        <http:body>#[payload]</http:body>
+        <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+      </http:error-response>
+    </http:listener>
+    <apikit:router config-ref="orders-api-config" doc:name="Route by the spec"/>
+    <error-handler doc:name="Router error handler">
+      <on-error-propagate type="APIKIT:BAD_REQUEST" doc:name="On bad request">
+        <set-variable variableName="httpStatus" value="400" doc:name="Set status 400"/>
+        <set-payload doc:name="Build bad request error" value='#[output application/json --- { code: "BAD_REQUEST", message: "The request does not match the API spec" }]'/>
+      </on-error-propagate>
+      <on-error-propagate type="APIKIT:NOT_FOUND" doc:name="On resource not found">
+        <set-variable variableName="httpStatus" value="404" doc:name="Set status 404"/>
+        <set-payload doc:name="Build not found error" value='#[output application/json --- { code: "RESOURCE_NOT_FOUND", message: "No such resource" }]'/>
+      </on-error-propagate>
+      <on-error-propagate type="APIKIT:METHOD_NOT_ALLOWED" doc:name="On method not allowed">
+        <set-variable variableName="httpStatus" value="405" doc:name="Set status 405"/>
+        <set-payload doc:name="Build method not allowed error" value='#[output application/json --- { code: "METHOD_NOT_ALLOWED", message: "Method not allowed" }]'/>
+      </on-error-propagate>
+      <on-error-propagate type="APIKIT:UNSUPPORTED_MEDIA_TYPE" doc:name="On unsupported media type">
+        <set-variable variableName="httpStatus" value="415" doc:name="Set status 415"/>
+        <set-payload doc:name="Build unsupported media type error" value='#[output application/json --- { code: "UNSUPPORTED_MEDIA_TYPE", message: "Unsupported media type" }]'/>
+      </on-error-propagate>
+      <on-error-propagate type="ORDERS:NOT_FOUND" doc:name="On order not found">
+        <set-variable variableName="httpStatus" value="404" doc:name="Set status 404"/>
+        <set-payload doc:name="Build order not found error" value='#[output application/json --- { code: "ORDER_NOT_FOUND", message: "No order with this id" }]'/>
+      </on-error-propagate>
+    </error-handler>
+  </flow>
+
+  <!-- APIkit implementation flows: the name is <method>:\<resource>:<apikit config>, one per operation of the spec. -->
+  <flow name="get:\orders:orders-api-config" doc:description="APIkit implementation of GET /orders; hands the work to list-orders-flow.">
+    <flow-ref name="list-orders-flow" doc:name="List orders"/>
+  </flow>
+
+  <flow name="get:\orders\(orderId):orders-api-config" doc:description="APIkit implementation of GET /orders/{orderId}; hands the work to get-order-flow.">
+    <flow-ref name="get-order-flow" doc:name="Get the order"/>
+  </flow>
+
+  <flow name="post:\orders\(orderId)\cancellation:application\json:orders-api-config" doc:description="APIkit implementation of POST /orders/{orderId}/cancellation; hands the work to acme-orders-cancel-flow.">
+    <flow-ref name="acme-orders-cancel-flow" doc:name="Cancel the order"/>
+  </flow>
+
+  <!-- Idempotent Receiver keyed by orderId + Idempotency-Key: claim the key, call the backend, record the answer.
+       The backend has no idempotency key and e-mails the customer on every cancellation it receives,
+       so this store is the only guard against a resend cancelling twice. -->
+  <flow name="acme-orders-cancel-flow" doc:description="Cancels an order in the backend once per Idempotency-Key and answers with the first answer on a repeat; sets payload, httpStatus and outboundHeaders.">
+    <set-variable variableName="orderId" value="#[output application/java --- attributes.uriParams.orderId as String]" doc:name="Keep the order id"/>
+    <set-variable variableName="reason" value="#[output application/java --- payload.reason as String]" doc:name="Keep the reason"/>
+    <set-variable variableName="idempotencyKey" value="#[output application/java --- vars.orderId ++ ':' ++ (attributes.headers['idempotency-key'] as String)]" doc:name="Build the idempotency key"/>
+    <logger level="INFO" doc:name="Log cancellation received" message='#[output application/json indent=false --- { event: "orders.cancel.entry", correlationId: correlationId, orderId: vars.orderId }]'/>
+    <set-variable variableName="claim" value="NEW" doc:name="Assume a new key"/>
+
+    <!-- 1. Claim the key before the call. failIfPresent makes the claim atomic: two resends cannot both pass. -->
+    <try doc:name="Claim the idempotency key">
+      <os:store key="#[vars.idempotencyKey]" objectStore="orders-cancellation-idempotency-store" failIfPresent="true" doc:name="Store key as in progress">
+        <os:value><![CDATA[#[output application/java --- { state: "IN_PROGRESS", at: now() as String }]]]></os:value>
+      </os:store>
+      <error-handler doc:name="On a known key">
+        <on-error-continue type="OS:KEY_ALREADY_EXISTS" doc:name="On key already stored">
+          <os:retrieve key="#[vars.idempotencyKey]" objectStore="orders-cancellation-idempotency-store" target="previous" doc:name="Read the stored answer"/>
+          <set-variable variableName="claim" value="REPEAT" doc:name="Mark as a repeat"/>
+        </on-error-continue>
+      </error-handler>
+    </try>
+
+    <choice doc:name="New key or repeat">
+      <when expression="#[vars.claim == 'REPEAT' and vars.previous.state == 'DONE']">
+        <!-- The first call has a known answer: give it again, never call the backend. -->
+        <set-variable variableName="response" value="#[vars.previous.response]" doc:name="Reuse the first answer"/>
+        <logger level="INFO" doc:name="Log repeat answered" message='#[output application/json indent=false --- { event: "orders.cancel.repeat", correlationId: correlationId, orderId: vars.orderId, status: vars.response.status }]'/>
+      </when>
+      <when expression="#[vars.claim == 'REPEAT']">
+        <!-- IN_PROGRESS: the first call is still running, or its outcome is unknown (timeout, unreachable). ACME-IDEM-1: 409. -->
+        <set-variable variableName="response" doc:name="Build key in progress answer" value='#[output application/java --- { status: 409, headers: {}, body: { code: "IDEMPOTENCY_KEY_IN_PROGRESS", message: "A request with this Idempotency-Key has no known result yet" } }]'/>
+        <logger level="WARN" doc:name="Log repeat of unknown outcome" message='#[output application/json indent=false --- { event: "orders.cancel.repeat.inProgress", correlationId: correlationId, orderId: vars.orderId, storedSince: vars.previous.at default "" }]'/>
+      </when>
+      <otherwise>
+        <flow-ref name="acme-orders-cancel-backend-flow" doc:name="Call the backend and record the answer"/>
+      </otherwise>
+    </choice>
+
+    <set-variable variableName="httpStatus" value="#[vars.response.status]" doc:name="Set the response status"/>
+    <set-variable variableName="outboundHeaders" value="#[vars.response.headers]" doc:name="Set the response headers"/>
+    <set-payload value="#[output application/json --- vars.response.body]" doc:name="Set the response body"/>
+    <logger level="INFO" doc:name="Log cancellation answered" message='#[output application/json indent=false --- { event: "orders.cancel.exit", correlationId: correlationId, orderId: vars.orderId, status: vars.httpStatus }]'/>
+  </flow>
+
+  <!-- 2. Call, 3. record. Every answer with a known outcome is stored, so a repeat gets it again. -->
+  <flow name="acme-orders-cancel-backend-flow" doc:description="Asks the backend to cancel the order, builds the answer in vars.response, and stores it, releases the key or keeps it in progress, as the outcome is known or not.">
+    <set-payload value="#[output application/json --- { reason: vars.reason }]" doc:name="Build backend cancellation request"/>
+    <try doc:name="Cancel in the backend">
+      <http:request config-ref="orders-backend-config" method="POST" path="/orders/{orderId}/cancellation" doc:name="Cancel order in backend">
+        <http:uri-params>#[{ orderId: vars.orderId }]</http:uri-params>
+        <!-- 404 and 409 are answers, not failures: they are branched on below and stored like a 201. -->
+        <http:response-validator><http:success-status-code-validator values="200..299,404,409"/></http:response-validator>
+      </http:request>
+      <choice doc:name="By backend status">
+        <when expression="#[attributes.statusCode == 404]">
+          <set-variable variableName="response" doc:name="Build order not found answer" value='#[output application/java --- { status: 404, headers: {}, body: { code: "ORDER_NOT_FOUND", message: "No order with this id" } }]'/>
+        </when>
+        <when expression="#[attributes.statusCode == 409]">
+          <set-variable variableName="response" doc:name="Build already shipped answer" value='#[output application/java --- { status: 409, headers: {}, body: { code: "ORDER_ALREADY_SHIPPED", message: "The order has already left the warehouse" } }]'/>
+        </when>
+        <otherwise>
+          <set-variable variableName="response" doc:name="Build cancelled answer" value='#[output application/java --- { status: 201, headers: { Location: "/api/orders/" ++ vars.orderId ++ "/cancellation" }, body: { orderId: vars.orderId, status: "CANCELLED", reason: vars.reason } }]'/>
+        </otherwise>
+      </choice>
+      <set-variable variableName="outcome" value="DONE" doc:name="Mark outcome known"/>
+      <error-handler doc:name="On backend failure">
+        <!-- The backend did not answer in time: it may have cancelled (and e-mailed). Keep the key in progress. -->
+        <on-error-continue type="HTTP:TIMEOUT" doc:name="On backend timeout">
+          <set-variable variableName="response" doc:name="Build timeout answer" value='#[output application/java --- { status: 504, headers: { "Retry-After": p("orders.backend.retryAfterSeconds") }, body: { code: "BACKEND_TIMEOUT", message: "The orders backend did not answer in time" } }]'/>
+          <set-variable variableName="outcome" value="UNKNOWN" doc:name="Mark outcome unknown"/>
+        </on-error-continue>
+        <!-- Mule gives a refused connect and a connection lost after sending the same type: the outcome is unknown. -->
+        <on-error-continue type="HTTP:CONNECTIVITY" doc:name="On backend unreachable">
+          <set-variable variableName="response" doc:name="Build unavailable answer" value='#[output application/java --- { status: 503, headers: { "Retry-After": p("orders.backend.retryAfterSeconds") }, body: { code: "BACKEND_UNAVAILABLE", message: "The orders backend could not be reached" } }]'/>
+          <set-variable variableName="outcome" value="UNKNOWN" doc:name="Mark outcome unknown"/>
+        </on-error-continue>
+        <!-- The backend rejected the request before processing it: nothing was cancelled, so a resend may try again. -->
+        <on-error-continue type="HTTP:BAD_REQUEST, HTTP:UNAUTHORIZED, HTTP:FORBIDDEN, HTTP:METHOD_NOT_ALLOWED, HTTP:NOT_ACCEPTABLE, HTTP:UNSUPPORTED_MEDIA_TYPE, HTTP:TOO_MANY_REQUESTS" doc:name="On backend rejection">
+          <set-variable variableName="response" doc:name="Build rejected answer" value='#[output application/java --- { status: 502, headers: {}, body: { code: "BACKEND_ERROR", message: "The orders backend gave an unexpected answer" } }]'/>
+          <set-variable variableName="outcome" value="REJECTED" doc:name="Mark outcome rejected"/>
+        </on-error-continue>
+        <!-- A 5xx or anything else: the backend may have committed. Keep the key in progress. -->
+        <on-error-continue type="ANY" doc:name="On other backend error">
+          <set-variable variableName="response" doc:name="Build backend error answer" value='#[output application/java --- { status: 502, headers: {}, body: { code: "BACKEND_ERROR", message: "The orders backend gave an unexpected answer" } }]'/>
+          <set-variable variableName="outcome" value="UNKNOWN" doc:name="Mark outcome unknown"/>
+        </on-error-continue>
+      </error-handler>
+    </try>
+
+    <choice doc:name="By outcome">
+      <when expression="#[vars.outcome == 'DONE']">
+        <os:store key="#[vars.idempotencyKey]" objectStore="orders-cancellation-idempotency-store" doc:name="Store the first answer">
+          <os:value><![CDATA[#[output application/java --- { state: "DONE", response: vars.response }]]]></os:value>
+        </os:store>
+      </when>
+      <when expression="#[vars.outcome == 'REJECTED']">
+        <os:remove key="#[vars.idempotencyKey]" objectStore="orders-cancellation-idempotency-store" doc:name="Release the key"/>
+        <logger level="ERROR" doc:name="Log backend rejection" message='#[output application/json indent=false --- { event: "orders.cancel.backendRejected", correlationId: correlationId, orderId: vars.orderId }]'/>
+      </when>
+      <otherwise>
+        <logger level="ERROR" doc:name="Log reconcile needed" message='#[output application/json indent=false --- { event: "orders.cancel.reconcile", correlationId: correlationId, orderId: vars.orderId, status: vars.response.status, note: "outcome unknown, key kept in progress" }]'/>
+      </otherwise>
+    </choice>
+  </flow>
+
+  <flow name="list-orders-flow" doc:description="Lists the orders with the requested status from the backend.">
+    <http:request config-ref="orders-backend-config" method="GET" path="/orders" doc:name="Get orders from backend">
+      <http:query-params>#[{ status: attributes.queryParams.status }]</http:query-params>
+    </http:request>
+  </flow>
+
+  <flow name="get-order-flow" doc:description="Reads one order from the backend; an unknown order raises ORDERS:NOT_FOUND.">
+    <http:request config-ref="orders-backend-config" method="GET" path="/orders/{orderId}" doc:name="Get order from backend">
+      <error-mapping sourceType="HTTP:NOT_FOUND" targetType="ORDERS:NOT_FOUND"/>
+      <http:uri-params>#[{ orderId: attributes.uriParams.orderId }]</http:uri-params>
+    </http:request>
+  </flow>
+</mule>

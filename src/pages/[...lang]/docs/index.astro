@@ -21,7 +21,7 @@ const ui = UI[lang];
           <section>
             <h2>
               <Fragment set:html={mark(40, product.sign)} />
-              {product.sign ? <a href={url(lang, `/${product.key}/`)}>tenavu-{product.key}</a> : <span>tenavu-{product.key}</span>}
+              <a href={url(lang, `/${product.key}/`)}>tenavu-{product.key}</a>
             </h2>
             <p>{product.what[lang]}</p>
             <ul>

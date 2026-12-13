@@ -12,7 +12,7 @@ const ui = UI[Astro.props.lang];
 
 <script>
   // The button shows only when JavaScript runs. Without the clipboard, it selects the code.
-  const status = document.querySelector<HTMLElement>("[role=status]")!;
+  const status = document.querySelector<HTMLElement>("[data-copied]")!;
   const words = status.dataset;
   for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
     const label = button.textContent;

@@ -12,6 +12,8 @@ What really ran, for the pages that quote it. No file has an organisation id or 
 | `orders.json` | four calls to three APIs that call each other, with the same answers simulated below: in `plain` without the connectors, with Mule's Logger and fixed messages; in `tenavu` with the three connectors. Each call ran once on each side, so the times do not compare speed. The hosts are cut | the APIs of tenavu-tests, `layers/`, on CloudHub 2.0, Mule 4.9.17, Java 17, 2026-12-13 |
 | `skills-request.md`, `skills-profile.yaml` | the request and the company's rules of a session with the six plugins of tenavu-skills | Claude Code with Claude Opus 5.5, 2026-12-13, about 9 minutes. The project was an example of the skills, with a simulated backend |
 | `skills-report.md` | what the agent answered at the end of that session, word for word | the same session. Its build was run again later, with the same result: 4 tests and 14 tests, none failed |
+| `skills-session/` | the requirements that the session got, and the contract, the flows and the tests that it wrote, as it left them | the same session |
+| `skills-first-report.md` | what the agent answered, word for word, when the request was one line and the project had no profile | another session, with the same plugins, model, project and requirements, 2026-12-13 |
 
 Also seen, with no file of its own:
 
