@@ -1,0 +1,172 @@
+---
+import answers from "../../../recordings/errors-answers.json";
+import Connector from "../../components/Connector.astro";
+import Grid from "../../components/Grid.astro";
+import { shown } from "../../docs/code";
+import { only } from "../../docs/declined";
+import { call, found } from "../../docs/orders";
+import { docPath } from "../../docs/products";
+import { LANGS, type Lang, url } from "../../i18n";
+import { cut, entry, plain, swap } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (slug: string) => url(lang, docPath("errors", slug));
+
+const RISK = "src/main/mule/impl/risk.xml";
+const TABLE = "src/main/resources/tenavu/errors.yaml";
+const { plain: mule, tenavu } = call("unauthorised");
+const why = found("unauthorised", { app: "sys", body: "Error handled" });
+const origin = String(why["service.name"]);
+if (JSON.parse(tenavu.answer.body).origin !== origin) throw new Error("The answer names another API than the event");
+const raised = plain(cut(RISK, "<raise-error")).replace(/ (type|description)=/g, "\n  $1=");
+const row = swap(entry(TABLE, "PAYMENT:OVER_LIMIT"), /(\n {2}code: .*)[\s\S]*/, "$1").replace(/^/gm, "  ");
+const json = (value: object) => JSON.stringify(value, null, 2);
+
+const en = {
+  title: "Your API's credential was refused. What does the client get?",
+  lead: "tenavu-errors picks the status and always answers in the same format. The reason stays in your log.",
+  description: "The same failure answered by Mule and by tenavu-errors, and where the reason stays.",
+  answers: "The same failure, two answers",
+  answersLead: "The card processor answered 401 to your API. Both answers were recorded on CloudHub 2.0.",
+  muleOnly: "With Mule only",
+  muleNote: "It is the default error response of the HTTP Listener. The client sees the address of an internal API.",
+  withErrors: "With tenavu-errors",
+  withNote: `The format is <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a>. The client gets a code, and the ID to ask for help.`,
+  reason: "The reason stays with you",
+  reasonLead: `Search for ${tenavu.id} in the log of the API named in <code>origin</code>.`,
+  reasonNote: `This application also uses <a href="${url(lang, "/logger/")}">tenavu-logger</a>. Without it, the event has the type and the status, but not what the other system answered.`,
+  why: "How each status is chosen",
+  event: `The error event of ${origin}, shortened`,
+  status: "The status says who has to act",
+  statusLead: "These answers are ready to use. You can change any of them.",
+  head: ["Who has to act", "Status", "What happened"],
+  rows: [
+    ["The client", "404, 422", "The record does not exist, or a field is wrong."],
+    ["Your API", "500", "The flow has a defect, or its credential was refused."],
+    ["A system below", "502, 503, 504", "It failed, is down or took too long."],
+  ],
+  all: "See every default answer",
+  yours: "Your errors have your names",
+  yoursLead: "You raise the error in the flow, and say in a file what the client gets.",
+  shortened: "shortened",
+  code: `The code is from the <a href="https://github.com/tenavu/tenavu-examples">example application</a>.`,
+  define: "Define your own errors",
+  not: "What it does not do",
+  notLead:
+    "It does not retry, open a circuit or send messages to a dead letter queue. In a flow with its own error handler, it only gets the error you pass on.",
+};
+const pt: typeof en = {
+  title: "A credencial da sua API foi recusada. O que o cliente recebe?",
+  lead: "O tenavu-errors escolhe o status e responde sempre no mesmo formato. O motivo fica no seu log.",
+  description: "A mesma falha respondida pelo Mule e pelo tenavu-errors, e onde fica o motivo.",
+  answers: "A mesma falha, duas respostas",
+  answersLead: "O processador do cartão respondeu 401 para a sua API. As duas respostas foram gravadas no CloudHub 2.0.",
+  muleOnly: "Só com o Mule",
+  muleNote: "É a resposta de erro padrão do HTTP Listener. O cliente vê o endereço de uma API interna.",
+  withErrors: "Com o tenavu-errors",
+  withNote: `O formato é o da <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a>. O cliente recebe um código e o ID para pedir ajuda.`,
+  reason: "O motivo fica com você",
+  reasonLead: `Procure ${tenavu.id} no log da API que aparece em <code>origin</code>.`,
+  reasonNote: `Esta aplicação também usa o <a href="${url(lang, "/logger/")}">tenavu-logger</a>. Sem ele, o evento tem o tipo e o status, mas não o que o outro sistema respondeu.`,
+  why: "Como cada status é escolhido",
+  event: `O evento de erro da ${origin}, encurtado`,
+  status: "O status diz quem precisa agir",
+  statusLead: "Estas respostas já vêm prontas. Você pode mudar qualquer uma.",
+  head: ["Quem precisa agir", "Status", "O que aconteceu"],
+  rows: [
+    ["O cliente", "404, 422", "O registro não existe, ou um campo está errado."],
+    ["A sua API", "500", "O flow tem um defeito, ou a credencial dela foi recusada."],
+    ["Um sistema abaixo", "502, 503, 504", "Ele falhou, está fora do ar ou demorou demais."],
+  ],
+  all: "Ver todas as respostas padrão",
+  yours: "Os seus erros têm o seu nome",
+  yoursLead: "Você levanta o erro no flow e diz em um arquivo o que o cliente recebe.",
+  shortened: "encurtado",
+  code: `O código é do <a href="https://github.com/tenavu/tenavu-examples">aplicativo de exemplo</a>.`,
+  define: "Criar os seus erros",
+  not: "O que ele não faz",
+  notLead:
+    "Ele não tenta de novo, não abre circuito e não manda mensagem para uma fila de erros. Em um flow com error handler próprio, ele só recebe o erro que você passar adiante.",
+};
+const t = { en, pt }[lang];
+---
+
+<Connector lang={lang} product="errors" install="existing-application" text={t}>
+  <section class="in band first">
+    <h2>{t.answers}</h2>
+    <p class="lead">{t.answersLead}</p>
+    <div class="split even">
+      <div>
+        <h3>{t.muleOnly}</h3>
+        <Fragment
+          set:html={shown(lang, `${mule.answer.status}, ${mule.answer.type}`, mule.answer.body, {
+            lit: [mule.answer.body.match(/https:[^']*/)![0]],
+          })}
+        />
+        <p>{t.muleNote}</p>
+      </div>
+      <div>
+        <h3>{t.withErrors}</h3>
+        <Fragment
+          set:html={shown(lang, `${tenavu.answer.status}, ${tenavu.answer.type}`, tenavu.answer.body, {
+            lit: [`"correlationId": "${tenavu.id}"`],
+          })}
+        />
+        <p set:html={t.withNote} />
+      </div>
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band split">
+      <div>
+        <h2>{t.reason}</h2>
+        <p class="lead" set:html={t.reasonLead} />
+        <p set:html={t.reasonNote} />
+        <p><a class="go" href={docs("how-it-decides")}>{t.why}</a></p>
+      </div>
+      <Fragment
+        set:html={shown(
+          lang,
+          t.event,
+          json(only(why, "tenavu.correlation_id", "error.type", "code.file.path", "code.line.number", "tenavu.upstream.body")),
+          { lit: ["invalid_credentials"] },
+        )}
+      />
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.status}</h2>
+      <p class="lead">{t.statusLead}</p>
+      <Grid head={t.head} rows={t.rows} />
+      <p class="note"><a class="go" href={docs("error-table")}>{t.all}</a></p>
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.yours}</h2>
+      <p class="lead">{t.yoursLead}</p>
+      <div class="split even">
+        <div>
+          <Fragment set:html={shown(lang, RISK, raised, { lit: ["PAYMENT:OVER_LIMIT"], copy: true })} />
+          <Fragment
+            set:html={shown(lang, `${TABLE}, ${t.shortened}`, `rows:\n${row}`, { lit: ["PAYMENT:OVER_LIMIT"], copy: true })}
+          />
+        </div>
+        <Fragment
+          set:html={shown(
+            lang,
+            `422, application/problem+json, ${t.shortened}`,
+            json(only(answers["over the limit"], "title", "status", "detail", "code", "correlationId")),
+          )}
+        />
+      </div>
+      <p class="note"><Fragment set:html={t.code} /> <a class="go" href={docs("your-own-errors")}>{t.define}</a></p>
+    </div>
+  </section>
+  <Fragment slot="end">
+    <h2>{t.not}</h2>
+    <p class="lead">{t.notLead}</p>
+  </Fragment>
+</Connector>

@@ -1,4 +1,5 @@
 ---
+import Copy from "../../../../components/Copy.astro";
 import DocsMenu from "../../../../components/DocsMenu.astro";
 import { PRODUCTS, type Product, docPath } from "../../../../docs/products";
 import { render } from "../../../../docs/render";
@@ -42,9 +43,9 @@ const turn = [
       <DocsMenu lang={lang} product={product} slug={slug} />
     </details>
     <DocsMenu lang={lang} product={product} slug={slug} />
-    <article class="prose" data-copied={ui.copied} data-selected={ui.selected}>
+    <article class="prose">
       <Fragment set:html={html} />
-      <p class="unseen" role="status"></p>
+      <Copy lang={lang} />
       <nav class="turn" aria-label={ui.turn}>
         {
           turn.map(({ label, page }) =>
@@ -90,28 +91,5 @@ const turn = [
     buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
     tree.hidden = false;
     show(0);
-  }
-
-  // The button shows only when JavaScript runs. Without the clipboard, it selects the code.
-  const words = document.querySelector<HTMLElement>(".prose")!.dataset;
-  const status = document.querySelector("[role=status]")!;
-  for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
-    const label = button.textContent;
-    const code = button.parentElement!.querySelector("code")!;
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(code.innerText);
-        button.textContent = words.copied!;
-      } catch {
-        getSelection()?.selectAllChildren(code);
-        button.textContent = words.selected!;
-      }
-      status.textContent = button.textContent;
-      setTimeout(() => {
-        button.textContent = label;
-        status.textContent = "";
-      }, 1600);
-    });
   }
 </script>

@@ -1,0 +1,241 @@
+---
+import Connector from "../../components/Connector.astro";
+import Log from "../../components/Log.astro";
+import { shown } from "../../docs/code";
+import { type Event, declined, only } from "../../docs/declined";
+import { call, found } from "../../docs/orders";
+import { docPath } from "../../docs/products";
+import { SENT } from "../../docs/snippets/logger";
+import { LANGS, type Lang, url } from "../../i18n";
+import { cut, tall } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (slug: string) => url(lang, docPath("logger", slug));
+
+const ORDER = "ORD-SHIPFAIL1";
+const { plain, tenavu } = call("after201");
+const hits = {
+  plain: plain.lines.filter(({ message }) => message.includes(ORDER)).length,
+  tenavu: tenavu.events.filter((event) => JSON.stringify(event).includes(ORDER)).length,
+};
+if (hits.tenavu !== tenavu.events.length) throw new Error("The page says that the order number is on every line");
+
+const step = (app: string, body: string, fields: Event = {}) => found("after201", { app, body, ...fields });
+const time = (event: Event) => Date.parse(String(event.timestamp));
+const place = (event: Event) => `${event["code.file.path"]}:${event["code.line.number"]}`;
+const status = (event: Event) => `status ${event["http.response.status_code"]}`;
+const answered = step("exp", "Flow finished", { "http.response.status_code": 201 });
+const failed = step("sys", "Request failed");
+const reason = step("sys", "Error handled");
+/** Seven of the events, in the order they happened. */
+const story = [
+  { event: step("exp", "Order received") },
+  { event: step("sys", "Card authorised") },
+  { event: step("prc", "Message sent") },
+  { event: answered, more: `${status(answered)}, ${answered["tenavu.duration_ms"]} ms` },
+  { event: step("prc", "Fulfilment received") },
+  { event: failed, more: `${status(failed)}, ${place(failed)}`, bad: true },
+  { event: reason, more: String(JSON.parse(String(reason["tenavu.upstream.body"])).detail), bad: true },
+]
+  .map(({ event, ...rest }) => ({ ms: time(event) - time(tenavu.events[0]!), app: String(event.app), text: String(event.body), ...rest }))
+  .sort((a, b) => a.ms - b.ms);
+/** Of a block that Mule writes for an error: the status and where it happened. */
+const inBlock = (message: string) => {
+  const code = message.match(/\((\d{3})\)/);
+  const where = message.match(/@ [\w-]+:(\w+\.xml:\d+)/);
+  if (!code || !where) throw new Error(`No error block in ${message}`);
+  return `status ${code[1]}, ${where[1]}`;
+};
+
+const API = "src/main/mule/payments-api.xml";
+const PROPERTIES = "src/main/resources/properties/config.yaml";
+const start = declined("Payment received");
+const json = (value: object) => JSON.stringify(value, null, 2);
+const content = start["tenavu.content"] as { card: object };
+const automatic = cut(PROPERTIES, 'trace.flows.enabled: "true"', 'trace.calls.enabled: "true"').replace(/^/gm, "  ");
+const MULESOFT = "https://docs.mulesoft.com/";
+
+const en = {
+  title: "The customer calls with the order number. Does your log know it?",
+  lead: "With tenavu-logger, the order number and the ID are on every line. One search tells the story across the three APIs.",
+  description: "One search for the order number across three APIs, what you write and what shows up in the log.",
+  search: `Search for ${ORDER}`,
+  searchLead:
+    "The order got a 201, and the delivery failed later. Both logs are of the same case, recorded on CloudHub 2.0. With Mule only, each step uses Mule's Logger with a fixed message.",
+  muleOnly: "With Mule only",
+  withLogger: "With tenavu-logger",
+  hits: "lines with the order number",
+  block: "Mule's error block",
+  count: `${story.length} of the ${hits.tenavu} lines.`,
+  note: "The ID is on both sides, because CloudHub keeps the correlation ID of every line. What is missing with Mule only is the order number, to get to the ID, and the reason the carrier gave.",
+  once: "Only the Experience API gives the number, once. It stays on the next lines and goes to the other APIs in a header.",
+  follow: "Follow an order",
+  step: "You write one step",
+  stepLead: "Three values are yours. The connector fills in the rest.",
+  event: "The event in the log, shortened",
+  stepNote: `What is underlined is what you wrote. The code is from the <a href="https://github.com/tenavu/tenavu-examples">example application</a>, which takes payments.`,
+  rest: "Two properties log the rest",
+  restLead: "The start and the end of every flow, and every call, without touching the flow.",
+  auto: "Log without changing your flows",
+  shortened: "shortened",
+  card: "The card number never reaches the log",
+  cardLead: "The connector hides the data before it writes the line.",
+  sent: "What the client sent",
+  kept: "What went to the log",
+  cardNote:
+    "Cards, passwords and tokens are covered from the start. The holder's name is hidden because the example asks for it. A secret in a format nobody declared can get through.",
+  hide: "Hide your own fields",
+  fits: "It works with what MuleSoft already offers",
+  tools: [
+    ["Runtime Manager", "The events are already in the application's log. You configure nothing.", "View the logs, at MuleSoft", "cloudhub-2/ch2-view-logs"],
+    ["Anypoint Monitoring", "One search reads the log of all your APIs. It needs the Advanced or Titanium plan.", "Use the logs in Monitoring, at MuleSoft", "monitoring/logs"],
+    ["Mule's OpenTelemetry", "If you already export Mule's log, the events go with it, with no change to the application. It needs Mule 4.11 and the Advanced or Titanium plan.", "OpenTelemetry in Mule, at MuleSoft", "mule-runtime/latest/otel-support#direct-telemetry-stream-from-mule-runtime"],
+  ],
+  tested:
+    "We tested Runtime Manager and the OpenTelemetry export, to an application of ours. We have not tested the search in Anypoint Monitoring yet.",
+  send: "Send the events to another tool",
+};
+const pt: typeof en = {
+  title: "O cliente liga com o número do pedido. O seu log sabe qual é?",
+  lead: "Com o tenavu-logger, o número do pedido e o ID estão em cada linha. Uma busca conta a história nas três APIs.",
+  description: "Uma busca pelo número do pedido em três APIs, o que você escreve e o que aparece no log.",
+  search: `Procure por ${ORDER}`,
+  searchLead:
+    "O pedido recebeu 201, e a entrega falhou depois. Os dois logs são do mesmo caso, gravado no CloudHub 2.0. Só com o Mule, cada passo usa o Logger do Mule com uma mensagem fixa.",
+  muleOnly: "Só com o Mule",
+  withLogger: "Com o tenavu-logger",
+  hits: "linhas com o número do pedido",
+  block: "Bloco de erro do Mule",
+  count: `${story.length} das ${hits.tenavu} linhas.`,
+  note: "O ID está nos dois lados, porque o CloudHub guarda o correlation ID de cada linha. O que falta só com o Mule é o número do pedido, para chegar ao ID, e o motivo que a transportadora respondeu.",
+  once: "Só a API Experience informa o número, uma vez. Ele segue nas linhas seguintes e vai para as outras APIs em um cabeçalho.",
+  follow: "Seguir um pedido",
+  step: "Você escreve um passo",
+  stepLead: "Três valores são seus. O conector preenche o resto.",
+  event: "O evento no log, encurtado",
+  stepNote: `O que está sublinhado é o que você escreveu. O código é do <a href="https://github.com/tenavu/tenavu-examples">aplicativo de exemplo</a>, que recebe pagamentos.`,
+  rest: "Duas propriedades registram o resto",
+  restLead: "O começo e o fim de cada flow, e cada chamada, sem mexer no flow.",
+  auto: "Registrar sem mudar os flows",
+  shortened: "encurtado",
+  card: "O número do cartão não chega ao log",
+  cardLead: "O conector esconde o dado antes de escrever a linha.",
+  sent: "O que o cliente enviou",
+  kept: "O que foi para o log",
+  cardNote:
+    "Cartões, senhas e tokens já vêm cobertos. O nome do titular sai porque o exemplo pede. Um segredo em um formato que ninguém informou pode passar.",
+  hide: "Esconder os seus campos",
+  fits: "Funciona com o que a MuleSoft já oferece",
+  tools: [
+    ["Runtime Manager", "Os eventos já estão no log da aplicação. Você não configura nada.", "Ver os logs, na MuleSoft", "cloudhub-2/ch2-view-logs"],
+    ["Anypoint Monitoring", "Uma busca lê o log de todas as suas APIs. Precisa do plano Advanced ou Titanium.", "Usar os logs no Monitoring, na MuleSoft", "monitoring/logs"],
+    ["OpenTelemetry do Mule", "Quem já exporta o log do Mule leva os eventos junto, sem mudar a aplicação. Precisa do Mule 4.11 e do plano Advanced ou Titanium.", "OpenTelemetry no Mule, na MuleSoft", "mule-runtime/latest/otel-support#direct-telemetry-stream-from-mule-runtime"],
+  ],
+  tested:
+    "Testamos o Runtime Manager e a exportação por OpenTelemetry, para uma aplicação nossa. A busca do Anypoint Monitoring ainda não.",
+  send: "Levar os eventos a outra ferramenta",
+};
+const t = { en, pt }[lang];
+const left = plain.lines.map(({ app, timestamp, level, message }) => {
+  const bad = level === "ERROR";
+  return { ms: timestamp - plain.lines[0]!.timestamp, app, bad, text: bad ? t.block : message, more: bad ? inBlock(message) : undefined };
+});
+---
+
+<Connector lang={lang} product="logger" install="install" text={t}>
+  <section class="in band first">
+    <h2>{t.search}</h2>
+    <p class="lead">{t.searchLead}</p>
+    <div class="split even">
+      <div>
+        <h3>{t.muleOnly}</h3>
+        <p class="count"><strong>{hits.plain}</strong> {t.hits}</p>
+        <Log rows={left} />
+      </div>
+      <div>
+        <h3>{t.withLogger}</h3>
+        <p class="count"><strong>{hits.tenavu}</strong> {t.hits}</p>
+        <Log rows={story} />
+        <p class="soft">{t.count}</p>
+      </div>
+    </div>
+    <p class="note">{t.note}</p>
+    <p class="note">{t.once} <a class="go" href={docs("follow-a-record")}>{t.follow}</a></p>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.step}</h2>
+      <p class="lead">{t.stepLead}</p>
+      <div class="split even">
+        <Fragment
+          set:html={shown(lang, API, tall(cut(API, 'message="Payment received"', "/>")), {
+            lit: ["Payment received", '"payment_received"', "payload.orderId"],
+            copy: true,
+          })}
+        />
+        <Fragment
+          set:html={shown(
+            lang,
+            t.event,
+            json(
+              only(
+                start,
+                "body",
+                "tenavu.process.stage",
+                "tenavu.business.key",
+                "tenavu.correlation_id",
+                "timestamp",
+                "service.name",
+                "http.request.method",
+                "tenavu.client.id",
+              ),
+            ),
+            { lit: ["Payment received", '"payment_received"', `"${start["tenavu.business.key"]}"`] },
+          )}
+        />
+      </div>
+      <p class="note" set:html={t.stepNote} />
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band split">
+      <div>
+        <h2>{t.rest}</h2>
+        <p class="lead">{t.restLead}</p>
+        <p><a class="go" href={docs("automatic-events")}>{t.auto}</a></p>
+      </div>
+      <Fragment set:html={shown(lang, `${PROPERTIES}, ${t.shortened}`, `tenavu:\n${automatic}`, { copy: true })} />
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.card}</h2>
+      <p class="lead">{t.cardLead}</p>
+      <div class="split even">
+        <Fragment set:html={shown(lang, t.sent, json({ card: SENT.card }))} />
+        <Fragment set:html={shown(lang, t.kept, json({ card: content.card }))} />
+      </div>
+      <p class="note">{t.cardNote} <a class="go" href={docs("protect-your-data")}>{t.hide}</a></p>
+    </div>
+  </section>
+  <Fragment slot="end">
+    <h2>{t.fits}</h2>
+    <ul class="fits">
+      {
+        t.tools.map(([name, what, link, page]) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{what}</p>
+            <p>
+              <a class="go" href={MULESOFT + page}>
+                {link}
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">{t.tested} <a class="go" href={docs("send-the-events")}>{t.send}</a></p>
+  </Fragment>
+</Connector>

@@ -69,7 +69,7 @@ const story = (lang: Lang) => {
 };
 
 /** What the request of "Your first events" sends, and what the log has of it. */
-const sent = {
+export const SENT = {
   orderId: "O-1",
   card: { number: "4111111111111111", expiry: "12/30", cvv: "987", holderName: "Jane Example" },
 };
@@ -193,7 +193,7 @@ export const LOGGER: Snippets = {
       ),
     ),
   masked: (l) =>
-    inFile(l, short(l, l === "pt" ? "o que o cliente enviou" : "what the client sent"), JSON.stringify(sent, null, 2)) +
+    inFile(l, short(l, l === "pt" ? "o que o cliente enviou" : "what the client sent"), JSON.stringify(SENT, null, 2)) +
     seen(l, { ...only(start, "tenavu.masked_fields"), "tenavu.content": { orderId, card } }),
   attributes: (l) =>
     inFile(

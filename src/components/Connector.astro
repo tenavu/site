@@ -1,0 +1,44 @@
+---
+import { PRODUCTS, docPath } from "../docs/products";
+import { type Lang, UI, url } from "../i18n";
+import Page from "../layouts/Page.astro";
+import { mark } from "../lib/mark";
+import Copy from "./Copy.astro";
+
+/** The page of a connector: its question, its sections and the two ways on from it. */
+interface Props {
+  lang: Lang;
+  product: "errors" | "logger" | "audit";
+  /** The page of the docs that adds it to an application. */
+  install: string;
+  text: { title: string; lead: string; description: string };
+}
+const { lang, product: key, install, text } = Astro.props;
+const product = PRODUCTS.find((one) => one.key === key)!;
+const ui = UI[lang];
+const name = `tenavu-${key}`;
+const add = url(lang, docPath(key, install));
+---
+
+<Page lang={lang} path={`/${key}/`} title={`${name}: ${product.what[lang]}`} description={text.description}>
+  <section class="in hero">
+    <p class="q"><Fragment set:html={mark(48, product.sign)} /><span>{name}</span></p>
+    <h1>{text.title}</h1>
+    <p class="lead">{text.lead}</p>
+    <p class="actions">
+      <a class="button" href={add}>{ui.add}</a>
+      <a class="button plain" href={url(lang, docPath(key, "index"))}>{ui.docs}</a>
+    </p>
+  </section>
+  <slot />
+  <section class="rule">
+    <div class="in band end">
+      <slot name="end" />
+      <p class="actions">
+        <a class="button" href={add}>{ui.add}</a>
+        <a class="button plain" href={`https://github.com/tenavu/${name}`}>GitHub</a>
+      </p>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>

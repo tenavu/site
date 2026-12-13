@@ -9,6 +9,7 @@ export const UI = {
     html: "en",
     main: "Main",
     docs: "Docs",
+    add: "Add it to my application",
     language: "EN: read in English",
     footer: [
       "Open source, by Bruno Souza. Connectors and tools under the Apache-2.0 licence, skills under MIT.",
@@ -36,6 +37,7 @@ export const UI = {
     html: "pt-BR",
     main: "Principal",
     docs: "Docs",
+    add: "Colocar na minha aplicação",
     language: "PT: ler em português",
     footer: [
       "Código aberto, por Bruno Souza. Conectores e ferramentas com licença Apache-2.0, skills com MIT.",

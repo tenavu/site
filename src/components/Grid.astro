@@ -1,0 +1,29 @@
+---
+interface Props {
+  /** On a phone the table becomes a list, and each value says the column it is from. */
+  head: string[];
+  rows: string[][];
+  mono?: boolean;
+}
+const { head, rows, mono } = Astro.props;
+---
+
+<table class="grid-table">
+  <thead>
+    <tr>{head.map((name) => <th scope="col">{name}</th>)}</tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(([name, ...cells]) => (
+        <tr>
+          <th scope="row" class:list={{ mono }}>
+            {name}
+          </th>
+          {cells.map((cell, i) => (
+            <td data-h={head[i + 1]}>{cell}</td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

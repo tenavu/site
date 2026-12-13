@@ -26,7 +26,10 @@ const FILES = {
   // The handler that the connector brings ready made.
   "tenavu-errors": ["src/main/resources/tenavu/errors.xml"],
   // Three APIs that call each other: what the example, one application, does not have.
-  "tenavu-tests": ["layers/orders-exp-api/src/main/resources/app.properties"],
+  "tenavu-tests": [
+    "layers/orders-exp-api/src/main/resources/app.properties",
+    "layers/orders-prc-api/src/main/mule/orders.xml",
+  ],
 };
 const [repository, commit] = process.argv.slice(2);
 if (!Object.hasOwn(FILES, repository ?? "")) throw new Error(`Give a repository: ${Object.keys(FILES).join(", ")}.`);
