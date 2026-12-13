@@ -17,13 +17,17 @@ const anchor = (text: string) =>
     .trim()
     .replace(/ /g, "-");
 
+// The docs that come in the next pull requests (SW-301). Until then a link to them opens the repository,
+// which does not have all that the page promises: the site is not deployed before this list is empty.
+const COMING = ["errors", "logger"];
+
 /** A link between two Markdown files becomes the address of the page. */
 const address = (lang: Lang, from: string, href: string) => {
   const link = href.match(/^(?:\.\.\/([a-z]+)\/)?([a-z-]+)\.md(#.*)?$/);
   if (!link) return href;
   const [, product = from, slug, hash = ""] = link;
-  // The docs of the other products come in the next pull requests (SW-301); until then, their repositories.
-  if (!PRODUCTS.some((p) => p.key === product)) return `https://github.com/tenavu/tenavu-${product}#readme`;
+  if (COMING.includes(product)) return `https://github.com/tenavu/tenavu-${product}#readme`;
+  if (!PRODUCTS.some((p) => p.key === product)) throw new Error(`${href}: there are no docs of ${product}`);
   return url(lang, docPath(product, slug!)) + hash;
 };
 
@@ -75,5 +79,6 @@ export const render = (lang: Lang, product: Product, slug: string): Rendered => 
     if (!snippet) throw new Error(`${path}: there is no snippet ${name}`);
     return snippet(lang);
   });
+  if (html.includes("{{")) throw new Error(`${path}: a {{directive}} must be alone in its paragraph`);
   return { html, headings };
 };

@@ -42,7 +42,7 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
               l === lang ? (
                 <strong>{l.toUpperCase()}</strong>
               ) : (
-                <a href={url(l, path)} lang={UI[l].html} hreflang={UI[l].html} aria-label={ui.other}>
+                <a href={url(l, path)} lang={UI[l].html} hreflang={UI[l].html} aria-label={UI[l].language}>
                   {l.toUpperCase()}
                 </a>
               ),

@@ -5,6 +5,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 const FILES = [
+  "pom.xml",
   "src/main/mule/common/global.xml",
   "src/main/mule/payments-api.xml",
   "src/main/mule/impl/payments.xml",

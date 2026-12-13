@@ -1,5 +1,5 @@
 // The code of the docs is read from the copy of tenavu-examples (scripts/sync-example.mjs): nothing is retyped.
-const FILES = import.meta.glob<string>("/examples/tenavu-examples/src/**/*", {
+const FILES = import.meta.glob<string>(["/examples/tenavu-examples/pom.xml", "/examples/tenavu-examples/src/**/*"], {
   query: "?raw",
   import: "default",
   eager: true,
@@ -27,3 +27,21 @@ export const plain = (code: string) => code.replace(/\s+doc:name="[^"]*"/g, "");
 
 /** One attribute in each line, for a narrow column. */
 export const tall = (code: string) => plain(code).replace(/\s+([\w-]+)="/g, '\n  $1="');
+
+/** The first `<tag>` that holds `text`, without its indentation. */
+export const element = (path: string, tag: string, text: string) => {
+  const all = file(path).match(new RegExp(`^ *<${tag}>[\\s\\S]*?</${tag}>`, "gm")) ?? [];
+  const found = all.find((one) => one.includes(text));
+  if (!found) throw new Error(`${path} has no <${tag}> with ${text}`);
+  const edge = found.search(/\S/);
+  return found
+    .split("\n")
+    .map((line) => line.slice(edge))
+    .join("\n");
+};
+
+/** `replace` that fails when the example changed and there is nothing to replace. */
+export const swap = (code: string, pattern: RegExp, by: string) => {
+  if (code.search(pattern) < 0) throw new Error(`Nothing in the example matches ${pattern}`);
+  return code.replace(pattern, by);
+};

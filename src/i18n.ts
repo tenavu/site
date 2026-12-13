@@ -9,7 +9,7 @@ export const UI = {
     html: "en",
     main: "Main",
     docs: "Docs",
-    other: "Read in Portuguese",
+    language: "EN: read in English",
     footer: [
       "Open source, by Bruno Souza. Connectors and tools under the Apache-2.0 licence, skills under MIT.",
       "Version 1.0.0 is not out yet. What exists today is <code>1.0.0-SNAPSHOT</code>, to try.",
@@ -34,7 +34,7 @@ export const UI = {
     html: "pt-BR",
     main: "Principal",
     docs: "Docs",
-    other: "Ver em inglês",
+    language: "PT: ler em português",
     footer: [
       "Código aberto, por Bruno Souza. Conectores e ferramentas com licença Apache-2.0, skills com MIT.",
       "A versão 1.0.0 ainda não saiu. O que existe hoje é o <code>1.0.0-SNAPSHOT</code>, para testar.",

@@ -44,6 +44,7 @@ const turn = [
     <DocsMenu lang={lang} product={product} slug={slug} />
     <article class="prose" data-copied={ui.copied} data-selected={ui.selected}>
       <Fragment set:html={html} />
+      <p class="unseen" role="status"></p>
       <nav class="turn" aria-label={ui.turn}>
         {
           turn.map(({ label, page }) =>
@@ -79,6 +80,7 @@ const turn = [
 <script>
   // The button shows only when JavaScript runs. Without the clipboard, it selects the code.
   const words = document.querySelector<HTMLElement>(".prose")!.dataset;
+  const status = document.querySelector("[role=status]")!;
   for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
     const label = button.textContent;
     const code = button.parentElement!.querySelector("code")!;
@@ -91,7 +93,11 @@ const turn = [
         getSelection()?.selectAllChildren(code);
         button.textContent = words.selected!;
       }
-      setTimeout(() => (button.textContent = label), 1600);
+      status.textContent = button.textContent;
+      setTimeout(() => {
+        button.textContent = label;
+        status.textContent = "";
+      }, 1600);
     });
   }
 </script>

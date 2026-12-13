@@ -6,7 +6,7 @@ Today it has the docs of tenavu-audit. The docs of tenavu-logger, tenavu-errors 
 
 ## Run it
 
-You need Node 22.12 or later.
+You need Node 22.23.4 or later. The checks run on the one in `.nvmrc`.
 
 ```bash
 npm ci
