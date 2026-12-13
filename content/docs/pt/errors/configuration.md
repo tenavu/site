@@ -52,7 +52,7 @@ O conector confere a configuração quando a aplicação começa. Ela não sobe,
 |---|---|
 | Sem ambiente | `tenavu-errors: tenavu.environment.name is not set` |
 | Outra camada | `tenavu-errors: tenavu.api.layer must be experience, process or system` |
-| Uma base que não é um endereço | `tenavu-errors: tenavu.errors.type_base must be an absolute URI` |
+| Uma base que não é uma URI absoluta, como `errors` | `tenavu-errors: tenavu.errors.type_base must be an absolute URI` |
 | Uma base confiável com o final errado | `tenavu-errors: tenavu.errors.trusted_type_bases: every base must end in / or :` |
 | Uma chave com `*` e sem aspas | `tenavu/errors.yaml: it cannot be read as YAML`, e o tipo do erro |
 | Um status que não é permitido | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: status must be from 400 to 599 and not 408` |

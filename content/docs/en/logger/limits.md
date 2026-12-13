@@ -11,6 +11,7 @@
 - a secret under a name that is not on the list, such as `newPassword` or `authToken`
 - a free text with personal data that has no known format
 - a card number next to other digits, or split in an unusual way
+- a parameter of the query string, at `DEBUG`, with a name that only your policy hides
 - the message of an error that you copied into another one, with `raise-error`
 - the message of a file error, when it names the path
 - the correlation id, which is never masked. Do not accept personal data in it

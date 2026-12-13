@@ -40,7 +40,7 @@ Each event says its environment, so you can tell `dev` from `prod` in a tool tha
 
 ## 4. Write your first event
 
-At the start of the flow that receives the request. With APIkit, as in the example, it is the flow of the endpoint:
+At the start of the flow that receives the request. With APIkit, as in the example, it is the flow of the endpoint. Then turn on the [automatic events](automatic-events.md) too: without them, the main flow does not have the time, the summary or the key of this start.
 
 {{start}}
 

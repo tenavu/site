@@ -22,12 +22,12 @@ A field with no value is left out.
 
 | Trace point | Adds |
 |---|---|
-| `server.start` | the method, the route, the client and the size of the request |
-| `server.end` | the status, the time, the outcome and the summary |
-| `consumer.start`, `consumer.end` | the same idea, for a message or a schedule |
-| `client.start`, `client.end` | the system you called, the time, and how it ended |
+| `server.start` | the method, the route, the client and the size of the request: `http.request.method`, `http.route`, `tenavu.client.id`, `http.request.body.size` |
+| `server.end` | the status, the time, the outcome and the summary: `http.response.status_code`, `tenavu.duration_ms`, `tenavu.outcome`, `tenavu.outcome_category`, `tenavu.summary` |
+| `consumer.start`, `consumer.end` | the same idea, for a message or a schedule. The start says what started the flow, in `tenavu.trigger`. The end has no status |
+| `client.start`, `client.end` | the system you called, the time, and how it ended: `server.service.name`, `tenavu.connector`, `tenavu.duration_ms`, `error.type`. [More for each connector](outbound-calls.md#what-each-connector-gives) |
 | `producer.send` | a message that was sent |
-| `error` | the type, the message, and the place in the flow |
+| `error` | the type, the message, and the place in the flow: `error.type`, `exception.message`, `code.file.path`, `code.line.number`, `tenavu.component.path` |
 | `internal` | nothing: it is a step of your own |
 
 ## Fields that you fill
@@ -51,7 +51,7 @@ The example adds the amount and the branch of a payment with `attributes`:
 
 {{event-error}}
 
-The address in the message is hidden. A database error and a SOAP fault have no message here, because it can repeat your data. The same goes for a `scatter-gather` with one of them inside. A message has at most 500 characters. `tenavu.upstream.body` is what the other system answered, also masked. The `tenavu.problem.` fields are what the client got, when [tenavu-errors](../errors/with-logger.md) answers.
+The address in the message is hidden. A database error and a SOAP fault have no message here, because it can repeat your data. The same goes for a `scatter-gather` with one of them inside. The message of an error is cut at 500 characters. `tenavu.upstream.body` is what the other system answered, also masked. The `tenavu.problem.` fields are what the client got, when [tenavu-errors](../errors/with-logger.md) answers.
 
 ## The summary
 

@@ -35,7 +35,7 @@ Cada tipo de evento tem o próprio logger. Você muda o nível no Runtime Manage
 | Chamadas que chegam, e o fim delas | `tenavu.logger.server` |
 | Chamadas a outros sistemas por HTTP | `tenavu.logger.client.http` |
 | Chamadas de outro conector | `tenavu.logger.client.` e o nome dele, como `db` |
-| Mensagens lidas de uma fila | `tenavu.logger.consumer` |
+| Mensagens lidas de uma fila, e flows iniciados por um agendamento ou um arquivo | `tenavu.logger.consumer` |
 | Mensagens enviadas a uma fila | `tenavu.logger.producer.` e o conector, como `jms` |
 | Passos seus | `tenavu.logger.internal` |
 | Erros | `tenavu.logger.error` |

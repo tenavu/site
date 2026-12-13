@@ -16,7 +16,15 @@ Leave out the `extends` line if you do not have [a policy of the company](#one-p
 | `remove` | nothing: the field is not there | texts that nobody needs |
 | `hash` | `hmac:7892a01a…`, always the same for the same value | following a customer without saying who it is |
 
-A name matches in any level of the JSON. Capital letters, `_`, `-` and `.` do not matter. For one place only, give the path in place of the name, such as `content.customer.nickname`.
+A name matches in any level of the JSON. Capital letters, `_`, `-` and `.` do not matter. To hide a field in one place only, write `path` and not `name`. This is not in the example:
+
+```yaml
+fields:
+  - { path: "content.customer.nickname", class: personal }
+  - { path: "content.items[].email", class: personal }
+```
+
+`[]` is every item of a list. Keep the quotes.
 
 A file with a mistake stops the deployment. The log also says which policy was loaded, or that none was found.
 

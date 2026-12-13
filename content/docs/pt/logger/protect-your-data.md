@@ -16,9 +16,17 @@ Tire a linha `extends` se você não tem [uma política da empresa](#uma-politic
 | `remove` | nada: o campo não aparece | textos de que ninguém precisa |
 | `hash` | `hmac:7892a01a…`, sempre igual para o mesmo valor | seguir um cliente sem dizer quem ele é |
 
-Um nome vale em qualquer nível do JSON. Letras maiúsculas, `_`, `-` e `.` não fazem diferença. Para um lugar só, informe o caminho no lugar do nome, como `content.customer.nickname`.
+Um nome vale em qualquer nível do JSON. Letras maiúsculas, `_`, `-` e `.` não fazem diferença. Para esconder um campo em um lugar só, escreva `path`, e não `name`. Isto não está no exemplo:
 
-Um arquivo com um engano impede a aplicação de subir. O log também diz qual política foi carregada, ou que nenhuma foi encontrada.
+```yaml
+fields:
+  - { path: "content.customer.nickname", class: personal }
+  - { path: "content.items[].email", class: personal }
+```
+
+`[]` é cada item de uma lista. Mantenha as aspas.
+
+Um arquivo com erro impede a aplicação de subir. O log também diz qual política foi carregada, ou que nenhuma foi encontrada.
 
 ## Veja funcionando
 

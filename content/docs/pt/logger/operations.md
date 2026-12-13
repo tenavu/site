@@ -4,7 +4,7 @@ Duas operações e um scope, com cada campo e a regra dele. [Colocar na sua apli
 
 ## log
 
-Escreve um evento. A sua mensagem não muda.
+Escreve um evento. A sua mensagem não muda. Este passo não está no exemplo:
 
 ```xml
 <tenavu-logger:log tracePoint="internal" message="Stock checked"/>
@@ -17,22 +17,22 @@ Escreve um evento. A sua mensagem não muda.
 | `tracePoint` | nenhum | [Em que ponto do flow](the-event.md#pontos-do-flow). `client.start`, `client.end` e `producer.send` são do scope, então ficam de fora aqui |
 | `eventName` | nenhum | Palavras minúsculas com pontos, como `order.received` |
 | `processStage` | nenhum | `Card Authorisation` vira `card_authorisation`. Use letras sem acento |
-| `outcome` | [calculado no fim](#como-um-fim-e-decidido) | O que aconteceu, como `payment_declined` |
+| `outcome` | [calculado no fim](#como-um-fim-e-decidido) | O que aconteceu, como `payment_declined`. Letras minúsculas, dígitos e `_`: ele não é convertido, e outro valor fica de fora |
 | `outcomeCategory` | [calculado no fim](#como-um-fim-e-decidido) | `business` ou `technical`. Só em um fim que não deu certo |
 | `loggerCategory` | o do ponto do flow | [Um logger só seu](#um-logger-so-seu) |
 | `businessKey` | a recebida | Só em `server.start` e `consumer.start`. [As regras de uma chave](follow-a-record.md#o-que-pode-ser-uma-chave) |
 | `content` | nenhum | Uma expressão: escreva `#['note']`, e não `note`. [O que pode ser lido](#o-que-pode-ser-lido) |
-| `attributes` | nenhum | Campos seus, com pontos no nome. Um nome que já é do evento, ou que começa com `tenavu.` ou `otel.`, fica de fora |
+| `attributes` | nenhum | Campos seus, com pontos no nome. Um nome que já é do evento, ou que começa com `tenavu.` ou `otel.`, fica de fora. Um valor é um texto, um número, verdadeiro ou falso, ou uma lista deles |
 | `problem` | nenhum | Só em `error`: [a resposta que o cliente recebeu](#um-erro-com-a-resposta-dele) |
 
-Um valor que quebra uma regra nunca derruba o seu flow: ele fica de fora, e o logger `com.tenavu.logger` recebe um aviso.
+Um valor que quebra uma destas regras fica de fora, com um aviso no logger `com.tenavu.logger`, e o seu flow continua. Duas coisas falham, sim: uma expressão sua com erro, e um `content` que não é uma expressão.
 
 **A aba Advanced.** Estes leem a mensagem sozinhos. Não mexa neles, a não ser que o valor esteja em outro lugar:
 
 | Campo | Padrão | Para que serve |
 |---|---|---|
 | `messageAttributes` | `#[attributes]` | A chamada ou a mensagem que chegou, e a chave recebida |
-| `payload` | `#[payload]` | O tamanho e o tipo dele. O valor só em `DEBUG`, com `tenavu.payload.enabled=true` |
+| `payload` | `#[payload]` | O tamanho e o tipo dele. O valor só em um começo ou um fim em `DEBUG`, com `tenavu.payload.enabled=true` |
 | `error` | `#[error]` | O erro, em `error` e em um fim |
 | `status` | `#[vars.httpStatus]` | O status HTTP, de 100 a 599 |
 | `failedStatuses` | `#[vars.tenavuFailedStatuses]` | O que as partes que falharam em um `partial` responderam |
@@ -56,7 +56,7 @@ Um scope em volta de uma chamada. Ele tem `level`, `message`, `eventName`, `proc
 - O `level` é o de uma chamada que deu certo. Uma falha é sempre `ERROR`.
 - Sem `message`, os eventos dizem `Request started` e depois `Request finished` ou `Request failed`. Uma mensagem que você publica diz `Message sent` ou `Message not sent`.
 - Uma variável que você define dentro do scope se perde quando o scope tem um `target`.
-- Com duas chamadas dentro, os eventos têm só o que se sabe antes da primeira.
+- Coloque uma chamada em cada scope. Com duas dentro, o evento depois delas não tem status nem outro resultado.
 - Uma conexão que falha mantém o tipo dela, como `JMS:CONNECTIVITY`. Assim, o seu handler para esse tipo continua funcionando.
 - Quando a chamada monta o próprio corpo, o tamanho dela não é escrito. Informe o mesmo corpo em `payload` para ter o tamanho.
 
@@ -66,7 +66,9 @@ Um scope em volta de uma chamada. Ele tem `level`, `message`, `eventName`, `proc
 
 Isto vale para `server.end` e `consumer.end`, quando você não preenche os campos.
 
-**O status** é a variável `httpStatus`: defina no seu flow, ou informe `status`. Em um [fim automático](automatic-events.md) de um flow que falhou, `tenavuErrorStatus` vem primeiro. Quem deixa essa variável é o [tenavu-errors](../errors/configuration.md#variaveis).
+**O status**, só em `server.end`, é a variável `httpStatus`: defina no seu flow, ou informe `status`. Em um [fim automático](automatic-events.md) de um flow que falhou, `tenavuErrorStatus` vem primeiro. Quem deixa essa variável é o [tenavu-errors](../errors/configuration.md#variaveis).
+
+**O resultado** vem desse status: 404 é `not_found`, qualquer outro a partir de 400 é `failure`, e o resto é `success`. Sem status, é `failure` quando há um erro, e `success` quando não há. Por isso, quando o seu handler encerra o erro com `on-error-continue`, defina também `httpStatus`, ou o fim diz `success`.
 
 **A categoria** diz de quem foi a falha. A primeira linha que servir decide:
 
@@ -74,7 +76,7 @@ Isto vale para `server.end` e `consumer.end`, quando você não preenche os camp
 |---|---|
 | `partial`, e uma parte falhou com 500 ou mais, ou com 401, 403, 407, 408 ou 429 | `technical` |
 | qualquer outro resultado que não seja `failure`, como `payment_declined` | `business` |
-| um status de 400 a 499, menos 401, 403, 407, 408 e 429 | `business` |
+| em `server.end`, um status de 400 a 499, menos 401, 403, 407, 408 e 429 | `business` |
 | qualquer outra coisa | `technical` |
 
 **Quando só algumas partes deram certo,** um fim automático não tem como saber. Defina a variável `tenavuOutcome` como `partial`, e `tenavuFailedStatuses` com a lista dos status que falharam. [Com um composite do Salesforce](../errors/salesforce-composite.md#diga-isso-no-log).

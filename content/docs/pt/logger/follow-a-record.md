@@ -10,7 +10,7 @@ No começo do flow que recebe a chamada:
 
 Dali em diante, todo evento dessa execução tem a chave, em `tenavu.business.key`: nos flows que ela chama, no error handler e em cada chamada.
 
-Informe no flow que tem a origem, ou no flow do endpoint quando você usa APIkit. Só um começo aceita uma chave.
+Informe no flow que tem a origem. Com APIkit, informe no flow do endpoint e ligue os [eventos automáticos](automatic-events.md), como o exemplo faz: sem eles, o flow principal e o fim dele não têm a chave. Só um passo `server.start` ou `consumer.start` aceita uma.
 
 ## O que pode ser uma chave
 
@@ -28,7 +28,7 @@ Esta linha está na chamada do [exemplo](outbound-calls.md). O cabeçalho é `x-
 
 Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem. Ele envia `tenavu_business_key`. A outra aplicação pega a chave no `consumer.start`, ou com os eventos automáticos. Uma fila VM não leva a chave: informe de novo no `consumer.start`.
 
-Uma chave com vírgula, acento ou dado pessoal não é enviada: a função entrega um objeto vazio.
+Uma chave com vírgula ou acento, ou que parece um número de cartão ou um e-mail, não é enviada: a função entrega um objeto vazio. A função não conhece [a sua política](protect-your-data.md), então nunca use como chave um valor que só a sua política esconde.
 
 ## Quem pode enviar uma chave
 

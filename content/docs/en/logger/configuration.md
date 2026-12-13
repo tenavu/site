@@ -43,9 +43,9 @@ Every field is optional when its property is set. If you fill both with differen
 | Property | Default | What it does |
 |---|---|---|
 | `tenavu.policy.mode` | `default` | With `strict`, only the fields of `allow` can be read |
-| `tenavu.policy.hash_key` | None | The key of `hash`. A secret. It is also read as `secure::tenavu.policy.hash_key`, which we did not test with the module of MuleSoft |
+| `tenavu.policy.hash_key` | None | The key of `hash`. A secret. It can also come from MuleSoft's Secure Configuration Properties module, as `secure::tenavu.policy.hash_key`. We did not test that |
 | `tenavu.payload.enabled` | `false` | Lets a `DEBUG` event have the payload |
-| `tenavu.log.headers` | `content-type`, `accept`, `user-agent`, `x-correlation-id` | The headers that a `DEBUG` event has. One that is always protected, such as `authorization`, is never written |
+| `tenavu.log.headers` | `content-type`, `accept`, `user-agent`, `x-correlation-id` | The headers that a `DEBUG` event has. Your list replaces this one. One that is always protected, such as `authorization`, is never written |
 
 ## One request in detail
 

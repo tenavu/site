@@ -27,12 +27,14 @@ Os campos do resultado estão em [Operações](operations.md#read-composite).
 
 ## Diga isso no log
 
-Quando você não lança um erro, o flow termina bem e o log diz `success`. Com [os eventos automáticos](../logger/automatic-events.md) do tenavu-logger, coloque estes dois dentro do `when`, e o fim diz `partial`:
+Quando você não lança um erro, o flow termina bem e o log diz `success`. Com [os eventos automáticos](../logger/automatic-events.md) do tenavu-logger, coloque estes dois dentro do `when`, no lugar do `raise-error`, e o fim diz `partial`:
 
 ```xml
 <set-variable variableName="tenavuOutcome" value="partial"/>
 <set-variable variableName="tenavuFailedStatuses" value="#[vars.composite.failedStatuses]"/>
 ```
+
+Se você mesmo escreve o `server.end`, informe `outcome="partial"` nele.
 
 ## Bom saber
 

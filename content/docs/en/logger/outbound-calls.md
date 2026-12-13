@@ -18,11 +18,11 @@ Put the call inside `tenavu-logger:log-request`. You get one event before it and
 
 | Connector | What you get |
 |---|---|
-| HTTP | the status |
-| Database | the operation, the rows that changed, and the SQL state of a failure |
-| Web Service Consumer | the status, and the code of the SOAP fault |
-| JMS, when it reads | the queue, the id of the message, and how many times it was delivered |
-| File and SFTP, when they read | the size |
+| HTTP | the status: `http.response.status_code` |
+| Database | the operation, the rows that changed, and the SQL state of a failure: `db.operation.name`, `tenavu.db.affected_rows`, `db.response.status_code` |
+| Web Service Consumer | the status, and the code of the SOAP fault: `http.response.status_code`, `rpc.status_code` |
+| JMS, when it reads | the queue, the id of the message, and how many times it was delivered: `messaging.destination.name`, `messaging.message.id`, `tenavu.messaging.delivery_count` |
+| File and SFTP, when they read | the size: `file.size` |
 
 A statement, its values, and the name of a file are never written. A call that publishes a message writes one event, not two.
 

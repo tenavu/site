@@ -22,12 +22,12 @@ O `tenavu.trace_point` diz em que ponto do flow o evento foi escrito, e cada um 
 
 | Ponto | Acrescenta |
 |---|---|
-| `server.start` | o método, a rota, o cliente e o tamanho da chamada |
-| `server.end` | o status, o tempo, o resultado e o resumo |
-| `consumer.start`, `consumer.end` | a mesma ideia, para uma mensagem ou um agendamento |
-| `client.start`, `client.end` | o sistema que você chamou, o tempo e como terminou |
+| `server.start` | o método, a rota, o cliente e o tamanho da chamada: `http.request.method`, `http.route`, `tenavu.client.id`, `http.request.body.size` |
+| `server.end` | o status, o tempo, o resultado e o resumo: `http.response.status_code`, `tenavu.duration_ms`, `tenavu.outcome`, `tenavu.outcome_category`, `tenavu.summary` |
+| `consumer.start`, `consumer.end` | a mesma ideia, para uma mensagem ou um agendamento. O começo diz o que iniciou o flow, em `tenavu.trigger`. O fim não tem status |
+| `client.start`, `client.end` | o sistema que você chamou, o tempo e como terminou: `server.service.name`, `tenavu.connector`, `tenavu.duration_ms`, `error.type`. [Mais de cada conector](outbound-calls.md#o-que-cada-conector-informa) |
 | `producer.send` | uma mensagem que foi enviada |
-| `error` | o tipo, a mensagem e o lugar no flow |
+| `error` | o tipo, a mensagem e o lugar no flow: `error.type`, `exception.message`, `code.file.path`, `code.line.number`, `tenavu.component.path` |
 | `internal` | nada: é um passo seu |
 
 ## Campos que você preenche
@@ -51,7 +51,7 @@ O exemplo acrescenta o valor e a filial de um pagamento com `attributes`:
 
 {{event-error}}
 
-O endereço na mensagem está escondido. Um erro de banco e um SOAP fault não têm mensagem aqui, porque ela pode repetir os seus dados. O mesmo vale para um `scatter-gather` com um deles dentro. Uma mensagem tem no máximo 500 caracteres. `tenavu.upstream.body` é o que o outro sistema respondeu, também mascarado. Os campos `tenavu.problem.` são o que o cliente recebeu, quando quem responde é o [tenavu-errors](../errors/with-logger.md).
+O endereço na mensagem está escondido. Um erro de banco e um SOAP fault não têm mensagem aqui, porque ela pode repetir os seus dados. O mesmo vale para um `scatter-gather` com um deles dentro. A mensagem de um erro é cortada em 500 caracteres. `tenavu.upstream.body` é o que o outro sistema respondeu, também mascarado. Os campos `tenavu.problem.` são o que o cliente recebeu, quando quem responde é o [tenavu-errors](../errors/with-logger.md).
 
 ## O resumo
 

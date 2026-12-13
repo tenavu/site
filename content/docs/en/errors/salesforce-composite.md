@@ -27,12 +27,14 @@ The fields of the result are in [Operations](operations.md#read-composite).
 
 ## Say it in the log
 
-When you do not raise an error, the flow ends well and the log says `success`. With [the automatic events](../logger/automatic-events.md) of tenavu-logger, put these two inside the `when`, and the end says `partial`:
+When you do not raise an error, the flow ends well and the log says `success`. With [the automatic events](../logger/automatic-events.md) of tenavu-logger, put these two inside the `when`, in place of the `raise-error`, and the end says `partial`:
 
 ```xml
 <set-variable variableName="tenavuOutcome" value="partial"/>
 <set-variable variableName="tenavuFailedStatuses" value="#[vars.composite.failedStatuses]"/>
 ```
+
+If you write the `server.end` yourself, give it `outcome="partial"`.
 
 ## Good to know
 
