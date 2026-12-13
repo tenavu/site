@@ -1,19 +1,15 @@
 import type { Lang } from "../../i18n";
-import { cut, element, plain, swap, tall } from "../../lib/example";
+import { cut, plain, swap, tall } from "../../lib/example";
 import line from "../../../recordings/audit-declined.json";
 import { type Snippets, inFile, short } from "../code";
+import { inPom } from "./pom";
 
-const POM = "pom.xml";
 const GLOBAL = "src/main/mule/common/global.xml";
 const API = "src/main/mule/payments-api.xml";
 const PAYMENTS = "src/main/mule/impl/payments.xml";
 const SETTLEMENTS = "src/main/mule/impl/settlements.xml";
 const DEV = "src/main/resources/properties/config-dev.yaml";
 const LOCAL = "src/main/resources/properties/config-local.yaml";
-
-const VERSION = /\$\{tenavu-audit\.version\}/;
-const version = element(POM, "tenavu-audit.version", "").replace(/<[^>]+>/g, "");
-const dependency = swap(element(POM, "dependency", "tenavu-audit-connector"), VERSION, version);
 
 const CLIENT = 'variableName="clientId"';
 const USER = 'variableName="userId"';
@@ -51,8 +47,7 @@ const {
 const json = (value: object) => JSON.stringify(value, null, 2);
 
 export const AUDIT: Snippets = {
-  dep: (l) => inFile(l, POM, dependency),
-  repo: (l) => inFile(l, POM, element(POM, "repository", "central-snapshots")),
+  ...inPom("audit"),
   "config-small": (l) => inFile(l, short(l, GLOBAL), smallest),
   config: (l) => inFile(l, GLOBAL, tall(cut(GLOBAL, "<tenavu-audit:config"))),
   "env-local": (l) => inFile(l, LOCAL, cut(LOCAL, "tenavu:", "environment.name")),

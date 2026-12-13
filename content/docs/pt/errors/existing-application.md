@@ -4,7 +4,15 @@ A maior parte do trabalho é remover: os handlers que definem um status e os log
 
 ## 1. Adicione o conector
 
-Coloque a dependência no `pom.xml`, como no [exemplo](first-application.md#os-arquivos), e defina `tenavu.environment.name` em um arquivo de propriedades que a aplicação carrega com `<configuration-properties>`. Depois configure, junto dos seus outros elementos globais:
+Coloque a dependência no `pom.xml`:
+
+{{dep}}
+
+Até a 1.0.0 sair, adicione isto dentro de `<repositories>` também:
+
+{{repo}}
+
+Defina `tenavu.environment.name` em um arquivo de propriedades que a aplicação carrega com `<configuration-properties>`. Depois configure o conector, junto dos seus outros elementos globais:
 
 {{config}}
 

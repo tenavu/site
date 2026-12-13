@@ -9,7 +9,7 @@ New here? Start with [your first handled failure](first-application.md). You run
 | Maven coordinates | `com.tenavu:tenavu-errors-connector`, classifier `mule-plugin` |
 | Version | `1.0.0-SNAPSHOT`. 1.0.0 is not released yet |
 | Mule runtime | 4.9.0 or later |
-| Runs on | [CloudHub 2.0](cloudhub.md), Anypoint Studio, and Mule Community Edition |
+| Runs on | [CloudHub 2.0](cloudhub.md) and Mule Community Edition |
 | Java | 17 |
 | XML namespace | `http://tenavu.com/schema/mule/tenavu-errors`, prefix `tenavu-errors` |
 | Licence | Apache-2.0 |

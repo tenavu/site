@@ -13,6 +13,7 @@
 | 500, 501, 502 | 502 | `upstream-error` |
 | 503 | 503, with its `Retry-After` when it is valid | `upstream-unavailable` |
 | 504 | 504 | `upstream-timeout` |
+| any other 5xx | 500, or your `ANY` row | `internal` |
 
 **There was no answer, or the error is yours.** The type of the error decides.
 

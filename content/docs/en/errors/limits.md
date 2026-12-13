@@ -11,16 +11,18 @@
 
 - The body of another system is read only up to 1 MiB, and only when Mule can read it again. Otherwise nothing of it goes up.
 - When an `error-mapping` changes the type on the way up, the event describes the first type. The client can get the answer of the second.
-- A failure inside a route writes one event, and the `scatter-gather` writes another.
+- When a route of a `scatter-gather` calls a private flow, its failure writes one event there, and the `scatter-gather` writes another. With the call directly in the route, there is only the one of the `scatter-gather`.
 - After 10,000 other failures, one that is handled again is written again.
 
 ## Where it was tested
 
 - **CloudHub 2.0:** the example, and three applications that call each other, on Mule 4.9.17. [What ran there](cloudhub.md#what-was-tested-there).
+- **Mule 4.13.2, on CloudHub 2.0:** one application and one failure, a 401 from the system below. It got the 500 of [the table](error-table.md).
 - **Mule 4.9.0 Community Edition:** the connector's own tests, and the example.
 
 ## What was not tested
 
-- Any runtime after 4.9.
+- Any other runtime after 4.9.
+- A run in Anypoint Studio or in Anypoint Code Builder: none is recorded.
 - Flows that start from a topic, and errors raised by a source.
 - `read-composite` with a real Salesforce organisation.

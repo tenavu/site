@@ -11,16 +11,18 @@
 
 - O corpo de outro sistema só é lido até 1 MiB, e só quando o Mule pode ler de novo. Fora disso, nada dele sobe.
 - Quando um `error-mapping` muda o tipo no caminho, o evento descreve o primeiro tipo. O cliente pode receber a resposta do segundo.
-- Uma falha dentro de uma rota escreve um evento, e o `scatter-gather` escreve outro.
+- Quando uma rota do `scatter-gather` chama um flow privado, a falha dela escreve um evento ali, e o `scatter-gather` escreve outro. Com a chamada direto na rota, só existe o do `scatter-gather`.
 - Depois de outras 10.000 falhas, uma que é tratada de novo é escrita de novo.
 
 ## Onde foi testado
 
 - **CloudHub 2.0:** o exemplo, e três aplicações que chamam umas às outras, no Mule 4.9.17. [O que rodou lá](cloudhub.md#o-que-foi-testado-la).
+- **Mule 4.13.2, no CloudHub 2.0:** uma aplicação e uma falha, um 401 do sistema de baixo. Ela recebeu o 500 da [tabela](error-table.md).
 - **Mule 4.9.0 Community Edition:** os testes do próprio conector e o exemplo.
 
 ## O que não foi testado
 
-- Qualquer runtime depois do 4.9.
+- Qualquer outro runtime depois do 4.9.
+- Uma execução no Anypoint Studio ou no Anypoint Code Builder: nenhuma está registrada.
 - Flows que começam em um tópico, e erros levantados por um source.
 - `read-composite` com uma organização real do Salesforce.

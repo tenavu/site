@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-13T07:27:28.539Z",
+  "severity_text": "ERROR",
+  "severity_number": 17,
+  "body": "Error handled",
+  "trace_id": "5383ad2f3ae28d24cbbe5f1e28b1ef26",
+  "span_id": "18961d7fd3b45ef0",
+  "service.name": "tenavu-orders-sys",
+  "service.version": "1.0.0-SNAPSHOT",
+  "deployment.environment.name": "cloudhub",
+  "tenavu.contract.version": "1.0",
+  "tenavu.correlation_id": "ch-again401",
+  "tenavu.api.layer": "system",
+  "tenavu.flow.name": "authorise-payment",
+  "tenavu.trace_point": "error",
+  "error.type": "HTTP:UNAUTHORIZED",
+  "exception.message": "HTTP POST on resource 'http://[REDACTED]:8090/backend/authorise' failed: unauthorized (401).",
+  "tenavu.component.path": "authorise-payment/processors/4/processors/0",
+  "code.file.path": "orders.xml",
+  "code.line.number": 41,
+  "tenavu.problem.type": "urn:tenavu:problem:internal",
+  "tenavu.problem.code": "UPSTREAM_AUTH",
+  "tenavu.problem.origin": "tenavu-orders-sys",
+  "http.response.status_code": 500,
+  "tenavu.upstream.body": "{\"error\":\"invalid_credentials\",\"card\":\"************1111\",\"trace\":\"at com.acme.processor.Auth.check(Auth.java:42)\"}",
+  "tenavu.masked_fields": [
+    "exception.message",
+    "tenavu.upstream.body"
+  ]
+}

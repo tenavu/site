@@ -66,24 +66,9 @@ Content-Type: application/problem+json; charset=UTF-8
 
 ## See the log
 
-Look for `run-declined` in the console of Studio, or in the application's logs in Runtime Manager. Among the lines of the payment there is one error event. Here it has line breaks, and some fields are left out:
+Look for `run-declined` in the console of Studio, or in the application's logs in Runtime Manager. Among the lines of the payment there is one error event. Here it has line breaks, and some fields are left out. It is from CloudHub, where the application was named `tenavu-payments-app`:
 
-```json
-{
-  "severity_text": "WARN",
-  "body": "Error handled",
-  "service.name": "payments-app",
-  "tenavu.correlation_id": "run-declined",
-  "tenavu.business.key": "O-1",
-  "tenavu.trace_point": "error",
-  "error.type": "PAYMENT:DECLINED",
-  "exception.message": "HTTP POST on resource 'http://[REDACTED]:8082/processor/authorise' failed: forbidden (403).",
-  "tenavu.problem.type": "urn:tenavu:problem:payment-declined",
-  "tenavu.problem.code": "PAY-402",
-  "http.response.status_code": 402,
-  "tenavu.upstream.body": "{\"status\":\"DECLINED\"}"
-}
-```
+{{event}}
 
 The client has the `correlationId`, and you search the log for it.
 

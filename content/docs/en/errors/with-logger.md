@@ -1,6 +1,6 @@
 # Use it with tenavu-logger
 
-Alone, this connector writes a short event: the type and the status. With [tenavu-logger](../logger/index.md) in the application, the logger writes the event, and it also has the error message, the causes and the body of the system you called, all masked.
+Alone, this connector writes a short event: the type and the status. With [tenavu-logger](../logger/index.md) in the application, the logger writes the event, and it also has the error message, the causes and the body of the system you called over HTTP, all masked. For a database error or a SOAP fault the message stays out, because it can repeat your data.
 
 ## 1. Leave the event to the logger
 

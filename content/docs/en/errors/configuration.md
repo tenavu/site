@@ -51,7 +51,7 @@ The connector checks its settings when the application starts. The deployment fa
 | Mistake | Message |
 |---|---|
 | No environment | `tenavu-errors: tenavu.environment.name is not set` |
-| A key with `*` and no quotes | `tenavu/errors.yaml: it cannot be read as YAML (ScannerException)` |
+| A key with `*` and no quotes | `tenavu/errors.yaml: it cannot be read as YAML`, and the kind of the error |
 | A status that is not allowed | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: status must be from 400 to 599 and not 408` |
 | A default slug with another status | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: the slug conflict has a fixed status and title; use a slug of your own to change them` |
 | A catalog that is not there | `tenavu/errors/acme-errors.yaml: named by tenavu/errors.yaml and not on the classpath` |

@@ -40,7 +40,7 @@ The files are copied to `examples/`, with the commit of each repository in its `
 npm run sync-example -- <repository> <commit>
 ```
 
-The build fails when the code that a page shows is no longer there. `recordings/` has what the example wrote on CloudHub 2.0.
+The build fails when the code that a page shows is no longer there. [`recordings/`](recordings/README.md) has what really ran, and where.
 
 ## Licence
 

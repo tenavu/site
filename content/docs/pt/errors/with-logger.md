@@ -1,6 +1,6 @@
 # Usar com o tenavu-logger
 
-Sozinho, este conector escreve um evento curto: o tipo e o status. Com o [tenavu-logger](../logger/index.md) na aplicação, quem escreve é o logger, e o evento também tem a mensagem do erro, as causas e o corpo do sistema que você chamou, tudo mascarado.
+Sozinho, este conector escreve um evento curto: o tipo e o status. Com o [tenavu-logger](../logger/index.md) na aplicação, quem escreve é o logger, e o evento também tem a mensagem do erro, as causas e o corpo do sistema que você chamou por HTTP, tudo mascarado. Em um erro de banco ou em um SOAP fault a mensagem fica de fora, porque ela pode repetir os seus dados.
 
 ## 1. Deixe o evento para o logger
 

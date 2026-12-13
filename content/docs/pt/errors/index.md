@@ -9,7 +9,7 @@ Um error handler global para o Mule 4. Quando um flow falha, ele escolhe o statu
 | Coordenadas Maven | `com.tenavu:tenavu-errors-connector`, classifier `mule-plugin` |
 | Versão | `1.0.0-SNAPSHOT`. A 1.0.0 ainda não saiu |
 | Mule runtime | 4.9.0 ou mais novo |
-| Roda em | [CloudHub 2.0](cloudhub.md), Anypoint Studio e Mule Community Edition |
+| Roda em | [CloudHub 2.0](cloudhub.md) e Mule Community Edition |
 | Java | 17 |
 | Namespace XML | `http://tenavu.com/schema/mule/tenavu-errors`, prefixo `tenavu-errors` |
 | Licença | Apache-2.0 |

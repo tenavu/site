@@ -13,6 +13,7 @@
 | 500, 501, 502 | 502 | `upstream-error` |
 | 503 | 503, com o `Retry-After` dele quando é válido | `upstream-unavailable` |
 | 504 | 504 | `upstream-timeout` |
+| qualquer outro 5xx | 500, ou a sua linha `ANY` | `internal` |
 
 **Não houve resposta, ou o erro é seu.** Quem decide é o tipo do erro.
 

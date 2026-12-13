@@ -51,7 +51,7 @@ O conector confere a configuração quando a aplicação começa. Ela não sobe,
 | Engano | Mensagem |
 |---|---|
 | Sem ambiente | `tenavu-errors: tenavu.environment.name is not set` |
-| Uma chave com `*` e sem aspas | `tenavu/errors.yaml: it cannot be read as YAML (ScannerException)` |
+| Uma chave com `*` e sem aspas | `tenavu/errors.yaml: it cannot be read as YAML`, e o tipo do erro |
 | Um status que não é permitido | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: status must be from 400 to 599 and not 408` |
 | Um slug padrão com outro status | `tenavu/errors.yaml: row PAYMENT:OVER_LIMIT: the slug conflict has a fixed status and title; use a slug of your own to change them` |
 | Um catálogo que não está lá | `tenavu/errors/acme-errors.yaml: named by tenavu/errors.yaml and not on the classpath` |

@@ -9,6 +9,19 @@ export const file = (path: string) => {
   return text.trimEnd();
 };
 
+/** Whether every element that the code opens is also closed in it. */
+const isWhole = (code: string) => {
+  const open: string[] = [];
+  const rest = code
+    .replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, "")
+    .replace(/<(\/?)([\w:-]+)(?:\s+[\w:-]+="[^"]*")*\s*(\/?)>/g, (_, closes: string, tag: string, alone: string) => {
+      if (closes && open.pop() !== tag) open.push("out of order");
+      if (!closes && !alone) open.push(tag);
+      return "";
+    });
+  return open.length === 0 && !/<[\w/]/.test(rest);
+};
+
 /** The lines from the one with `from` to the first one with `to`, without the indentation they share. */
 export const cut = (path: string, from: string, to = from) => {
   const lines = file(path).split("\n");
@@ -18,7 +31,7 @@ export const cut = (path: string, from: string, to = from) => {
   const part = lines.slice(start, end + 1);
   const edge = Math.min(...part.filter((line) => line.trim()).map((line) => line.search(/\S/)));
   const code = part.map((line) => line.slice(edge)).join("\n");
-  if (path.endsWith(".xml") && !code.endsWith(">"))
+  if (path.endsWith(".xml") && !isWhole(code))
     throw new Error(`${path}: the code from ${from} stops inside an element`);
   return code;
 };
@@ -33,6 +46,19 @@ export const block = (path: string, from: string) => {
   return lines
     .slice(start, end + 1)
     .map((line) => line.slice(edge!.length))
+    .join("\n");
+};
+
+/** One entry of a YAML file: its key and the lines that are further in, without its indentation. */
+export const entry = (path: string, key: string) => {
+  const lines = file(path).split("\n");
+  const start = lines.findIndex((line) => line.trim() === `${key}:`);
+  if (start < 0) throw new Error(`${path} has no ${key}`);
+  const edge = lines[start]!.search(/\S/);
+  const next = lines.findIndex((line, i) => i > start && line.search(/\S/) <= edge);
+  return lines
+    .slice(start, next < 0 ? undefined : next)
+    .map((line) => line.slice(edge))
     .join("\n");
 };
 

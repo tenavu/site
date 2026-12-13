@@ -65,7 +65,7 @@ The events can also go to the log tool of your company: [Send the events somewhe
 - Follow a call by its `correlationId`. It is there with any plan. Traces are [another feature of MuleSoft](../logger/send-the-events.md#and-the-traces).
 - The `origin` of a problem, and the `service.name` of an event, are the application's name in CloudHub.
 - With 0.1 vCore, wait some 7 seconds after you send `"simulate": "timeout"`. The simulated card processor holds the replica while it waits, so the next call can also get a 504.
-- To call another of your APIs there, use its public host, with `HTTPS` and port 443.
+- In our test, each API called the next one by its public host, with `HTTPS` and port 443. In a private space an application also has an [internal endpoint](https://docs.mulesoft.com/cloudhub-2/ch2-config-endpoints-paths), which we did not test.
 
 ## What was tested there
 

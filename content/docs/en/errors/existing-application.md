@@ -4,7 +4,15 @@ Most of the work is to remove things: the handlers that set a status, and the er
 
 ## 1. Add the connector
 
-Add the dependency to the `pom.xml`, as in [the example](first-application.md#the-files), and set `tenavu.environment.name` in a properties file that the application loads with `<configuration-properties>`. Then configure it, with your other global elements:
+Add the dependency to the `pom.xml`:
+
+{{dep}}
+
+Until 1.0.0 is released, add this inside `<repositories>` too:
+
+{{repo}}
+
+Set `tenavu.environment.name` in a properties file that the application loads with `<configuration-properties>`. Then configure the connector, with your other global elements:
 
 {{config}}
 
