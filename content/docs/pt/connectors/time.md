@@ -1,6 +1,6 @@
 # O tempo que eles somam
 
-Depois que a aplicação já atendeu algumas chamadas, os três conectores juntos somam poucos milissegundos. As primeiras chamadas depois de subir pagam mais.
+Depois que a aplicação já atendeu muitas chamadas, os três conectores juntos somam poucos milissegundos. As primeiras chamadas depois que ela sobe demoram mais.
 
 ## O que medimos
 
