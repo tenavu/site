@@ -63,7 +63,7 @@ const en = {
   findText: "In the Studio console, or in the logs of Runtime Manager. The payment failed after the 201, and the ID shows where.",
   logs: "View the logs, at MuleSoft",
   found: [
-    ["server.start", "Payment received, with the card hidden"],
+    ["server.start", "Payment received, with the card masked"],
     ["client.end", "The card was authorised"],
     ["producer.send", "The payment went to the queue"],
     ["server.end", "201. It is all the client sees"],
@@ -79,25 +79,29 @@ const en = {
   pomText:
     "The first block goes inside <code>&lt;repositories&gt;</code>, only while the version is a snapshot. The others go inside <code>&lt;dependencies&gt;</code>.",
   env: "Say which environment it is",
-  envText: "In a properties file that your application loads. Without the environment, it does not deploy.",
-  envLogger: "The last two log every flow and every call.",
+  envText: "In the properties file of each environment, with its own name. Without it, the application does not deploy.",
+  envLogger: "The last two log the start and the end of each request, and the calls to other systems.",
   envWhere: "your properties file",
   properties: "Properties on CloudHub, at MuleSoft",
   config: "Configure the connectors",
   configText: "Once, next to your other global elements.",
+  namespace:
+    "In every file that uses a connector, the <code>&lt;mule&gt;</code> element needs its <code>xmlns</code>, as in <a href=\"https://github.com/tenavu/tenavu-examples/blob/main/src/main/mule/common/global.xml\">the file of the example</a>.",
   configBoth: "With <code>loggerWritesEvent</code>, the logger is the one that writes the error event, with more detail.",
   handler: "Use <span class=\"keep\">tenavu-errors</span> in the error handler",
   handlerText: "If the application already has a <code>&lt;configuration&gt;</code>, just add the attribute to it.",
+  table: "The file <code>tenavu/errors.yaml</code> is optional. Without it, the default answers apply.",
+  tableLink: "Choose the answer of your own errors",
   handlers: "I already have error handlers",
   listener: "Let the listener send the response",
-  listenerText: "Inside each <code>&lt;http:listener&gt;</code>. Without this, the client gets Mule's error text.",
+  listenerText: "Inside each <code>&lt;http:listener&gt;</code>, in place of the <code>&lt;http:error-response&gt;</code> that it may already have. Without this, the client gets Mule's error text.",
   inside: "inside the listener",
   log: "Log what matters",
-  logText: "At the point of the flow that matters to you. This one logs that a payment arrived.",
+  logText: "This one goes at the start of the flow that receives the request. At other points, use another trace point, such as <code>internal</code>.",
   logErrors: "Without tenavu-errors, your own error handler needs one more step to log the errors.",
   logLink: "Every field, and the errors",
   audit: "Record who did it",
-  auditText: "Keep who asked at the start of the flow. Record the action at the point where it ends: here, the card was authorised.",
+  auditText: "Keep who asked at the start of the flow. Record the action at the point where it ends: here, the card was authorised. Change the action, the record and its number to yours.",
   auditLink: "Also record what failed or was refused",
   shortened: "shortened",
   code: `The code is from the <a href="https://github.com/tenavu/tenavu-examples">example application</a>.`,
@@ -123,7 +127,7 @@ const pt: typeof en = {
   findText: "No console do Studio, ou nos logs do Runtime Manager. O pagamento falhou depois do 201, e o ID mostra onde.",
   logs: "Ver os logs, na MuleSoft",
   found: [
-    ["server.start", "Pagamento recebido, com o cartão escondido"],
+    ["server.start", "Pagamento recebido, com o cartão mascarado"],
     ["client.end", "O cartão foi autorizado"],
     ["producer.send", "O pagamento foi para a fila"],
     ["server.end", "201. É tudo o que o cliente vê"],
@@ -139,25 +143,29 @@ const pt: typeof en = {
   pomText:
     "O primeiro bloco vai dentro de <code>&lt;repositories&gt;</code>, só enquanto a versão for snapshot. Os outros vão dentro de <code>&lt;dependencies&gt;</code>.",
   env: "Diga qual é o ambiente",
-  envText: "Em um arquivo de propriedades que a sua aplicação carrega. Sem o ambiente, ela não sobe.",
-  envLogger: "As duas últimas registram cada flow e cada chamada.",
+  envText: "No arquivo de propriedades de cada ambiente, com o nome dele. Sem isso, a aplicação não sobe.",
+  envLogger: "As duas últimas registram o começo e o fim de cada requisição, e as chamadas a outros sistemas.",
   envWhere: "o seu arquivo de propriedades",
   properties: "Propriedades no CloudHub, na MuleSoft",
   config: "Configure os conectores",
   configText: "Uma vez, junto dos seus outros elementos globais.",
+  namespace:
+    "Em todo arquivo que usa um conector, o elemento <code>&lt;mule&gt;</code> precisa do <code>xmlns</code> dele, como no <a href=\"https://github.com/tenavu/tenavu-examples/blob/main/src/main/mule/common/global.xml\">arquivo do exemplo</a>.",
   configBoth: "Com <code>loggerWritesEvent</code>, quem escreve o evento de erro é o logger, com mais detalhes.",
   handler: "Use o <span class=\"keep\">tenavu-errors</span> no error handler",
   handlerText: "Se a aplicação já tem um <code>&lt;configuration&gt;</code>, só acrescente o atributo a ele.",
+  table: "O arquivo <code>tenavu/errors.yaml</code> é opcional. Sem ele, valem as respostas padrão.",
+  tableLink: "Escolher a resposta dos seus erros",
   handlers: "Já tenho error handlers",
   listener: "Deixe o listener enviar a resposta",
-  listenerText: "Dentro de cada <code>&lt;http:listener&gt;</code>. Sem isso, o cliente recebe o texto de erro do Mule.",
+  listenerText: "Dentro de cada <code>&lt;http:listener&gt;</code>, no lugar do <code>&lt;http:error-response&gt;</code> que ele já pode ter. Sem isso, o cliente recebe o texto de erro do Mule.",
   inside: "dentro do listener",
   log: "Registre o que importa",
-  logText: "No ponto do flow que importa para você. Este registra a chegada de um pagamento.",
+  logText: "Este vai no começo do flow que recebe a requisição. Em outros pontos, use outro trace point, como <code>internal</code>.",
   logErrors: "Sem o tenavu-errors, o seu error handler precisa de mais um passo para registrar os erros.",
   logLink: "Todos os campos, e os erros",
   audit: "Registre quem fez",
-  auditText: "Guarde quem pediu no começo do flow. Registre a ação no ponto em que ela termina: aqui, o cartão foi autorizado.",
+  auditText: "Guarde quem pediu no começo do flow. Registre a ação no ponto em que ela termina: aqui, o cartão foi autorizado. Troque a ação, o registro e o número pelos seus.",
   auditLink: "Registrar também o que falhou ou foi recusado",
   shortened: "encurtado",
   code: `O código é do <a href="https://github.com/tenavu/tenavu-examples">aplicativo de exemplo</a>.`,
@@ -270,6 +278,7 @@ const t = { en, pt }[lang];
           <div>
             <h3>{t.config}</h3>
             <p>{t.configText}</p>
+            <p set:html={t.namespace} />
             <p data-when="errors+logger" set:html={t.configBoth} />
           </div>
           <Fragment
@@ -285,6 +294,8 @@ const t = { en, pt }[lang];
           <div>
             <h3 set:html={t.handler} />
             <p set:html={t.handlerText} />
+            <p set:html={t.table} />
+            <p><a class="go" href={docs("errors", "your-own-errors")}>{t.tableLink}</a></p>
             <p><a class="go" href={docs("errors", "existing-application")}>{t.handlers}</a></p>
           </div>
           <Fragment set:html={parts(lang, HANDLER, handler)} />
@@ -299,7 +310,7 @@ const t = { en, pt }[lang];
         <li data-when="logger">
           <div>
             <h3>{t.log}</h3>
-            <p>{t.logText}</p>
+            <p set:html={t.logText} />
             <p data-when="logger-errors" hidden>{t.logErrors}</p>
             <p><a class="go" href={docs("logger", "install")}>{t.logLink}</a></p>
           </div>

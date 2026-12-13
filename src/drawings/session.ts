@@ -1,6 +1,7 @@
 import { COLORS, Message, Trace } from "@brunosouzas/signwright/motion";
 import { type ReactNode, createElement as h } from "react";
 import { type Point, along, on, points, scene, standing } from "./scene";
+import build from "../../recordings/skills-session/build.txt?raw";
 import flow from "../../recordings/skills-session/orders-api.xml?raw";
 import spec from "../../recordings/skills-session/orders-api.yaml?raw";
 import suite from "../../recordings/skills-session/orders-cancellation-test-suite.xml?raw";
@@ -12,6 +13,7 @@ import type { Lang } from "../i18n";
 // One session of Claude Code: the request, the skills it went through, and what each one left.
 // A window shortens a file and never changes it: what it quotes must be in the file.
 const quotes = {
+  build: [build, ["Tests run: 4 - Failed: 0 - Errors: 0", "Tests run: 14 - Failed: 0 - Errors: 0", "BUILD SUCCESS"]],
   request: [
     request,
     [
@@ -268,8 +270,8 @@ const windows = (lang: Lang): Window[] => {
         `# ${w.known}`,
         '  <on-error-continue type="OS:KEY_ALREADY_EXISTS" ...>',
         `# ${w.fresh}`,
-        '  <http:request method="POST"',
-        '    config-ref="orders-backend-config" ...>',
+        '  <http:request config-ref="orders-backend-config"',
+        '    method="POST" ...>',
       ],
       tall: [
         `# ${w.keep}`,
@@ -280,7 +282,7 @@ const windows = (lang: Lang): Window[] => {
         "<on-error-continue",
         '  type="OS:KEY_ALREADY_EXISTS" ...>',
         `# ${w.freshTall}`,
-        '<http:request method="POST" ...>',
+        '<http:request ... method="POST" ...>',
       ],
     },
     {
@@ -311,7 +313,7 @@ const windows = (lang: Lang): Window[] => {
     {
       title: "./build.sh",
       wide: [
-        "Tests run: 4  - Failed: 0 - Errors: 0",
+        "Tests run: 4 - Failed: 0 - Errors: 0",
         "Tests run: 14 - Failed: 0 - Errors: 0",
         "! BUILD SUCCESS",
         "",
@@ -322,7 +324,7 @@ const windows = (lang: Lang): Window[] => {
         `* ${w.decisions}`,
       ],
       tall: [
-        "Tests run: 4  - Failed: 0",
+        "Tests run: 4 - Failed: 0",
         "Tests run: 14 - Failed: 0",
         "! BUILD SUCCESS",
         "",

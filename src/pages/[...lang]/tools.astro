@@ -23,7 +23,7 @@ const en = {
   fields: "Algorithm  Blowfish\nMode       CBC\nKey        mulesoft\nValue      some value to encrypt",
   result: "The result, in a .properties file",
   exampleNote:
-    "It is the example from MuleSoft's documentation, with the same result. MuleSoft's own tool does the encryption, and Mule reads the value when the application uses the same key, algorithm and mode. In a YAML file, put the value in quotes. Do not use this key for a secret of yours.",
+    "It is the example from MuleSoft's documentation, with the same result. MuleSoft's own tool does the encryption, and Mule reads the value when the application uses the same key, algorithm, mode and random IV option. In a YAML file, put the value in quotes. Do not use this key for a secret of yours.",
   why: "Why it does not live on a website",
   whyLead:
     "Because, to encrypt a password, you have to send it in the clear. If the tool is on a website, the password leaves your environment before it is protected.",
@@ -50,7 +50,7 @@ const en = {
   startText: "The first time, it asks before it downloads MuleSoft's tool, and checks the file.",
   terminal: "In the terminal",
   open: "Open it in the browser",
-  openText: "Pick your application's algorithm and mode. With the same fields, it also decrypts.",
+  openText: "Pick your application's algorithm and mode. Turn on random IV only if the application uses it. With the same fields, it also decrypts.",
   address: "The address",
   app: "Use it in the application",
   appText: "The key does not go in the file. MuleSoft explains how the application gets it.",
@@ -68,7 +68,7 @@ const pt: typeof en = {
   fields: en.fields,
   result: "O resultado, em um arquivo .properties",
   exampleNote:
-    "É o exemplo da documentação da MuleSoft, com o mesmo resultado. Quem cifra é a ferramenta oficial dela, e o Mule lê o valor quando a chave, o algoritmo e o modo da aplicação são os mesmos. Em um arquivo YAML, coloque o valor entre aspas. Não use essa chave em um segredo seu.",
+    "É o exemplo da documentação da MuleSoft, com o mesmo resultado. Quem cifra é a ferramenta oficial dela, e o Mule lê o valor quando a chave, o algoritmo, o modo e a opção de IV aleatório da aplicação são os mesmos. Em um arquivo YAML, coloque o valor entre aspas. Não use essa chave em um segredo seu.",
   why: "Por que ela não fica em um site",
   whyLead:
     "Porque, para cifrar, é preciso mandar a senha aberta. Se a ferramenta fica em um site, a senha sai do seu ambiente antes de ser protegida.",
@@ -95,7 +95,7 @@ const pt: typeof en = {
   startText: "Na primeira vez, ele pergunta antes de baixar a ferramenta da MuleSoft, e confere o arquivo.",
   terminal: "No terminal",
   open: "Abra no navegador",
-  openText: "Escolha o algoritmo e o modo da sua aplicação. Com os mesmos campos, ele também decifra.",
+  openText: "Escolha o algoritmo e o modo da sua aplicação. Ligue o IV aleatório só se ela usa. Com os mesmos campos, ele também decifra.",
   address: "O endereço",
   app: "Use na aplicação",
   appText: "A chave não vai no arquivo. A MuleSoft explica como a aplicação a recebe.",
