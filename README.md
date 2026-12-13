@@ -2,7 +2,7 @@
 
 The website and the documentation of [tenavu](https://github.com/tenavu), the open-source connectors for Mule 4. It will be at `tenavu.com`, in English at the root and in Portuguese under `/pt/`.
 
-Today it has the docs of tenavu-audit. The docs of tenavu-logger, tenavu-errors and the skills, and the pages of the products, come next. Nothing is deployed yet.
+Today it has the docs of tenavu-errors and tenavu-audit. The docs of tenavu-logger and the skills, and the pages of the products, come next. Nothing is deployed yet.
 
 ## Run it
 
@@ -32,15 +32,15 @@ To add a page, write the two files and put the page in the menu, in [`src/docs/p
 
 ## The code in the pages
 
-A line such as `{{denied}}` is replaced by code from [tenavu-examples](https://github.com/tenavu/tenavu-examples), so that the docs show what really runs. Each product has its list in `src/docs/snippets/`.
+A line such as `{{denied}}` is replaced by code from [tenavu-examples](https://github.com/tenavu/tenavu-examples), so that the docs show what really runs. A few come from tenavu-errors and [tenavu-tests](https://github.com/tenavu/tenavu-tests). Each product has its list in `src/docs/snippets/`.
 
-The files are copied to `examples/`, at the commit in `examples/tenavu-examples/COMMIT`. To take a newer version:
+The files are copied to `examples/`, with the commit of each repository in its `COMMIT`. To take a newer version:
 
 ```bash
-npm run sync-example -- <commit>
+npm run sync-example -- <repository> <commit>
 ```
 
-The build fails when the code that a page shows is no longer there. `recordings/` has what the example wrote on CloudHub 2.0.
+The build fails when the code that a page shows is no longer there. [`recordings/`](recordings/README.md) has what really ran, and where.
 
 ## Licence
 

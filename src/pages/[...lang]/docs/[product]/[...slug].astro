@@ -78,6 +78,20 @@ const turn = [
 </Page>
 
 <script>
+  // The files of an example show one at a time, with a button for each.
+  for (const group of document.querySelectorAll<HTMLElement>(".files")) {
+    const tree = group.querySelector<HTMLElement>(".tree")!;
+    const buttons = [...tree.querySelectorAll("button")];
+    const files = [...group.querySelectorAll<HTMLElement>("[data-file]")];
+    const show = (chosen: number) => {
+      buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === chosen)));
+      files.forEach((file, i) => (file.hidden = i !== chosen));
+    };
+    buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
+    tree.hidden = false;
+    show(0);
+  }
+
   // The button shows only when JavaScript runs. Without the clipboard, it selects the code.
   const words = document.querySelector<HTMLElement>(".prose")!.dataset;
   const status = document.querySelector("[role=status]")!;

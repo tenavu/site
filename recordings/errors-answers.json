@@ -1,0 +1,71 @@
+{
+  "declined": {
+    "type": "urn:tenavu:problem:payment-declined",
+    "title": "Payment declined",
+    "status": 402,
+    "detail": "The card processor declined the payment.",
+    "correlationId": "run-declined",
+    "code": "PAY-402",
+    "origin": "tenavu-payments-app"
+  },
+  "timeout": {
+    "type": "urn:tenavu:problem:upstream-timeout",
+    "title": "Upstream timeout",
+    "status": 504,
+    "detail": "A system this API depends on did not answer in time.",
+    "correlationId": "run-timeout",
+    "code": "ACME-504",
+    "origin": "tenavu-payments-app"
+  },
+  "error right after the timeout": {
+    "type": "urn:tenavu:problem:upstream-timeout",
+    "title": "Upstream timeout",
+    "status": 504,
+    "detail": "A system this API depends on did not answer in time.",
+    "correlationId": "run-error",
+    "code": "ACME-504",
+    "origin": "tenavu-payments-app"
+  },
+  "over the limit": {
+    "type": "urn:tenavu:problem:payment-over-limit",
+    "title": "Payment over the limit",
+    "status": 422,
+    "detail": "The amount is over the limit of one payment.",
+    "correlationId": "run-limit",
+    "errors": [
+      {
+        "detail": "must be at most 1000",
+        "pointer": "/amount"
+      }
+    ],
+    "code": "PAY-422",
+    "origin": "tenavu-payments-app"
+  },
+  "statuses of five more rounds, in the order they were sent": [
+    {
+      "error": 502,
+      "timeout": 504,
+      "declined": 504
+    },
+    {
+      "error": 502,
+      "timeout": 504,
+      "declined": 504
+    },
+    {
+      "error": 502,
+      "timeout": 504,
+      "declined": 504
+    },
+    {
+      "error": 502,
+      "timeout": 504,
+      "declined": 402
+    },
+    {
+      "error": 502,
+      "timeout": 504,
+      "declined": 504
+    }
+  ]
+}

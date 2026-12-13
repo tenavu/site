@@ -244,6 +244,36 @@ footer .name {
 .code.named .copy:not([hidden]) + pre {
   padding-right: 20px;
 }
+/* Several files, one at a time */
+.files [data-file] + [data-file] {
+  margin-top: 24px;
+}
+.tree:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.tree:not([hidden]) ~ [data-file] {
+  margin-top: 0;
+}
+.tree button {
+  padding: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tree button:hover {
+  text-decoration: underline;
+}
+.tree [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
 /* The docs */
 .q {
   display: flex;
@@ -323,7 +353,7 @@ footer .name {
   font-size: 21px;
   margin: 32px 0 10px;
 }
-.prose > * + :is(p, ul, ol, .code, .table-wrap, blockquote) {
+.prose > * + :is(p, ul, ol, .code, .table-wrap, blockquote, .files) {
   margin-top: 16px;
 }
 .prose li + li {

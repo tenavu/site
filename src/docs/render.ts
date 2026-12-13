@@ -17,9 +17,9 @@ const anchor = (text: string) =>
     .trim()
     .replace(/ /g, "-");
 
-// The docs that come in the next pull requests (SW-301). Until then a link to them opens the repository,
+// The docs that come in the next pull request (SW-301). Until then a link to them opens the repository,
 // which does not have all that the page promises: the site is not deployed before this list is empty.
-const COMING = ["errors", "logger"];
+const COMING = ["logger"];
 
 /** A link between two Markdown files becomes the address of the page. */
 const address = (lang: Lang, from: string, href: string) => {
