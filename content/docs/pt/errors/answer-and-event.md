@@ -17,9 +17,9 @@
 | `causes` | não | as rotas que falharam em um `scatter-gather` ou `parallel-foreach`, no máximo 20 |
 | `causes_omitted` | não | quantas rotas a mais falharam |
 
-O cabeçalho `Retry-After` vai para o cliente quando o outro sistema enviou um válido com um 429 ou um 503, e a sua resposta também é 429 ou 503.
+O formato deste corpo segue o [contrato](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#3-error-body) da família.
 
-Este formato segue o [contrato](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#3-error-body) da família.
+O cabeçalho `Retry-After` vai para o cliente quando o outro sistema enviou um válido com um 429 ou um 503, e a sua resposta também é 429 ou 503.
 
 ### O que pode vir de dentro
 

@@ -17,9 +17,9 @@
 | `causes` | no | the failed routes of a `scatter-gather` or a `parallel-foreach`, at most 20 |
 | `causes_omitted` | no | how many more routes failed |
 
-The `Retry-After` header goes to the client when the other system sent a valid one with a 429 or a 503, and your answer is also a 429 or a 503.
+The format of this body follows the [contract](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#3-error-body) of the family.
 
-This format follows the [contract](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md#3-error-body) of the family.
+The `Retry-After` header goes to the client when the other system sent a valid one with a 429 or a 503, and your answer is also a 429 or a 503.
 
 ### What can come from inside
 

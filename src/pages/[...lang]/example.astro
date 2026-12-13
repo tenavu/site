@@ -2,7 +2,7 @@
 import Copy from "../../components/Copy.astro";
 import { codeBlock } from "../../docs/code";
 import { docPath } from "../../docs/products";
-import { complete, test, total } from "../../docs/suite";
+import { complete, test, total, withText } from "../../docs/suite";
 import { LANGS, type Lang, url } from "../../i18n";
 import Page from "../../layouts/Page.astro";
 
@@ -25,14 +25,14 @@ const ANSWERS = [
   ["409", test("duplicate-payment-is-refused", "409")],
   ["422", test("payment-over-the-limit", "422", "'/amount'")],
   ["422", test("transfer-refused-by-the-bank", "equalTo(422)", "'denied'")],
-  ["502", test("processor-error", "equalTo(502)", "'failure'")],
+  ["502", test("processor-error", "equalTo(502)", "'ORDER-ERROR', 'failure'")],
   ["502", test("transfer-bank-service-fails", "502", "'failure'")],
   ["503", test("transfer-bank-unreachable", "503", "'failure'")],
-  ["504", test("processor-timeout", "equalTo(504)", "'failure'")],
+  ["504", test("processor-timeout", "equalTo(504)", "'ORDER-TIMEOUT', 'failure'")],
 ] as const;
 const HIDDEN = [
-  test("approved-payment-is-masked", "'************1111'", "content.card.cvv", "assert-nothing-sensitive"),
-  test("secret-fields-are-removed", "synthetic-password", "synthetic-api-key"),
+  test("approved-payment-is-masked", "'************1111'", "content.card.cvv", "c.card.holderName, c.customer.email, c.customer.phone", "assert-nothing-sensitive"),
+  test("secret-fields-are-removed", "synthetic-password", "synthetic-secret", "synthetic-api-key"),
   test("transfer-uk-pack-and-iban", "GB82WEST12345698765432"),
   test("csv-file-is-redacted", "[REDACTED]"),
   test("reconciliation-is-read-back", "Neither the path nor the name of the file"),
@@ -58,14 +58,14 @@ const en = {
     "The client got a 201, and the settlement failed later. The error is in the log, with the ID of the call.",
     "The ID that the client got in the answer finds the error in the log.",
   ],
-  answersTitle: "Each failure has its own answer",
-  answersLead: "The audit also tells a refusal (<code>denied</code>) from a system that failed (<code>failure</code>).",
+  answersTitle: "The client knows what failed",
+  answersLead: "When the card or the transfer is refused, the audit says <code>denied</code>. When the other system fails, it says <code>failure</code>.",
   head: ["Answer", "When", "Test"],
   answers: [
     "The body is not valid JSON",
     "The card was declined",
-    "The file does not exist yet",
-    "The order was already paid",
+    "No reconciliation file was received yet",
+    "A payment with this order number was already received",
     "The amount is over the limit. The answer says which field to correct",
     "The bank refused the transfer",
     "The card processor failed",
@@ -80,8 +80,8 @@ const en = {
     "The bank details of a transfer do not appear.",
     "The content of a CSV file becomes [REDACTED].",
     "The path and the name of a file do not appear.",
-    "The content of a very large call is left out.",
-    "A payment of a high amount becomes a warning.",
+    "When the line would pass 7168 bytes, the content is left out.",
+    "A payment of a high amount is accepted, and the log gets a WARN.",
   ],
   missedTitle: "What masking misses",
   missed: "One test shows two values that still reach the log: a card number glued to other digits, and a password in a field called <code>newPassword</code>.",
@@ -109,14 +109,14 @@ const pt: typeof en = {
     "O cliente recebeu 201, e a liquidação falhou depois. O erro está no log, com o ID da chamada.",
     "O ID que o cliente recebeu na resposta encontra o erro no log.",
   ],
-  answersTitle: "Cada falha tem a sua resposta",
-  answersLead: "A auditoria também separa uma recusa (<code>denied</code>) de um sistema que falhou (<code>failure</code>).",
+  answersTitle: "O cliente sabe o que falhou",
+  answersLead: "Quando o cartão ou a transferência é recusada, a auditoria diz <code>denied</code>. Quando o outro sistema falha, ela diz <code>failure</code>.",
   head: ["Resposta", "Quando", "Teste"],
   answers: [
     "O corpo não é um JSON válido",
     "O cartão foi recusado",
-    "O arquivo ainda não existe",
-    "O pedido já foi pago",
+    "Nenhum arquivo de conciliação chegou ainda",
+    "Já chegou um pagamento com este número de pedido",
     "O valor passa do limite. A resposta diz qual campo corrigir",
     "O banco recusou a transferência",
     "O processador do cartão falhou",
@@ -131,8 +131,8 @@ const pt: typeof en = {
     "Os dados bancários de uma transferência não aparecem.",
     "O conteúdo de um arquivo CSV vira [REDACTED].",
     "O caminho e o nome de um arquivo não aparecem.",
-    "O conteúdo de uma chamada muito grande fica de fora.",
-    "Um pagamento de valor alto vira um aviso.",
+    "Quando a linha passaria de 7168 bytes, o conteúdo fica de fora.",
+    "Um pagamento de valor alto é aceito, e o log ganha um WARN.",
   ],
   missedTitle: "O que a máscara não pega",
   missed: "Um teste mostra dois valores que ainda chegam ao log: um número de cartão colado a outros dígitos, e uma senha em um campo chamado <code>newPassword</code>.",
@@ -145,6 +145,9 @@ const pt: typeof en = {
   add: "Colocar na minha aplicação",
 };
 const t = { en, pt }[lang];
+const follow = withText(FOLLOW, t.follow);
+const answers = withText(ANSWERS.map(([, one]) => one), t.answers);
+const hidden = withText(HIDDEN, t.hidden);
 ---
 
 <Page lang={lang} path="/example/" title={`tenavu: ${t.title}`} description={t.description}>
@@ -165,10 +168,10 @@ const t = { en, pt }[lang];
       <h3 class="after">{t.followTitle}</h3>
       <ul class="checks">
         {
-          t.follow.map((text, i) => (
+          follow.map(({ text, href, name }) => (
             <li>
               <span>{text}</span>
-              <a class="mono" href={FOLLOW[i]!.href}>{FOLLOW[i]!.name}</a>
+              <a class="mono" href={href}>{name}</a>
             </li>
           ))
         }
@@ -181,11 +184,11 @@ const t = { en, pt }[lang];
         </thead>
         <tbody>
           {
-            ANSWERS.map(([status, one], i) => (
+            answers.map(({ text, href, name }, i) => (
               <tr>
-                <th scope="row" class="mono">{status}</th>
-                <td data-h={t.head[1]}>{t.answers[i]}</td>
-                <td data-h={t.head[2]}><a class="mono small" href={one.href}>{one.name}</a></td>
+                <th scope="row" class="mono">{ANSWERS[i]![0]}</th>
+                <td>{text}</td>
+                <td><a class="mono small" href={href}>{name}</a></td>
               </tr>
             ))
           }
@@ -194,10 +197,10 @@ const t = { en, pt }[lang];
       <h3 class="after">{t.hiddenTitle}</h3>
       <ul class="checks">
         {
-          t.hidden.map((text, i) => (
+          hidden.map(({ text, href, name }) => (
             <li>
               <span>{text}</span>
-              <a class="mono" href={HIDDEN[i]!.href}>{HIDDEN[i]!.name}</a>
+              <a class="mono" href={href}>{name}</a>
             </li>
           ))
         }

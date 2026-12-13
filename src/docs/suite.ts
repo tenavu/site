@@ -22,9 +22,16 @@ export const test = (name: string, ...checks: string[]) => {
   return { name, href: `https://github.com/tenavu/tenavu-examples/blob/${commit}/${SUITE}#L${line}` };
 };
 
+/** Each test with its sentence, in the same order. */
+export const withText = <T>(tests: readonly T[], texts: readonly string[]) => {
+  if (tests.length !== texts.length) throw new Error(`${tests.length} tests and ${texts.length} texts`);
+  return tests.map((one, i) => ({ ...one, text: texts[i]! }));
+};
+
 /** The page shows every test of the suite, once. */
 export const complete = (shown: string[]) => {
   const left = names.filter((name) => !shown.includes(name));
-  if (left.length || shown.length !== total)
-    throw new Error(`The page must show each test once. Left out: ${left.join(", ") || "none"}`);
+  const twice = shown.filter((name, i) => shown.indexOf(name) !== i);
+  if (left.length) throw new Error(`The page leaves out: ${left.join(", ")}`);
+  if (twice.length) throw new Error(`The page has twice: ${twice.join(", ")}`);
 };
