@@ -19,7 +19,10 @@ export const cut = (path: string, from: string, to = from) => {
   if (start < 0 || end < 0) throw new Error(`${path} has no lines from ${from} to ${to}`);
   const part = lines.slice(start, end + 1);
   const edge = Math.min(...part.filter((line) => line.trim()).map((line) => line.search(/\S/)));
-  return part.map((line) => line.slice(edge)).join("\n");
+  const code = part.map((line) => line.slice(edge)).join("\n");
+  if (path.endsWith(".xml") && !code.endsWith(">"))
+    throw new Error(`${path}: the code from ${from} stops inside an element`);
+  return code;
 };
 
 /** Without `doc:name`, which Studio writes by itself. */

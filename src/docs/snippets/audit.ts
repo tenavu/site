@@ -26,6 +26,8 @@ const step = (outcome: string) => {
   if (!found) throw new Error(`${PAYMENTS} has no audit with the outcome ${outcome}`);
   return tall(found[0]);
 };
+// The page says that the three are there.
+for (const outcome of ["success", "denied", "failure"]) step(outcome);
 const outcomes = [
   [/^\s*<!--[\s\S]*?-->\n/gm, ""],
   [/ *<tenavu-logger:log-request[\s\S]*?<\/tenavu-logger:log-request>/, "  <!-- ... -->"],
@@ -61,7 +63,7 @@ export const AUDIT: Snippets = {
   success: (l) => inFile(l, short(l, PAYMENTS), swap(step("success"), /\n {2}userId="[^"]*"/, "")),
   denied: (l) => inFile(l, PAYMENTS, step("denied")),
   outcomes: (l) => inFile(l, short(l, PAYMENTS), outcomes),
-  "queue-send": (l) => inFile(l, PAYMENTS, plain(cut(PAYMENTS, "<jms:properties>"))),
+  "queue-send": (l) => inFile(l, PAYMENTS, plain(cut(PAYMENTS, "<jms:properties>", "</jms:properties>"))),
   "queue-read": (l) => inFile(l, SETTLEMENTS, plain(cut(SETTLEMENTS, CLIENT, USER))),
   line: (l) => inFile(l, short(l, log(l)), json(essential)),
   "line-all": (l) => inFile(l, log(l), json(line)),
