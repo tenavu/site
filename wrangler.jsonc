@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker in the Cloudflare dashboard has this same name, or the build fails.
+  "name": "tenavu-site",
+  "compatibility_date": "2026-12-13",
+  // Only files: there is no Worker script.
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "tenavu.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+}

@@ -4,21 +4,21 @@ The website and the usage documentation of the tenavu family, for Mule developer
 
 ## Technology
 
-Stack: Astro, TypeScript, GitHub Actions
+Stack: Astro, TypeScript, GitHub Actions, Cloudflare
 Standards: none
-Delivery: A live (`tenavu.com`, Cloudflare Workers static assets; not set up yet, so a merge delivers nothing)
+Delivery: A live (`tenavu.com`, Cloudflare Workers static assets, deployed by Workers Builds on every merge into `main`)
 Integration branch: `main`
 Data: none
 Spec: none: every change takes the small path
 Tracker: Linear brunosouzas, team SW, label site
 Approver: brunosouzas
-Docs: README.md, AGENTS.md, content/docs/; external: brain vault 10-personal/projects/mulesoft/tenavu/
+Docs: README.md, AGENTS.md, docs/, content/docs/; external: brain vault 10-personal/projects/mulesoft/tenavu/
 Article: none
 
 - Build: `npm ci && npm run build` (Node in `.nvmrc`)
 - Test: `npm run check`, then `npm run build && npm test`
 - Run locally: `npm run dev`
-- Deliver and verify: nothing is deployed yet. The address and the pipeline of the first deploy come in a change of their own
+- Deliver and verify: the merge deploys. Wait for the check of Workers Builds on the merge commit, then open the changed pages at `https://tenavu.com` in both languages. Until the owner finishes the first setup of `docs/deploy.md`, a merge delivers nothing. To go back: a revert pull request, or the owner rolls back in the dashboard
 
 ## Rules for this repository
 
@@ -29,4 +29,5 @@ Article: none
 - When a page names a setting of Anypoint Platform, it links to MuleSoft's own documentation and says only how the connector fits.
 - CloudHub 2.0 comes first. Mule Community Edition is a note.
 - Pages are short, with one goal each, in plain words.
+- Pull requests run only on GitHub Actions, with no secret. Cloudflare builds only `main`: its token can change every Worker of the account, so it never runs code that was not approved.
 - Never put an organisation id, the host of a deployed application, an e-mail or a credential in a page or a recording.
