@@ -160,17 +160,18 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-/** The pages for people who change a connector. The home of the docs and the footer lead to them, not the menu. */
+/** The pages for people who change a connector. The menu, the home of the docs and the footer lead to them. */
 export const CONTRIBUTE: Product = {
   key: "contribute",
   name: { en: "Contributing", pt: "Contribuição" },
   version: { en: "To change a connector", pt: "Para mudar um conector" },
-  what: { en: "How to change a connector, and how to test it.", pt: "Como mudar um conector, e como testar." },
+  what: { en: "How to change a connector, what each field of the contract means, and how to test it.", pt: "Como mudar um conector, o que significa cada campo do contrato, e como testar." },
   groups: [
     {
       name: START,
       pages: [
         page("index", "Change a connector", "Mudar um conector"),
+        page("contract", "The contract", "O contrato"),
         page("tests", "Test with whole applications", "Testar com aplicações inteiras"),
       ],
     },

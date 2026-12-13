@@ -18,7 +18,7 @@ Para algo novo, ou uma mudança no que ele faz, abra uma issue antes e espere a 
 
 ## Até onde vai uma mudança no contrato
 
-[O contrato](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md) é um documento, com schemas e dados de teste. Ele diz o que os três conectores têm em comum:
+[O contrato](contract.md) é um documento, com schemas e dados de teste. Ele diz o que os três conectores têm em comum:
 
 | Parte do contrato | Quem segue |
 |---|---|

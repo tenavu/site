@@ -200,7 +200,8 @@ const side = ([label, text, lit]: Side) => shown(lang, label, text, { lit: lit ?
             <Fragment set:html={side(tenavu)} />
           </div>
           <p class="so">
-            <Fragment set:html={mark(40, sign)} />
+            {/* The link in the text says where it goes; this one is only for the pointer. */}
+            <a class="sign" href={url(lang, `/${key}/`)} tabindex="-1" aria-hidden="true"><Fragment set:html={mark(40, sign)} /></a>
             <span>
               {t[key].so}{" "}
               <a class="go" href={url(lang, `/${key}/`)}>

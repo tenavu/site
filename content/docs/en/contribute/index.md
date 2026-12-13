@@ -18,7 +18,7 @@ For something new, or a change in how it works, open an issue first and wait for
 
 ## What a change in the contract reaches
 
-[The contract](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md) is a document, with schemas and test data. It says what the three connectors have in common:
+[The contract](contract.md) is a document, with schemas and test data. It says what the three connectors have in common:
 
 | Part of the contract | Who follows it |
 |---|---|
