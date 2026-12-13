@@ -10,14 +10,14 @@ Três APIs que chamam umas às outras, no CloudHub 2.0, com 0,1 vCore cada uma e
 |---|---|---|
 | sucesso, depois de muitas chamadas | 17 ms | 21 ms |
 | falha, depois de muitas chamadas | 20 ms | 24 ms |
-| primeira chamada depois de subir | 4,7 s | 7,0 s |
-| terceira chamada depois de subir | 130 ms | 196 ms |
+| primeira chamada depois de subir | 4,8 s | 6,4 s |
+| terceira chamada depois de subir | 127 ms | 168 ms |
 | primeira falha depois de subir | 155 ms | 544 ms |
 | segunda falha depois de subir | 50 ms | 136 ms |
 
 - Na média, e não na mediana, eles somaram cerca de 10 ms.
-- A primeira chamada é o maior custo: 2,3 s a mais cada vez que a aplicação sobe.
-- As APIs sem os conectores usam o Logger do Mule com mensagens fixas e o tratamento de erro padrão do Mule, não têm auditoria e têm menos flows.
+- A primeira chamada é o maior custo: 1,6 s a mais cada vez que a aplicação sobe. Os conectores já carregam o que podem enquanto ela sobe; antes disso, eram 2,7 s a mais.
+- As APIs sem os conectores usam o Logger do Mule com mensagens fixas e o tratamento de erro padrão do Mule, não têm auditoria e têm menos flows. A primeira e a terceira chamada vêm de uma medição posterior, com os mesmos flows dos dois lados.
 - O sistema chamado é simulado, então um real soma o tempo dele dos dois lados. Compare as diferenças, não as porcentagens.
 
 ## O que não foi medido
