@@ -24,7 +24,7 @@ fields:
   - { path: "content.items[].email", class: personal }
 ```
 
-`[]` é cada item de uma lista. Mantenha as aspas.
+`[]` é cada item de uma lista. Mantenha as aspas, e escreva cada nome exatamente como está no JSON: em um caminho, letras maiúsculas fazem diferença.
 
 Um arquivo com erro impede a aplicação de subir. O log também diz qual política foi carregada, ou que nenhuma foi encontrada.
 

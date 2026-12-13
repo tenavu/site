@@ -68,7 +68,7 @@ Isto vale para `server.end` e `consumer.end`, quando você não preenche os camp
 
 **O status**, só em `server.end`, é a variável `httpStatus`: defina no seu flow, ou informe `status`. Em um [fim automático](automatic-events.md) de um flow que falhou, `tenavuErrorStatus` vem primeiro. Quem deixa essa variável é o [tenavu-errors](../errors/configuration.md#variaveis).
 
-**O resultado** vem desse status: 404 é `not_found`, qualquer outro a partir de 400 é `failure`, e o resto é `success`. Sem status, é `failure` quando há um erro, e `success` quando não há. Por isso, quando o seu handler encerra o erro com `on-error-continue`, defina também `httpStatus`, ou o fim diz `success`.
+**O resultado** vem desse status: 404 é `not_found`, qualquer outro a partir de 400 é `failure`, e o resto é `success`. Sem status, é `failure` quando há um erro, e `success` quando não há. Por isso, quando o seu handler encerra o erro com `on-error-continue`, defina também `httpStatus`, ou o fim diz `success`. Um `consumer.end` não tem status: nele, escreva você mesmo o fim, com `outcome="failure"`.
 
 **A categoria** diz de quem foi a falha. A primeira linha que servir decide:
 

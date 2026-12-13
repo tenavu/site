@@ -24,7 +24,7 @@ fields:
   - { path: "content.items[].email", class: personal }
 ```
 
-`[]` is every item of a list. Keep the quotes.
+`[]` is every item of a list. Keep the quotes, and write each name exactly as it is in the JSON: in a path, capital letters matter.
 
 A file with a mistake stops the deployment. The log also says which policy was loaded, or that none was found.
 
