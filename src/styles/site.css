@@ -247,15 +247,11 @@ footer .name {
 }
 @media (max-width: 560px) {
   .menu {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
     justify-content: space-between;
     gap: 0 10px;
     font-size: 15px;
-  }
-}
-@media (max-width: 400px) {
-  .menu {
-    gap: 0 8px;
-    font-size: 14px;
   }
 }
 /* Code, with the file it belongs to */
@@ -592,6 +588,7 @@ footer .name {
   padding-top: 24px;
 }
 .band :is(h2, h3) + p,
+.band .split h2 + ul,
 .band p + p {
   margin-top: 12px;
 }

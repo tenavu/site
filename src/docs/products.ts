@@ -160,6 +160,25 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+/** What is the same for the three connectors. The home of the docs and the limits of each one lead to it. */
+export const CONNECTORS: Product = {
+  key: "connectors",
+  name: { en: "The three connectors", pt: "Os três conectores" },
+  version: SNAPSHOT,
+  what: { en: "What to look at when something is missing, the time they add, and how to remove one.", pt: "O que olhar quando falta alguma coisa, o tempo que eles somam e como remover um." },
+  groups: [
+    {
+      name: HOW_TO,
+      pages: [
+        page("index", "When something is missing", "Quando falta alguma coisa"),
+        page("time", "The time they add", "O tempo que eles somam"),
+        page("remove", "Remove a connector", "Remover um conector"),
+      ],
+    },
+  ],
+  snippets: {},
+};
+
 /** The pages for people who change a connector. The menu, the home of the docs and the footer lead to them. */
 export const CONTRIBUTE: Product = {
   key: "contribute",
@@ -180,7 +199,7 @@ export const CONTRIBUTE: Product = {
 };
 
 /** Everything that has pages in content/docs. */
-export const GUIDES: Product[] = [...PRODUCTS, CONTRIBUTE];
+export const GUIDES: Product[] = [...PRODUCTS, CONNECTORS, CONTRIBUTE];
 
 export const nameOf = (product: Product, lang: Lang) => product.name?.[lang] ?? `tenavu-${product.key}`;
 

@@ -26,3 +26,9 @@
 
 - Uma ferramenta comercial de log no fim do caminho.
 - O volume de uma aplicação real.
+
+## O que vale para os três conectores
+
+- [O tempo que eles somam a uma chamada](../connectors/time.md).
+- [O que olhar quando falta alguma coisa](../connectors/index.md).
+- [Como remover um](../connectors/remove.md).

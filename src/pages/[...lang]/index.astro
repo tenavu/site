@@ -31,9 +31,10 @@ const en = {
   title: "The client got a 201. The order failed later.",
   name: "open-source connectors for Mule 4",
   description: "Three open-source connectors for Mule 4: the error answer, the log and the audit trail, each with the ID of the request. Recorded on CloudHub 2.0.",
-  lead: "Mule carries an ID from one API to the next. With the tenavu connectors, each layer tells its part of the story with it.",
+  lead: "tenavu is a set of three open-source connectors for Mule 4: the error answer, the log and the audit. Mule carries an ID from one API to the next, and all three write it.",
   see: "See the connectors",
   run: "Run the example",
+  today: "Version 1.0.0 is not out yet. Today it is <code>1.0.0-SNAPSHOT</code>, to try.",
   story: "The story of an order",
   told: `Order ${id} goes through the Experience, Process and System APIs. The client gets a 201. After that, the message from the queue goes on to the carrier, which fails, and the error shows up in the System API, at ${at}, with the same ID.`,
   steps: [
@@ -84,9 +85,10 @@ const pt: typeof en = {
   title: "O cliente recebeu 201. O pedido falhou depois.",
   name: "conectores de código aberto para o Mule 4",
   description: "Três conectores de código aberto para o Mule 4: a resposta de erro, o log e a auditoria, cada um com o ID da chamada. Gravado no CloudHub 2.0.",
-  lead: "O Mule leva um ID de uma API para a outra. Com os conectores do tenavu, cada camada conta a sua parte da história com ele.",
+  lead: "O tenavu reúne três conectores de código aberto para o Mule 4: a resposta de erro, o log e a auditoria. O Mule leva um ID de uma API para a outra, e os três escrevem esse ID.",
   see: "Ver os conectores",
   run: "Rodar o exemplo",
+  today: "A versão 1.0.0 ainda não saiu. Hoje é a <code>1.0.0-SNAPSHOT</code>, para testar.",
   story: "A história de um pedido",
   told: `O pedido ${id} passa pelas APIs Experience, Process e System. O cliente recebe 201. Depois disso, a mensagem da fila segue para a transportadora, que falha, e o erro aparece na API System, em ${at}, com o mesmo ID.`,
   steps: [
@@ -130,7 +132,7 @@ const pt: typeof en = {
   skills: "Skills para o Claude Code",
   skillsText: "O agente numera os requisitos, segue as regras da sua empresa e escreve os testes.",
   skillsLink: "Ver as skills",
-  toolsText: "Cifra o valor de uma propriedade na sua máquina. A chave e o valor não saem dela.",
+  toolsText: "Criptografa o valor de uma propriedade na sua máquina. A chave e o valor não saem dela.",
   toolsLink: "Ver a ferramenta",
 };
 const t = { en, pt }[lang];
@@ -179,6 +181,7 @@ const side = ([label, text, lit]: Side) => shown(lang, label, text, { lit: lit ?
       <a class="button" href="#connectors">{t.see}</a>
       <a class="button plain" href={url(lang, "/start/#example")}>{t.run}</a>
     </p>
+    <p class="need soft" set:html={t.today} />
   </section>
   <Story lang={lang} label={t.story} told={t.told} drawing={lateFailure(lang)} steps={t.steps} next="connectors" />
   <section class="in band" id="connectors">

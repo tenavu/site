@@ -26,3 +26,9 @@
 - Uma execução no Anypoint Studio ou no Anypoint Code Builder: nenhuma está registrada.
 - Flows que começam em um tópico, e erros levantados por um source.
 - `read-composite` com uma organização real do Salesforce.
+
+## O que vale para os três conectores
+
+- [O tempo que eles somam a uma chamada](../connectors/time.md).
+- [O que olhar quando falta alguma coisa](../connectors/index.md).
+- [Como remover um](../connectors/remove.md).
