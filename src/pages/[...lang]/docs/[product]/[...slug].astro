@@ -1,14 +1,14 @@
 ---
 import Copy from "../../../../components/Copy.astro";
 import DocsMenu from "../../../../components/DocsMenu.astro";
-import { PRODUCTS, type Product, docPath } from "../../../../docs/products";
+import { GUIDES, type Product, docPath, nameOf } from "../../../../docs/products";
 import { render } from "../../../../docs/render";
 import { LANGS, type Lang, UI, url } from "../../../../i18n";
 import Page from "../../../../layouts/Page.astro";
 
 export const getStaticPaths = () =>
   LANGS.flatMap((lang) =>
-    PRODUCTS.flatMap((product) => {
+    GUIDES.flatMap((product) => {
       const pages = product.groups.flatMap((group) => group.pages);
       return pages.map(({ slug, name }, i) => ({
         params: { lang: lang === "en" ? undefined : lang, product: product.key, slug: slug === "index" ? undefined : slug },
@@ -28,7 +28,7 @@ interface Props {
 }
 const { lang, product, slug, name, before, next } = Astro.props;
 const ui = UI[lang];
-const title = `tenavu-${product.key}: ${name}`;
+const title = `${product.name ? "tenavu" : nameOf(product, lang)}: ${name}`;
 const { html, headings } = render(lang, product, slug);
 const turn = [
   { label: ui.before, page: before },
@@ -39,7 +39,7 @@ const turn = [
 <Page lang={lang} path={docPath(product.key, slug)} title={title} description={`${title}. ${product.what[lang]}`}>
   <div class="in docs">
     <details class="side-small">
-      <summary>{ui.pagesOf(`tenavu-${product.key}`)}</summary>
+      <summary>{ui.pagesOf(nameOf(product, lang))}</summary>
       <DocsMenu lang={lang} product={product} slug={slug} />
     </details>
     <DocsMenu lang={lang} product={product} slug={slug} />

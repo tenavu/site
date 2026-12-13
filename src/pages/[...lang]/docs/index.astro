@@ -7,6 +7,7 @@ import { mark } from "../../../lib/mark";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
 const { lang } = Astro.props as { lang: Lang };
 const ui = UI[lang];
+const CONTRIBUTE = url(lang, docPath("contribute", "index"));
 const CONTRACT = "https://github.com/tenavu/tenavu-contract";
 const t = {
   en: {
@@ -16,6 +17,9 @@ const t = {
     contract: "The contract",
     contractText: "It has the names that the three connectors use in the log, the rules for hiding data, and the format of the error answer.",
     contractWhen: "You do not install it. Read it when a program of yours reads the lines, or when you want to change a connector. It is still a draft.",
+    change: "Do you want to change a connector?",
+    changeText: "Where the code is, what a change in the contract reaches, and how to test it.",
+    changeLink: "See how to contribute",
     contractLink: "Read the contract, on GitHub",
   },
   pt: {
@@ -25,6 +29,9 @@ const t = {
     contract: "O contrato",
     contractText: "Ele tem os nomes que os três conectores usam no log, as regras para esconder dados e o formato da resposta de erro.",
     contractWhen: "Você não precisa instalar. Leia quando um programa seu for ler as linhas, ou quando quiser mudar um conector. Ele ainda é um rascunho.",
+    change: "Quer mudar um conector?",
+    changeText: "Onde está o código, até onde vai uma mudança no contrato e como testar.",
+    changeLink: "Ver como contribuir",
     contractLink: "Ler o contrato, no GitHub (em inglês)",
   },
 }[lang];
@@ -72,6 +79,13 @@ const t = {
           <p><a class="go" href={`${CONTRACT}/blob/main/docs/contract.md`}>{t.contractLink}</a></p>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.change}</h2>
+      <p>{t.changeText}</p>
+      <p><a class="go" href={CONTRIBUTE}>{t.changeLink}</a></p>
     </div>
   </section>
 </Page>
