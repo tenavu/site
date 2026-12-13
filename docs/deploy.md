@@ -1,17 +1,21 @@
 # How the site is published
 
-| When | Where | What runs |
-|---|---|---|
-| pull request | GitHub Actions | the checks, the build and the tests. No secret, so a fork runs the same |
-| merge into `main` | [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), of Cloudflare | the same checks, then `npx wrangler deploy` |
+Everything runs on GitHub Actions, in [`ci.yml`](../.github/workflows/ci.yml).
 
-The approval of the pull request is the decision to publish. There is no staging and no version number. [`wrangler.jsonc`](../wrangler.jsonc) has the name, the domain and what to serve, and [`public/_headers`](../public/_headers) has the headers.
+| When | Jobs | What runs |
+|---|---|---|
+| pull request | `site`, `workflows` | the checks, the build and the tests. No secret, so a fork runs the same |
+| merge into `main` | the same, then `deploy` | sends what `site` built to Cloudflare, then checks that `https://tenavu.com/version.txt` has the commit of the merge |
+
+The approval of the pull request is the decision to publish. There is no staging, no version number and no preview link. [`wrangler.jsonc`](../wrangler.jsonc) has the name, the domain and what to serve, and [`public/_headers`](../public/_headers) has the headers.
+
+To see the site as Cloudflare serves it: `npm run build && npx wrangler@4.173.1 dev`.
 
 ## First setup
 
-Once, by the owner of the Cloudflare account and of the GitHub organisation.
+Once, by the owner of the Cloudflare account and of the GitHub organisation, before the first merge that deploys.
 
-1. **Create the token.** In the Cloudflare dashboard, open the [API tokens of your user](https://dash.cloudflare.com/profile/api-tokens), then **Create token** > **Start from scratch**, named `tenavu-site-builds`:
+1. **Create the token.** In Cloudflare, open the [API tokens of your user](https://dash.cloudflare.com/profile/api-tokens), then **Create token** > **Start from scratch**, named `tenavu-site-builds`, with only these permissions:
 
    | Permission | Access | On |
    |---|---|---|
@@ -21,27 +25,32 @@ Once, by the owner of the Cloudflare account and of the GitHub organisation.
    | User: User Details | Read | |
    | User: Memberships | Read | |
 
-   It is the [token that Cloudflare creates by default](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token) without KV and R2, and for one zone instead of all of them. It can still change every Worker of the account: Cloudflare can limit a token to one Worker, but [Workers Builds takes only user tokens](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token) today, and that limit is for tokens of the account.
+   It can change every Worker of the account. A token for one Worker cannot do the first deploy, which [creates the Worker](https://developers.cloudflare.com/workers/authorization/workers/), and was not tried with the domain. That is why only `main` gets it.
 
-   Cloudflare shows the value [only once](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/): save it in the password manager before you close the page.
-2. **Connect the repository.** **Workers & Pages** > **Create application** > **GitHub**. Install the app of Cloudflare in the organisation `tenavu` with **Only select repositories**, and choose `site`.
-3. **Configure the build**, then **Save and Deploy**:
+   Cloudflare shows the value [only once](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/): save it in the password manager.
+2. **Create the environment**, for `main` alone:
 
-   | Setting | Value |
-   |---|---|
-   | Name of the Worker | `tenavu-site` |
-   | Branch | `main` |
-   | Build command | `npm ci && npm run check && npm run build && npm test` |
-   | Deploy command | `npx wrangler deploy` |
-   | Preview builds | off |
-   | API token | `tenavu-site-builds`, with the value you saved if the form asks for it. Never **Create new token**: that one reaches every zone |
+   ```bash
+   gh api -X PUT repos/tenavu/site/environments/production -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'
+   ```
 
-4. **Check** that **Settings** > **Build** > **Branch control** has **Enable Preview Builds** off. With it on, a branch that nobody approved runs next to the token.
-5. **Send `http` to `https`.** In the zone `tenavu.com`, **SSL/TLS** > **Edge Certificates**, turn on [**Always Use HTTPS**](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/).
+   ```bash
+   gh api -X POST repos/tenavu/site/environments/production/deployment-branch-policies -f name=main
+   ```
+3. **Save the two secrets.** Each command asks for the value. The [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) is in the Cloudflare dashboard.
 
-The first deploy creates the DNS record and the certificate of `tenavu.com`. It does not work while the domain has a `CNAME` record of its own.
+   ```bash
+   gh secret set CLOUDFLARE_API_TOKEN --env production -R tenavu/site
+   ```
+
+   ```bash
+   gh secret set CLOUDFLARE_ACCOUNT_ID --env production -R tenavu/site
+   ```
+4. **Send `http` to `https`.** In the zone `tenavu.com`, **SSL/TLS** > **Edge Certificates**, turn on [**Always Use HTTPS**](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/).
+
+The first deploy creates the Worker, the DNS record and the certificate of `tenavu.com`. It does not work while the domain has a `CNAME` record of its own. That first run may fail in its last step, while the record and the certificate are created: open the site and, when it answers, run the failed job again.
 
 ## Go back
 
-- **At once:** in the dashboard, the Worker's **Deployments**, choose the version before and roll back. The next merge publishes `main` again, so revert there too.
+- **At once:** in the Cloudflare dashboard, the Worker's **Deployments**, choose the version before and roll back. The next merge publishes `main` again, so revert there too.
 - **By the normal path:** a pull request that reverts the change.
