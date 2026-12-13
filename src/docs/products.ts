@@ -9,6 +9,8 @@ import type { Snippets } from "./code";
 type Text = Record<Lang, string>;
 export interface Product {
   key: string;
+  /** What the pages call it, when it is not tenavu-<key>. */
+  name?: Text;
   sign?: Sign;
   /** What the menu says under the name. */
   version: Text;
@@ -156,6 +158,29 @@ export const PRODUCTS: Product[] = [
     snippets: SKILLS,
   },
 ];
+
+/** The pages for people who change a connector. The home of the docs and the footer lead to them, not the menu. */
+export const CONTRIBUTE: Product = {
+  key: "contribute",
+  name: { en: "Contribute", pt: "Contribuir" },
+  version: { en: "To change a connector", pt: "Para mudar um conector" },
+  what: { en: "How to change a connector, and how to test it.", pt: "Como mudar um conector, e como testar." },
+  groups: [
+    {
+      name: START,
+      pages: [
+        page("index", "Change a connector", "Mudar um conector"),
+        page("tests", "Test with whole applications", "Testar com aplicações inteiras"),
+      ],
+    },
+  ],
+  snippets: {},
+};
+
+/** Everything that has pages in content/docs. */
+export const GUIDES: Product[] = [...PRODUCTS, CONTRIBUTE];
+
+export const nameOf = (product: Product, lang: Lang) => product.name?.[lang] ?? `tenavu-${product.key}`;
 
 /** The address of a page of the docs, without the language. */
 export const docPath = (product: string, slug: string) => `/docs/${product}/${slug === "index" ? "" : `${slug}/`}`;

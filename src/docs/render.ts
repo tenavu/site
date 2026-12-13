@@ -2,7 +2,7 @@ import { Marked } from "marked";
 import { type Lang, url } from "../i18n";
 import { esc } from "../lib/html";
 import { codeBlock } from "./code";
-import { PRODUCTS, type Product, docPath } from "./products";
+import { GUIDES, type Product, docPath } from "./products";
 
 const PAGES = import.meta.glob<string>("/content/docs/**/*.md", { query: "?raw", import: "default", eager: true });
 
@@ -22,7 +22,7 @@ const address = (lang: Lang, from: string, href: string) => {
   const link = href.match(/^(?:\.\.\/([a-z]+)\/)?([a-z-]+)\.md(#.*)?$/);
   if (!link) return href;
   const [, product = from, slug, hash = ""] = link;
-  if (!PRODUCTS.some((p) => p.key === product)) throw new Error(`${href}: there are no docs of ${product}`);
+  if (!GUIDES.some((p) => p.key === product)) throw new Error(`${href}: there are no docs of ${product}`);
   return url(lang, docPath(product, slug!)) + hash;
 };
 

@@ -1,5 +1,5 @@
 ---
-import { type Product, docPath } from "../docs/products";
+import { type Product, docPath, nameOf } from "../docs/products";
 import { type Lang, UI, url } from "../i18n";
 import { mark } from "../lib/mark";
 
@@ -10,7 +10,7 @@ interface Props {
 }
 const { lang, product, slug } = Astro.props;
 const ui = UI[lang];
-const name = `tenavu-${product.key}`;
+const name = nameOf(product, lang);
 ---
 
 <nav class="side" aria-label={ui.docsOf(name)}>
