@@ -22,7 +22,7 @@ Article: none
 
 ## Rules for this repository
 
-- This repository owns how to use the connectors and the skills. The architecture, the specs and what was verified stay in the repository of each one; a page links to them and does not repeat them.
+- This repository owns how to use the connectors and the skills. The architecture, the specs and what was verified stay in the repository of each one; a page links to them and does not repeat them. It also owns `contribute/`: what the connectors share, where a change starts and how to test it.
 - Every page exists in both languages and says the same. English is at the root and Portuguese under `/pt/`.
 - Never invent. A page says only what the connector's repository, tenavu-examples, tenavu-tests or a recorded run shows. What was not tested is listed as not tested.
 - The code in a page comes from a file in `examples/` or a recording, through a snippet. A short fragment that is in neither may be written by hand, and then the page does not say that it is in the example.

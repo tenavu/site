@@ -162,7 +162,7 @@ export const PRODUCTS: Product[] = [
 /** The pages for people who change a connector. The home of the docs and the footer lead to them, not the menu. */
 export const CONTRIBUTE: Product = {
   key: "contribute",
-  name: { en: "Contribute", pt: "Contribuir" },
+  name: { en: "Contributing", pt: "Contribuição" },
   version: { en: "To change a connector", pt: "Para mudar um conector" },
   what: { en: "How to change a connector, and how to test it.", pt: "Como mudar um conector, e como testar." },
   groups: [

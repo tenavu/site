@@ -16,6 +16,8 @@ git clone https://github.com/tenavu/tenavu-errors.git
 git clone https://github.com/tenavu/tenavu-tests.git
 ```
 
+Se você vai enviar a mudança, clone o seu fork do conector.
+
 Faça a sua mudança em `tenavu-errors`. Depois, dentro de `tenavu-tests`:
 
 ```bash
@@ -45,7 +47,7 @@ Depois há uma linha para cada grupo de testes, com `passed` ou `failed` e o arq
 |---|---|
 | tenavu-logger | Os eventos automáticos, uma política de dados em um jar da empresa, a sessão de debug, o resumo e o elemento global. Propriedades erradas que impedem a aplicação de subir |
 | tenavu-errors | A tabela padrão, e a tabela de uma empresa em um jar. Uma tabela errada, ou a falta do ambiente, que impede a aplicação de subir |
-| tenavu-audit | Um passo sem resultado, sem configuração, sem ambiente e com uma camada desconhecida. Todos impedem a aplicação de subir |
+| tenavu-audit | Um passo sem resultado, sem configuração, sem ambiente ou com uma camada desconhecida. Cada um impede a aplicação de subir |
 | tenavu-errors e tenavu-logger | Um evento para cada falha, e o que acontece com o handler errado |
 
 ## Três aplicações que se chamam

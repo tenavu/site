@@ -16,6 +16,8 @@ git clone https://github.com/tenavu/tenavu-errors.git
 git clone https://github.com/tenavu/tenavu-tests.git
 ```
 
+If you are going to send the change, clone your fork of the connector instead.
+
 Make your change in `tenavu-errors`. Then, inside `tenavu-tests`:
 
 ```bash
@@ -45,7 +47,7 @@ Then there is one line for each group of tests, with `passed` or `failed` and th
 |---|---|
 | tenavu-logger | The automatic events, a data policy from a company's jar, the debug session, the summary and the global element. Wrong properties that stop the application |
 | tenavu-errors | The default table, and a company's table in a jar. A wrong table, or no environment, that stops the application |
-| tenavu-audit | A step with no outcome, no configuration, no environment and an unknown layer. All of them stop the application |
+| tenavu-audit | A step with no outcome, no configuration, no environment or an unknown layer. Each one stops the application |
 | tenavu-errors and tenavu-logger | One event for each failure, and what happens with the wrong handler |
 
 ## Three applications that call each other
