@@ -1,0 +1,227 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  version: "1.0"
+  description: System API over the orders backend.
+servers:
+  - url: /api
+paths:
+  /orders:
+    get:
+      summary: List orders by status
+      parameters:
+        - name: status
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [OPEN, CLOSED]
+      responses:
+        "200":
+          description: The orders with that status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        "400":
+          description: Missing or invalid status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders/{orderId}:
+    get:
+      summary: Get one order
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^ORD-[0-9]{6}$"
+      responses:
+        "200":
+          description: The order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: No order with that id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders/{orderId}/cancellation:
+    post:
+      summary: Cancel an order
+      description: |
+        Asks the orders backend to cancel the order, once per Idempotency-Key.
+        The backend sends an e-mail to the customer for every cancellation it receives, so a repeated key
+        never reaches it again: a repeat gets the first answer, stored for 48 hours. A repeat whose first
+        call has no known result yet (it timed out, the backend could not be reached, or it is still running)
+        gets 409 IDEMPOTENCY_KEY_IN_PROGRESS. A key is scoped to the order in the path.
+        Limits: the backend call times out after 5 seconds (504) and its connection after 1 second (503);
+        both answer with Retry-After: 30.
+        Authentication is done by the API gateway in front of this application, so the operation declares
+        no scheme of its own here.
+      security: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^ORD-[0-9]{6}$"
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Chosen by the client, the same on every resend of one cancellation.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+          example: 0b7c3c2e-6a4d-4c4e-9f3a-1d2e3f4a5b6c
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CancellationRequest"
+            example:
+              reason: CHANGED_MIND
+      responses:
+        "201":
+          description: The order is cancelled (or this is a repeat of a cancellation that succeeded)
+          headers:
+            Location:
+              description: The cancellation of this order
+              schema:
+                type: string
+              example: /api/orders/ORD-000123/cancellation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cancellation"
+              example:
+                orderId: ORD-000123
+                status: CANCELLED
+                reason: CHANGED_MIND
+        "400":
+          description: Missing or unknown reason, missing Idempotency-Key, or an invalid order id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: BAD_REQUEST
+                message: The request does not match the API spec
+        "404":
+          description: No order with that id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: ORDER_NOT_FOUND
+                message: No order with this id
+        "409":
+          description: |
+            ORDER_ALREADY_SHIPPED: the order has already left the warehouse.
+            IDEMPOTENCY_KEY_IN_PROGRESS: a request with this key has no known result yet.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: ORDER_ALREADY_SHIPPED
+                message: The order has already left the warehouse
+        "415":
+          description: The body is not application/json
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: UNSUPPORTED_MEDIA_TYPE
+                message: Unsupported media type
+        "502":
+          description: The orders backend gave an unexpected answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: BACKEND_ERROR
+                message: The orders backend gave an unexpected answer
+        "503":
+          description: The orders backend could not be reached
+          headers:
+            Retry-After:
+              description: Seconds to wait before trying again
+              schema:
+                type: integer
+              example: 30
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: BACKEND_UNAVAILABLE
+                message: The orders backend could not be reached
+        "504":
+          description: The orders backend did not answer within 5 seconds
+          headers:
+            Retry-After:
+              description: Seconds to wait before trying again
+              schema:
+                type: integer
+              example: 30
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: BACKEND_TIMEOUT
+                message: The orders backend did not answer in time
+components:
+  schemas:
+    CancellationReason:
+      type: string
+      enum: [CHANGED_MIND, WRONG_ITEM, LATE]
+    CancellationRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          $ref: "#/components/schemas/CancellationReason"
+    Cancellation:
+      type: object
+      required: [orderId, status, reason]
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string
+          enum: [CANCELLED]
+        reason:
+          $ref: "#/components/schemas/CancellationReason"
+    Order:
+      type: object
+      required: [orderId, status]
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string
+          enum: [OPEN, CLOSED]
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string

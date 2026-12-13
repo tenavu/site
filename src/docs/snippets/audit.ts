@@ -17,7 +17,7 @@ const keep = plain(cut(API, CLIENT, USER));
 
 /** The authorisation of a card, with its three audits. */
 const charge = cut(PAYMENTS, '<try doc:name="Audit the authorisation">', "    </try>");
-const step = (outcome: string) => {
+export const step = (outcome: string) => {
   const found = charge.match(new RegExp(`<tenavu-audit:audit [^>]*outcome="${outcome}"[\\s\\S]*?/>`));
   if (!found) throw new Error(`${PAYMENTS} has no audit with the outcome ${outcome}`);
   return tall(found[0]);
@@ -30,7 +30,7 @@ const outcomes = [
   [/<tenavu-audit:audit [^>]*?(outcome="[^"]*")[^>]*?\/>/g, "<tenavu-audit:audit $1 .../>"],
 ].reduce((code, [pattern, by]) => swap(code, pattern as RegExp, by as string), plain(charge));
 /** The smallest configuration: the one of the example, without its choice about the user. */
-const smallest = swap(plain(cut(GLOBAL, "<tenavu-audit:config")), / releaseUserId="[^"]*"/, "");
+export const smallest = swap(plain(cut(GLOBAL, "<tenavu-audit:config")), / releaseUserId="[^"]*"/, "");
 
 const log = (lang: Lang) => (lang === "pt" ? "o log da aplicação" : "the application's log");
 const line = declined("Payment declined");

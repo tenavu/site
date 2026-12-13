@@ -1,0 +1,210 @@
+---
+import profile from "../../../recordings/skills-profile.yaml?raw";
+import Copy from "../../components/Copy.astro";
+import Grid from "../../components/Grid.astro";
+import Story from "../../components/Story.astro";
+import { inFile, prose, shown } from "../../docs/code";
+import { docPath } from "../../docs/products";
+import { TEMPLATE } from "../../docs/snippets/skills";
+import { session } from "../../drawings/session";
+import { LANGS, type Lang, UI, url } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (slug: string) => url(lang, docPath("skills", slug));
+
+const PLUGINS = ["api-first", "api-contracts", "integration-patterns", "resilience-patterns", "engineering-profile", "mule-engineering"];
+const INSTALL = PLUGINS.map((name) => `claude plugin install ${name}@tenavu --scope user`).join("\n");
+const RECORDINGS = "https://github.com/tenavu/site/blob/main/recordings/";
+
+const en = {
+  title: "The agent wrote the endpoint. Which requirement was left out?",
+  description: "A real session of Claude Code with the tenavu skills, from the request to the build, and how to use your own rules.",
+  lead: "With the tenavu skills, Claude Code numbers the requirements, follows your company's rules and writes the tests. At the end, it says what still depends on you.",
+  install: "Install",
+  read: "Read the docs",
+  story: "A session with the skills",
+  told: "A Claude Code session in eight steps: the request, the numbered requirements, the company's rules, the choice of the Idempotent Receiver pattern, the contract, the code, the test and the build with 18 tests and no failure.",
+  steps: [
+    "You ask, and say where the requirements are.",
+    "api-first gives each requirement a number.",
+    "Your company's rules go into the same list.",
+    "It picks the pattern the flow needs, and says why it does not use the others.",
+    "The API contract comes before the code.",
+    "Now the code: a repeated key does not get through twice.",
+    "The test calls twice and counts one.",
+    "The build passes, and the report says what is left for you to decide.",
+  ],
+  request: "A good request leaves less to guess",
+  requestLead: "We made the same change twice. The requirements document was the same. The request was not.",
+  head: ["", "One-line request", "Full request, with rules"],
+  rows: [
+    ["What goes to the other system", "Guessed the body of the call, and asked", "Used the body that the request gave"],
+    ["How long to remember the key", "Chose 24 hours", "48 hours, as our rule says"],
+    ["When the app can try again", "The 504 answer did not say", "In 30 seconds, in Retry-After"],
+    ["Who handles the login", "Declared the endpoint public, and asked", "Knew that it is the gateway"],
+  ],
+  template: "A template to copy",
+  sessions: `These were two sessions, one of each, on 13 December 2026, with Claude Opus 5.5. Another session can end differently. The project starts from an example of the skills themselves, and the orders system is simulated in the tests. The reports are in our repository: <a href="${RECORDINGS}skills-first-report.md">one line</a> and <a href="${RECORDINGS}skills-report.md">full request</a>.`,
+  lines: "What to write on each line",
+  rules: "Your rule beats ours",
+  rulesLead: "Most rules of the skills have an ID, such as MERR-3. In one file of the project, you change what you want.",
+  ways: [
+    ["add", "creates a rule of yours."],
+    ["override", "changes the text of one that exists."],
+    ["disable", "turns one off, with the reason."],
+  ],
+  floor: "Four rules cannot be turned off, such as the one that forbids passwords in the code.",
+  write: "Write your own rules",
+  clash: "It also found a problem in them",
+  clashText:
+    "The 504 answer tells the app to try again in 30 seconds. But the other rule makes that new attempt get a 409 for 48 hours. The agent followed both, and said so in the report.",
+  claude: "Install in Claude Code",
+  claudeLead:
+    "You install with a command. First you add the tenavu repository, and only then do the plugins show up in Claude Code's search.",
+  terminal: "In the terminal",
+  first: "Add tenavu",
+  firstText: "Once per computer.",
+  six: "Install the six plugins",
+  sixText: "<code>api-first</code> calls the others at the right time. With <code>--scope user</code>, they work in all your projects.",
+  check: "Check, then ask",
+  checkText: "Open Claude Code again in your project. There is no command to learn: the skills come in when the request matches them.",
+  other: "In the Claude app and in VS Code, you can also install from a screen.",
+  every: "Every way to install, for a team too",
+};
+const pt: typeof en = {
+  title: "O agente escreveu o endpoint. Qual requisito ficou de fora?",
+  description: "Uma sessão real do Claude Code com as skills do tenavu, do pedido ao build, e como usar as suas regras.",
+  lead: "Com as skills do tenavu, o Claude Code numera os requisitos, segue as regras da sua empresa e escreve os testes. No fim, ele diz o que ainda depende de você.",
+  install: "Instalar",
+  read: "Ler as docs",
+  story: "Uma sessão com as skills",
+  told: "Uma sessão do Claude Code em oito passos: o pedido, os requisitos numerados, as regras da empresa, a escolha do padrão Idempotent Receiver, o contrato, o código, o teste e o build com 18 testes sem falha.",
+  steps: [
+    "Você pede e diz onde estão os requisitos.",
+    "O api-first dá um número a cada requisito.",
+    "As regras da sua empresa entram na mesma lista.",
+    "Ele escolhe o padrão que o flow precisa, e diz por que não usa os outros.",
+    "O contrato da API vem antes do código.",
+    "Agora o código: a chave repetida não passa duas vezes.",
+    "O teste chama duas vezes e conta uma.",
+    "O build passa, e o relatório diz o que falta você decidir.",
+  ],
+  request: "Um bom pedido deixa menos para adivinhar",
+  requestLead: "Fizemos a mesma mudança duas vezes. O documento de requisitos era o mesmo. O pedido, não.",
+  head: ["", "Pedido de uma linha", "Pedido completo, com regras"],
+  rows: [
+    ["O que vai para o outro sistema", "Adivinhou o corpo da chamada e perguntou", "Usou o corpo que o pedido trazia"],
+    ["Por quanto tempo lembrar a chave", "Escolheu 24 horas", "48 horas, como manda a nossa regra"],
+    ["Quando o app pode tentar de novo", "A resposta 504 não dizia", "Em 30 segundos, no Retry-After"],
+    ["Quem cuida do login", "Declarou o endpoint público e perguntou", "Sabia que é o gateway"],
+  ],
+  template: "Um modelo para copiar",
+  sessions: `Foram duas sessões, uma de cada, em 13 de dezembro de 2026, com o Claude Opus 5.5. Outra sessão pode ter outro resultado. O projeto parte de um exemplo das próprias skills, e o sistema de pedidos é simulado nos testes. Os relatórios estão no nosso repositório: <a href="${RECORDINGS}skills-first-report.md">uma linha</a> e <a href="${RECORDINGS}skills-report.md">pedido completo</a>.`,
+  lines: "O que escrever em cada linha",
+  rules: "A sua regra vence a nossa",
+  rulesLead: "Quase toda regra das skills tem um ID, como MERR-3. Em um arquivo do projeto, você muda o que quiser.",
+  ways: [
+    ["add", "cria uma regra sua."],
+    ["override", "troca o texto de uma que já existe."],
+    ["disable", "desliga uma, com o motivo."],
+  ],
+  floor: "Quatro regras não desligam, como a que proíbe senha no código.",
+  write: "Escrever as suas regras",
+  clash: "Ele também achou um problema nelas",
+  clashText:
+    "A resposta 504 manda o app tentar de novo em 30 segundos. Mas a outra regra faz essa nova tentativa receber 409 por 48 horas. O agente seguiu as duas, e avisou no relatório.",
+  claude: "Instalar no Claude Code",
+  claudeLead:
+    "A instalação é por comando. Primeiro você adiciona o repositório do tenavu, e só depois os plugins aparecem na busca do Claude Code.",
+  terminal: "No terminal",
+  first: "Adicione o tenavu",
+  firstText: "Uma vez por computador.",
+  six: "Instale os seis plugins",
+  sixText: "O <code>api-first</code> chama os outros na hora certa. Com <code>--scope user</code>, eles valem para todos os seus projetos.",
+  check: "Confira e peça",
+  checkText: "Abra o Claude Code de novo no seu projeto. Não há comando para decorar: as skills entram quando o pedido combina com elas.",
+  other: "No aplicativo do Claude e no VS Code, você também pode instalar por uma tela.",
+  every: "Todas as formas de instalar, também para o time",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/skills/" title={`tenavu: ${UI[lang].skills}`} description={t.description}>
+  <section class="in hero">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="actions">
+      <a class="button" href="#install">{t.install}</a>
+      <a class="button plain" href={docs("index")}>{t.read}</a>
+    </p>
+  </section>
+  <Story lang={lang} label={t.story} told={t.told} drawing={session(lang)} steps={t.steps} next="request" />
+  <section class="in band" id="request">
+    <h2>{t.request}</h2>
+    <p class="lead">{t.requestLead}</p>
+    <Grid head={t.head} rows={t.rows} />
+    <div class="after"><Fragment set:html={prose(lang, t.template, TEMPLATE[lang])} /></div>
+    <p class="note"><Fragment set:html={t.sessions} /> <a class="go" href={docs("the-request")}>{t.lines}</a></p>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <div class="split">
+        <div>
+          <h2>{t.rules}</h2>
+          <p class="lead">{t.rulesLead}</p>
+          <ul class="plain-list">
+            {
+              t.ways.map(([name, what]) => (
+                <li>
+                  <strong>{name}</strong> {what}
+                </li>
+              ))
+            }
+          </ul>
+          <p>{t.floor}</p>
+          <p><a class="go" href={docs("your-rules")}>{t.write}</a></p>
+        </div>
+        <Fragment
+          set:html={shown(lang, "engineering/profile.yaml", profile.trim(), { lit: ["48 hours", "Retry-After: 30"] })}
+        />
+      </div>
+      <div class="notice">
+        <h3>{t.clash}</h3>
+        <p>{t.clashText}</p>
+      </div>
+    </div>
+  </section>
+  <section class="rule" id="install">
+    <div class="in band">
+      <h2>{t.claude}</h2>
+      <p class="lead">{t.claudeLead}</p>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>{t.first}</h3>
+            <p>{t.firstText}</p>
+          </div>
+          <Fragment set:html={inFile(lang, t.terminal, "claude plugin marketplace add tenavu/tenavu-skills")} />
+        </li>
+        <li>
+          <div>
+            <h3>{t.six}</h3>
+            <p set:html={t.sixText} />
+          </div>
+          <Fragment set:html={inFile(lang, t.terminal, INSTALL)} />
+        </li>
+        <li>
+          <div>
+            <h3>{t.check}</h3>
+            <p>{t.checkText}</p>
+          </div>
+          <Fragment set:html={inFile(lang, t.terminal, "claude plugin list")} />
+        </li>
+      </ol>
+      <p class="note">{t.other} <a class="go" href={docs("install")}>{t.every}</a></p>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>

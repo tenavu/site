@@ -4,7 +4,7 @@ import type { Lang } from "../../i18n";
 import { type Snippets, prose } from "../code";
 
 /** The request to copy. It has the same lines as the request of the session. */
-const TEMPLATE: Record<Lang, string> = {
+export const TEMPLATE: Record<Lang, string> = {
   en: `Implement [the endpoint or the flow].
 
 Requirements: [the file]

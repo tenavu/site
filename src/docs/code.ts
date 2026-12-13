@@ -37,6 +37,14 @@ export const shown = (
   return `<div class="code named wrap"><p class="path mono">${esc(where)}</p>${copy ? button(lang, UI[lang].copyFile(where)) : ""}<pre tabindex="0"><code>${code}</code></pre></div>`;
 };
 
+/** Code whose parts depend on what the reader picked: "errors", "errors+logger" (both), "errors-logger" (the first only). */
+export const parts = (lang: Lang, where: string, list: [when: string, text: string][]) => {
+  const all = list.map(([when, text]) =>
+    when ? `<span data-when="${when}"${when.includes("-") ? " hidden" : ""}>${esc(text)}\n</span>` : `${esc(text)}\n`,
+  );
+  return `<div class="code named"><p class="path mono">${esc(where)}</p>${button(lang, UI[lang].copyFile(where))}<pre tabindex="0"><code>${all.join("")}</code></pre></div>`;
+};
+
 /** Several files, one at a time. Without JavaScript they are all there, one after the other. */
 export const files = (lang: Lang, list: { path: string; text: string }[]) => {
   const tree = list.map(

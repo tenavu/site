@@ -1,0 +1,362 @@
+---
+import Copy from "../../components/Copy.astro";
+import { codeBlock, inFile, parts } from "../../docs/code";
+import { docPath } from "../../docs/products";
+import { smallest as auditConfig, step } from "../../docs/snippets/audit";
+import { LOGGER_STEP, alone, handlerWithLogger, withLogger } from "../../docs/snippets/errors";
+import { automatic, smallest as loggerConfig } from "../../docs/snippets/logger";
+import { REPOSITORY, dependency } from "../../docs/snippets/pom";
+import { LANGS, type Lang, url } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+import { block, cut, plain, swap, tall } from "../../lib/example";
+import { type Sign, mark } from "../../lib/mark";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (product: string, slug: string) => url(lang, docPath(product, slug));
+
+const GLOBAL = "src/main/mule/common/global.xml";
+const HANDLER = "src/main/mule/common/error-handler.xml";
+const API = "src/main/mule/payments-api.xml";
+const PAYMENTS = "src/main/mule/impl/payments.xml";
+const LOCAL = "src/main/resources/properties/config-local.yaml";
+const MULESOFT = "https://docs.mulesoft.com/";
+
+const KEYS = ["errors", "logger", "audit"] as const;
+const SIGN: Record<(typeof KEYS)[number], Sign> = { errors: "errors", logger: "log", audit: "audit" };
+/** The handler of the example, with its third step apart: it is only for who uses the logger. */
+const [loggerStep] = handlerWithLogger.match(LOGGER_STEP)!;
+const at = handlerWithLogger.indexOf(loggerStep);
+const handler: [string, string][] = [
+  ["", handlerWithLogger.slice(0, at)],
+  ["errors+logger", loggerStep.slice(1)],
+  ["", handlerWithLogger.slice(at + loggerStep.length + 1)],
+];
+/** The payment of the README of tenavu-examples whose settlement fails. */
+const PAY = `curl -i http://localhost:8081/api/payments \\
+  -H 'X-Correlation-ID: my-first-id' \\
+  -H 'Content-Type: application/json' \\
+  -H 'client_id: my-client' \\
+  -d '{
+    "orderId": "ORDER-1001", "amount": 25.5, "currency": "GBP",
+    "simulate": "settlement-fails",
+    "card": {"number": "4111111111111111", "expiry": "12/30",
+             "cvv": "987", "holderName": "Jane Example"}
+  }'`;
+
+const en = {
+  title: "Get started",
+  description: "Run the example of tenavu, then pick the connectors for your Mule application and copy only their code.",
+  lead: "Run the example first. Then add only the connectors you want to your application.",
+  run: "Run the example",
+  mine: "In my application",
+  need: "You need Mule 4.9 or later and Java 17. Today's version is <code>1.0.0-SNAPSHOT</code>, and it can change.",
+  runLead:
+    "It is a payments API with the three connectors. The database, the queue and the card processor run inside it, so there is nothing else to install.",
+  studio: "Open it in Anypoint Studio",
+  studioText:
+    "Use <em>File &gt; Import &gt; Anypoint Studio &gt; Anypoint Studio project from File System</em> and pick the folder. Then run it as a Mule application.",
+  cloudhub: "Or deploy it to CloudHub",
+  send: "Send a payment with an ID of yours",
+  sendText: "The client gets a 201. On CloudHub, change the address to your application's. To send it again, change the <code>orderId</code>.",
+  find: "Search for <code>my-first-id</code>",
+  findText: "In the Studio console, or in the logs of Runtime Manager. The payment failed after the 201, and the ID shows where.",
+  logs: "View the logs, at MuleSoft",
+  found: [
+    ["server.start", "Payment received, with the card masked"],
+    ["client.end", "The card was authorised"],
+    ["producer.send", "The payment went to the queue"],
+    ["server.end", "201. It is all the client sees"],
+    ["consumer.start", "The queue delivered it, in another flow"],
+    ["error", "SETTLEMENT:FAILED, with the file and the line"],
+  ],
+  more: "These are the main lines. The log has more.",
+  add: "Add it to your application",
+  which: "Which ones do you want?",
+  picks: { errors: "The answer to the client", logger: "One line for each event", audit: "Who did what" },
+  none: "Pick at least one to see the steps.",
+  pom: "Add to pom.xml",
+  pomText:
+    "The first block goes inside <code>&lt;repositories&gt;</code>, only while the version is a snapshot. The others go inside <code>&lt;dependencies&gt;</code>.",
+  env: "Say which environment it is",
+  envText: "In the properties file of each environment, with its own name. Without it, the application does not deploy.",
+  envLogger: "The last two log the start and the end of each request, and the calls to other systems.",
+  envWhere: "your properties file",
+  properties: "Properties on CloudHub, at MuleSoft",
+  config: "Configure the connectors",
+  configText: "Once, next to your other global elements.",
+  namespace:
+    "In every file that uses a connector, the <code>&lt;mule&gt;</code> element needs its <code>xmlns</code> and its <code>xsi:schemaLocation</code>, as in <a href=\"https://github.com/tenavu/tenavu-examples/blob/main/src/main/mule/common/global.xml\">the file of the example</a>.",
+  configBoth: "With <code>loggerWritesEvent</code>, the logger is the one that writes the error event, with more detail.",
+  handler: "Use <span class=\"keep\">tenavu-errors</span> in the error handler",
+  handlerText: "If the application already has a <code>&lt;configuration&gt;</code>, just add the attribute to it.",
+  table: "The file <code>tenavu/errors.yaml</code> is optional. Without it, the default answers apply.",
+  tableLink: "Choose the answer of your own errors",
+  handlers: "I already have error handlers",
+  listener: "Let the listener send the response",
+  listenerText: "Inside each <code>&lt;http:listener&gt;</code>, in place of the <code>&lt;http:error-response&gt;</code> that it may already have. Without this, the client gets Mule's error text.",
+  inside: "inside the listener",
+  log: "Log what matters",
+  logText: "This one goes at the start of the flow that receives the request. At other points, use another trace point, such as <code>internal</code>.",
+  logErrors: "Without tenavu-errors, your own error handler needs one more step to log the errors.",
+  logLink: "Every field, and the errors",
+  audit: "Record who did it",
+  auditText: "Keep who asked at the start of the flow. Record the action at the point where it ends: here, the card was authorised. Change the action, the record and its number to yours.",
+  auditLink: "Also record what failed or was refused",
+  shortened: "shortened",
+  code: `The code is from the <a href="https://github.com/tenavu/tenavu-examples">example application</a>.`,
+  deploy: "To deploy, follow MuleSoft's documentation.",
+  deployLink: "Deploy to CloudHub 2.0",
+};
+const pt: typeof en = {
+  title: "Começar",
+  description: "Rode o exemplo do tenavu, depois escolha os conectores da sua aplicação Mule e copie só o código deles.",
+  lead: "Rode o exemplo primeiro. Depois coloque na sua aplicação só os conectores que você quer.",
+  run: "Rodar o exemplo",
+  mine: "Na minha aplicação",
+  need: "Você precisa do Mule 4.9 ou mais novo e do Java 17. A versão de hoje é a <code>1.0.0-SNAPSHOT</code> e pode mudar.",
+  runLead:
+    "É uma API de pagamentos com os três conectores. O banco, a fila e o processador do cartão rodam dentro dela, então não há mais nada para instalar.",
+  studio: "Abra no Anypoint Studio",
+  studioText:
+    "Use <em>File &gt; Import &gt; Anypoint Studio &gt; Anypoint Studio project from File System</em> e escolha a pasta. Depois, rode como aplicação Mule.",
+  cloudhub: "Ou publique no CloudHub",
+  send: "Envie um pagamento com um ID seu",
+  sendText: "O cliente recebe 201. No CloudHub, troque o endereço pelo da sua aplicação. Para enviar de novo, mude o <code>orderId</code>.",
+  find: "Procure <code>my-first-id</code>",
+  findText: "No console do Studio, ou nos logs do Runtime Manager. O pagamento falhou depois do 201, e o ID mostra onde.",
+  logs: "Ver os logs, na MuleSoft",
+  found: [
+    ["server.start", "Pagamento recebido, com o cartão mascarado"],
+    ["client.end", "O cartão foi autorizado"],
+    ["producer.send", "O pagamento foi para a fila"],
+    ["server.end", "201. É tudo o que o cliente vê"],
+    ["consumer.start", "A fila entregou, em outro flow"],
+    ["error", "SETTLEMENT:FAILED, com o arquivo e a linha"],
+  ],
+  more: "Estas são as linhas principais. O log tem mais.",
+  add: "Coloque na sua aplicação",
+  which: "Quais você quer?",
+  picks: { errors: "A resposta ao cliente", logger: "Uma linha para cada evento", audit: "Quem fez o quê" },
+  none: "Escolha pelo menos um para ver os passos.",
+  pom: "Adicione ao pom.xml",
+  pomText:
+    "O primeiro bloco vai dentro de <code>&lt;repositories&gt;</code>, só enquanto a versão for snapshot. Os outros vão dentro de <code>&lt;dependencies&gt;</code>.",
+  env: "Diga qual é o ambiente",
+  envText: "No arquivo de propriedades de cada ambiente, com o nome dele. Sem isso, a aplicação não sobe.",
+  envLogger: "As duas últimas registram o começo e o fim de cada requisição, e as chamadas a outros sistemas.",
+  envWhere: "o seu arquivo de propriedades",
+  properties: "Propriedades no CloudHub, na MuleSoft",
+  config: "Configure os conectores",
+  configText: "Uma vez, junto dos seus outros elementos globais.",
+  namespace:
+    "Em todo arquivo que usa um conector, o elemento <code>&lt;mule&gt;</code> precisa do <code>xmlns</code> e do <code>xsi:schemaLocation</code> dele, como no <a href=\"https://github.com/tenavu/tenavu-examples/blob/main/src/main/mule/common/global.xml\">arquivo do exemplo</a>.",
+  configBoth: "Com <code>loggerWritesEvent</code>, quem escreve o evento de erro é o logger, com mais detalhes.",
+  handler: "Use o <span class=\"keep\">tenavu-errors</span> no error handler",
+  handlerText: "Se a aplicação já tem um <code>&lt;configuration&gt;</code>, só acrescente o atributo a ele.",
+  table: "O arquivo <code>tenavu/errors.yaml</code> é opcional. Sem ele, valem as respostas padrão.",
+  tableLink: "Escolher a resposta dos seus erros",
+  handlers: "Já tenho error handlers",
+  listener: "Deixe o listener enviar a resposta",
+  listenerText: "Dentro de cada <code>&lt;http:listener&gt;</code>, no lugar do <code>&lt;http:error-response&gt;</code> que ele já pode ter. Sem isso, o cliente recebe o texto de erro do Mule.",
+  inside: "dentro do listener",
+  log: "Registre o que importa",
+  logText: "Este vai no começo do flow que recebe a requisição. Em outros pontos, use outro trace point, como <code>internal</code>.",
+  logErrors: "Sem o tenavu-errors, o seu error handler precisa de mais um passo para registrar os erros.",
+  logLink: "Todos os campos, e os erros",
+  audit: "Registre quem fez",
+  auditText: "Guarde quem pediu no começo do flow. Registre a ação no ponto em que ela termina: aqui, o cartão foi autorizado. Troque a ação, o registro e o número pelos seus.",
+  auditLink: "Registrar também o que falhou ou foi recusado",
+  shortened: "encurtado",
+  code: `O código é do <a href="https://github.com/tenavu/tenavu-examples">aplicativo de exemplo</a>.`,
+  deploy: "Para publicar, siga a documentação da MuleSoft.",
+  deployLink: "Publicar no CloudHub 2.0",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/start/" title={`tenavu: ${t.title}`} description={t.description}>
+  <section class="in hero small">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="actions">
+      <a class="button" href="#example">{t.run}</a>
+      <a class="button plain" href="#application">{t.mine}</a>
+    </p>
+    <p class="soft need" set:html={t.need} />
+  </section>
+  <section class="rule" id="example">
+    <div class="in band">
+      <h2>{t.run}</h2>
+      <p class="lead">{t.runLead}</p>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>{t.studio}</h3>
+            <p set:html={t.studioText} />
+            <p><a class="go" href={docs("errors", "cloudhub")}>{t.cloudhub}</a></p>
+          </div>
+          <Fragment set:html={codeBlock(lang, "git clone https://github.com/tenavu/tenavu-examples.git")} />
+        </li>
+        <li>
+          <div>
+            <h3>{t.send}</h3>
+            <p set:html={t.sendText} />
+          </div>
+          <Fragment set:html={codeBlock(lang, PAY)} />
+        </li>
+        <li>
+          <div>
+            <h3 set:html={t.find} />
+            <p>{t.findText}</p>
+            <p><a class="go" href={`${MULESOFT}cloudhub-2/ch2-view-logs`}>{t.logs}</a></p>
+          </div>
+          <div>
+            <ol class="found">
+              {
+                t.found.map(([point, what]) => (
+                  <li class:list={{ bad: point === "error" }}>
+                    <span class="mono">{point}</span>
+                    <span>{what}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="soft">{t.more}</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="rule" id="application">
+    <div class="in band">
+      <h2>{t.add}</h2>
+      <form id="pick" hidden>
+        <fieldset class="pickset">
+          <legend>{t.which}</legend>
+          {
+            KEYS.map((key) => (
+              <label>
+                <input type="checkbox" name="with" value={key} checked />
+                <Fragment set:html={mark(36, SIGN[key])} />
+                <span>
+                  <strong>tenavu-{key}</strong>
+                  <small>{t.picks[key]}</small>
+                </span>
+              </label>
+            ))
+          }
+        </fieldset>
+      </form>
+      <p class="soft" id="none" role="status" data-none={t.none}></p>
+      <ol class="steps" id="steps">
+        <li>
+          <div>
+            <h3>{t.pom}</h3>
+            <p set:html={t.pomText} />
+          </div>
+          <div>
+            <Fragment set:html={inFile(lang, "pom.xml, <repositories>", REPOSITORY)} />
+            <Fragment set:html={parts(lang, "pom.xml, <dependencies>", KEYS.map((key) => [key, dependency(key)]))} />
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>{t.env}</h3>
+            <p>{t.envText}</p>
+            <p data-when="logger">{t.envLogger}</p>
+            <p><a class="go" href={`${MULESOFT}cloudhub-2/ch2-manage-props`}>{t.properties}</a></p>
+          </div>
+          <Fragment
+            set:html={parts(lang, t.envWhere, [
+              ["", cut(LOCAL, "tenavu:", "environment.name")],
+              ["logger", automatic.split("\n").filter((line) => line.includes(".enabled")).join("\n").replace(/^/gm, "  ")],
+            ])}
+          />
+        </li>
+        <li>
+          <div>
+            <h3>{t.config}</h3>
+            <p>{t.configText}</p>
+            <p set:html={t.namespace} />
+            <p data-when="errors+logger" set:html={t.configBoth} />
+          </div>
+          <Fragment
+            set:html={parts(lang, `${GLOBAL}, ${t.shortened}`, [
+              ["logger", tall(loggerConfig)],
+              ["errors+logger", tall(withLogger)],
+              ["errors-logger", alone],
+              ["audit", auditConfig],
+            ])}
+          />
+        </li>
+        <li data-when="errors">
+          <div>
+            <h3 set:html={t.handler} />
+            <p set:html={t.handlerText} />
+            <p set:html={t.table} />
+            <p><a class="go" href={docs("errors", "your-own-errors")}>{t.tableLink}</a></p>
+            <p><a class="go" href={docs("errors", "existing-application")}>{t.handlers}</a></p>
+          </div>
+          <Fragment set:html={parts(lang, HANDLER, handler)} />
+        </li>
+        <li data-when="errors">
+          <div>
+            <h3>{t.listener}</h3>
+            <p set:html={t.listenerText} />
+          </div>
+          <Fragment set:html={inFile(lang, `${API}, ${t.inside}`, block(API, "<http:error-response"))} />
+        </li>
+        <li data-when="logger">
+          <div>
+            <h3>{t.log}</h3>
+            <p set:html={t.logText} />
+            <p data-when="logger-errors" hidden>{t.logErrors}</p>
+            <p><a class="go" href={docs("logger", "install")}>{t.logLink}</a></p>
+          </div>
+          <Fragment set:html={inFile(lang, API, tall(cut(API, 'message="Payment received"', "/>")))} />
+        </li>
+        <li data-when="audit">
+          <div>
+            <h3>{t.audit}</h3>
+            <p>{t.auditText}</p>
+            <p><a class="go" href={docs("audit", "three-outcomes")}>{t.auditLink}</a></p>
+          </div>
+          <div>
+            <Fragment set:html={inFile(lang, API, plain(cut(API, 'variableName="clientId"')))} />
+            <Fragment
+              set:html={inFile(lang, `${PAYMENTS}, ${t.shortened}`, swap(step("success"), /\n {2}userId="[^"]*"/, ""))}
+            />
+          </div>
+        </li>
+      </ol>
+      <p class="note">
+        <Fragment set:html={t.code} />
+        {t.deploy} <a class="go" href={`${MULESOFT}mule-runtime/latest/deploy-to-cloudhub-2`}>{t.deployLink}</a>
+      </p>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>
+
+<script>
+  // Without JavaScript the page has the steps of the three connectors, and no choice.
+  const form = document.querySelector<HTMLFormElement>("#pick")!;
+  const none = document.querySelector<HTMLElement>("#none")!;
+  const steps = document.querySelector<HTMLElement>("#steps")!;
+  const boxes = [...form.querySelectorAll("input")];
+  const asked = new URLSearchParams(location.search).get("with")?.split(",");
+  if (asked && boxes.some((box) => asked.includes(box.value))) for (const box of boxes) box.checked = asked.includes(box.value);
+  const show = () => {
+    const on = boxes.filter((box) => box.checked).map((box) => box.value);
+    for (const part of steps.querySelectorAll<HTMLElement>("[data-when]")) {
+      const [first, sign, second] = part.dataset.when!.split(/([+-])/);
+      part.hidden = !on.includes(first!) || (second !== undefined && on.includes(second) !== (sign === "+"));
+    }
+    steps.hidden = on.length === 0;
+    none.textContent = on.length ? "" : none.dataset.none!;
+  };
+  form.addEventListener("change", show);
+  form.hidden = false;
+  show();
+</script>

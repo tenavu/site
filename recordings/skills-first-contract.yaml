@@ -1,0 +1,211 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  version: "1.0"
+  description: |
+    Orders API of the shop (layer assumed: process API in front of the orders backend).
+    Limits of POST /orders/{orderId}/cancellation: the backend call waits at most 5 s for the
+    answer (plus at most 1 s to connect) and then answers 504. A repeated Idempotency-Key for the
+    same order is remembered for 24 hours.
+servers:
+  - url: /api
+paths:
+  /orders:
+    get:
+      summary: List orders by status
+      parameters:
+        - name: status
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [OPEN, CLOSED]
+      responses:
+        "200":
+          description: The orders with that status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        "400":
+          description: Missing or invalid status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders/{orderId}:
+    get:
+      summary: Get one order
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^ORD-[0-9]{6}$"
+      responses:
+        "200":
+          description: The order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: No order with that id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders/{orderId}/cancellation:
+    post:
+      summary: Cancel an order
+      description: |
+        Asks the orders backend to cancel the order. The Idempotency-Key header makes the request
+        safe to resend: a repeat of a key already answered for this order gets the first answer
+        (201) without cancelling again, for 24 hours. A repeat while the first request is still
+        running, or after it ended without a known outcome (504, 503, 502), gets 409
+        CANCELLATION_IN_PROGRESS and the order is not cancelled again.
+      security: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^ORD-[0-9]{6}$"
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: A key the client creates once per cancellation and repeats on every resend.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+          example: 7f9c2ba4-e88f-4b2c-9a3e-1d2f3c4b5a6e
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CancellationRequest"
+            example:
+              reason: CHANGED_MIND
+      responses:
+        "201":
+          description: The order is cancelled (or was, by the first request with this key)
+          headers:
+            Location:
+              description: The cancelled order
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cancellation"
+              example:
+                orderId: ORD-000123
+                status: CANCELLED
+                reason: CHANGED_MIND
+        "400":
+          description: Missing or unknown reason, invalid order id, or missing Idempotency-Key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: BAD_REQUEST
+                message: The request does not match the API spec
+        "404":
+          description: No order with that id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: ORDER_NOT_FOUND
+                message: No order with this id
+        "409":
+          description: |
+            ORDER_ALREADY_SHIPPED: the order has left the warehouse and cannot be cancelled.
+            CANCELLATION_IN_PROGRESS: a request with this Idempotency-Key is running or ended without a known outcome.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                alreadyShipped:
+                  value:
+                    code: ORDER_ALREADY_SHIPPED
+                    message: The order has already left the warehouse
+                inProgress:
+                  value:
+                    code: CANCELLATION_IN_PROGRESS
+                    message: A cancellation with this Idempotency-Key is in progress or its outcome is not known yet
+        "502":
+          description: The orders backend answered with an error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: UPSTREAM_ERROR
+                message: A system behind this API answered with an error
+        "503":
+          description: The orders backend cannot be reached
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: UPSTREAM_UNAVAILABLE
+                message: A system behind this API cannot be reached
+        "504":
+          description: The orders backend did not answer within 5 seconds
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: UPSTREAM_TIMEOUT
+                message: A system behind this API did not answer in time
+components:
+  schemas:
+    CancellationRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          $ref: "#/components/schemas/CancellationReason"
+    CancellationReason:
+      type: string
+      enum: [CHANGED_MIND, WRONG_ITEM, LATE]
+    Cancellation:
+      type: object
+      required: [orderId, status, reason]
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string
+          enum: [CANCELLED]
+        reason:
+          $ref: "#/components/schemas/CancellationReason"
+    Order:
+      type: object
+      required: [orderId, status]
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string
+          enum: [OPEN, CLOSED]
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string

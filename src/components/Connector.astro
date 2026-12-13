@@ -9,15 +9,13 @@ import Copy from "./Copy.astro";
 interface Props {
   lang: Lang;
   product: "errors" | "logger" | "audit";
-  /** The page of the docs that adds it to an application. */
-  install: string;
   text: { title: string; lead: string; description: string };
 }
-const { lang, product: key, install, text } = Astro.props;
+const { lang, product: key, text } = Astro.props;
 const product = PRODUCTS.find((one) => one.key === key)!;
 const ui = UI[lang];
 const name = `tenavu-${key}`;
-const add = url(lang, docPath(key, install));
+const add = url(lang, `/start/?with=${key}#application`);
 ---
 
 <Page lang={lang} path={`/${key}/`} title={`${name}: ${product.what[lang]}`} description={text.description}>

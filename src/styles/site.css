@@ -695,3 +695,141 @@ footer .name {
     color: var(--soft);
   }
 }
+
+/* Steps to follow, and what to pick before them */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+  counter-reset: step;
+}
+.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 20px 64px;
+  align-items: start;
+  padding: 44px 0;
+  border-top: 1px solid var(--rule);
+}
+.keep,
+.steps :is(h3, p) code {
+  white-space: nowrap;
+}
+.steps h3::before {
+  content: counter(step) ". ";
+}
+.steps .code + .code,
+.steps .found + p {
+  margin-top: 16px;
+}
+.hero .need {
+  margin-top: 20px;
+}
+.pickset {
+  border: 0;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pickset legend {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.pickset label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 18px 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pickset label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.pickset small {
+  display: block;
+  font-size: 15px;
+  color: var(--soft);
+}
+.pickset input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand);
+}
+/* The author's `display` would win over the attribute. */
+[hidden] {
+  display: none !important;
+}
+.found {
+  list-style: none;
+  padding: 0;
+}
+.found li {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+}
+.found li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.found .bad {
+  font-weight: 700;
+}
+.plain-list {
+  padding-left: 1.1em;
+  margin: 20px 0;
+}
+.plain-list li + li {
+  margin-top: 10px;
+}
+.notice {
+  max-width: 46em;
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+.after {
+  margin-top: 40px;
+}
+@media (max-width: 860px) {
+  .steps > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .found li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A drawing that follows the scroll: one lying, one standing */
+.story-tall {
+  display: none;
+}
+@media (max-width: 760px) {
+  .story-wide {
+    display: none;
+  }
+  .story-tall {
+    display: block;
+  }
+  /* Without the script, the standing drawing shows only its middle, as the phone's camera does. */
+  .story-tall:not([data-live]) .ds-scroll-scene {
+    aspect-ratio: 450/740;
+  }
+  .story-tall:not([data-live]) svg {
+    width: 171.43% !important;
+    max-width: none;
+    margin-left: -35.71%;
+  }
+}

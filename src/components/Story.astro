@@ -1,0 +1,40 @@
+---
+import "@brunosouzas/signwright/scroll.css";
+import { type Lang, UI } from "../i18n";
+
+/** A drawing that tells its story as the reader scrolls: lying for a desktop, standing for a phone. */
+interface Props {
+  lang: Lang;
+  label: string;
+  /** What the drawing shows, for who does not see it. */
+  told: string;
+  drawing: { wide: string; tall: string };
+  steps: string[];
+  /** The id of the section after it. */
+  next: string;
+}
+const { lang, label, told, drawing, steps, next } = Astro.props;
+---
+
+{
+  (["wide", "tall"] as const).map((kind) => (
+    <section class={`story-${kind}`} data-scroll="pinned" aria-label={label}>
+      <a class="ds-scroll-skip" href={`#${next}`}>
+        {UI[lang].skip}
+      </a>
+      <div class="ds-scroll-stage">
+        <div class="ds-scroll-scene" role="img" aria-label={told} set:html={drawing[kind]} />
+        <ol class="ds-scroll-steps">
+          {steps.map((step) => (
+            <li data-look="225">{step}</li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))
+}
+
+<script>
+  import { scrollStories } from "@brunosouzas/signwright/scroll";
+  scrollStories();
+</script>
