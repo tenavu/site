@@ -6,7 +6,7 @@ The website and the usage documentation of the tenavu family, for Mule developer
 
 Stack: Astro, TypeScript, GitHub Actions, Cloudflare
 Standards: none
-Delivery: A live (`tenavu.com`, Cloudflare Workers static assets, deployed by Workers Builds on every merge into `main`)
+Delivery: A live (`tenavu.com`, Cloudflare Workers static assets, deployed by the job `deploy` of GitHub Actions on every merge into `main`)
 Integration branch: `main`
 Data: none
 Spec: none: every change takes the small path
@@ -18,7 +18,7 @@ Article: none
 - Build: `npm ci && npm run build` (Node in `.nvmrc`)
 - Test: `npm run check`, then `npm run build && npm test`
 - Run locally: `npm run dev`
-- Deliver and verify: the merge deploys. Wait for the check of Workers Builds on the merge commit, then open the changed pages at `https://tenavu.com` in both languages. Until the owner finishes the first setup of `docs/deploy.md`, a merge delivers nothing. To go back: a revert pull request, or the owner rolls back in the dashboard
+- Deliver and verify: the merge deploys. Wait for the job `deploy` on the merge commit: it checks that production has that commit. Then open the changed pages at `https://tenavu.com` in both languages. Until the owner finishes the first setup of `docs/deploy.md`, the job `deploy` fails and nothing is published. To go back: a revert pull request, or the owner rolls back in the dashboard
 
 ## Rules for this repository
 
@@ -29,5 +29,6 @@ Article: none
 - When a page names a setting of Anypoint Platform, it links to MuleSoft's own documentation and says only how the connector fits.
 - CloudHub 2.0 comes first. Mule Community Edition is a note.
 - Pages are short, with one goal each, in plain words.
-- Pull requests run only on GitHub Actions, with no secret. Cloudflare builds only `main`: its token can change every Worker of the account, so it never runs code that was not approved.
+- A pull request runs with no secret and deploys nothing. The Cloudflare token is in the environment `production`, which accepts only `main`: it can change every Worker of the account. The job that has it runs no code of this repository.
+- The site is never connected to Cloudflare by its Git integration (Workers Builds): the deploy is in the CI.
 - Never put an organisation id, the host of a deployed application, an e-mail or a credential in a page or a recording.
