@@ -1,13 +1,11 @@
-// The code of the docs is read from the copy of tenavu-examples (scripts/sync-example.mjs): nothing is retyped.
-const FILES = import.meta.glob<string>(["/examples/tenavu-examples/pom.xml", "/examples/tenavu-examples/src/**/*"], {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+// The code of the docs is read from the copies in examples/ (scripts/sync-example.mjs): nothing is retyped.
+const FILES = import.meta.glob<string>("/examples/**/*", { query: "?raw", import: "default", eager: true });
 
-const file = (path: string) => {
-  const text = FILES[`/examples/tenavu-examples/${path}`];
-  if (text === undefined) throw new Error(`${path} is not in examples/tenavu-examples`);
+/** A whole file of tenavu-examples, or of another repository when the path is `repository:path`. */
+export const file = (path: string) => {
+  const where = path.includes(":") ? path.replace(":", "/") : `tenavu-examples/${path}`;
+  const text = FILES[`/examples/${where}`];
+  if (text === undefined) throw new Error(`${where} is not in examples/`);
   return text.trimEnd();
 };
 
@@ -25,8 +23,24 @@ export const cut = (path: string, from: string, to = from) => {
   return code;
 };
 
+/** A whole element: from the line with `from` to the one that closes it, at the same indentation. */
+export const block = (path: string, from: string) => {
+  const lines = file(path).split("\n");
+  const start = lines.findIndex((line) => line.includes(from));
+  const [, edge, tag] = lines[start]?.match(/^( *)<([\w:-]+)/) ?? [];
+  const end = lines.findIndex((line, i) => i > start && line === `${edge}</${tag}>`);
+  if (tag === undefined || end < 0) throw new Error(`${path} has no element with ${from}`);
+  return lines
+    .slice(start, end + 1)
+    .map((line) => line.slice(edge!.length))
+    .join("\n");
+};
+
 /** Without `doc:name`, which Studio writes by itself. */
 export const plain = (code: string) => code.replace(/\s+doc:name="[^"]*"/g, "");
+
+/** Without the comments that take whole lines. */
+export const uncommented = (code: string) => code.replace(/^\s*<!--[\s\S]*?-->\n/gm, "");
 
 /** One attribute in each line, for a narrow column. */
 export const tall = (code: string) => plain(code).replace(/\s+([\w-]+)="/g, '\n  $1="');

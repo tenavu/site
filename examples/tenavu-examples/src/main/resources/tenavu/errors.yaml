@@ -1,0 +1,48 @@
+# YOUR ERRORS. One row for each error type of the application: the type is the one you raise in a flow
+# (raise-error, error-mapping), and the row says what the caller gets.
+#
+# Lookup: these rows win over the company's (tenavu/errors/acme-errors.yaml), which win over the
+# connector's own table. That one already covers APIkit's errors, timeouts (504), refused connections
+# (503) and failed HTTP backends (502), so they need no row.
+tenavu_errors: 1
+extends: [acme-errors]
+rows:
+  # Business errors of a payment
+  PAYMENT:OVER_LIMIT:
+    status: 422
+    slug: payment-over-limit
+    title: Payment over the limit
+    detail: The amount is over the limit of one payment.
+    code: PAY-422
+  PAYMENT:DECLINED:
+    status: 402
+    slug: payment-declined
+    title: Payment declined
+    detail: The card processor declined the payment.
+    code: PAY-402
+  PAYMENT:DUPLICATE:
+    status: 409
+    slug: duplicate-payment
+    title: Duplicate payment
+    detail: A payment with this orderId was already received.
+    code: PAY-409
+  # A failure nobody is waiting for: it comes from the queue, so only the log has it.
+  SETTLEMENT:FAILED:
+    status: 500
+    slug: settlement-failed
+    title: Settlement failed
+    detail: The payment was taken, but it could not be settled.
+    code: SET-500
+  # Transfers and files
+  TRANSFER:REJECTED:
+    status: 422
+    slug: transfer-rejected
+    title: Transfer rejected
+    detail: The bank rejected the transfer.
+    code: TRF-422
+  FILE:ILLEGAL_PATH:
+    status: 404
+    slug: no-reconciliation-file
+    title: No reconciliation file
+    detail: No reconciliation file was received yet.
+    code: REC-404

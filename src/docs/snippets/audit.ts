@@ -1,7 +1,7 @@
 import type { Lang } from "../../i18n";
 import { cut, element, plain, swap, tall } from "../../lib/example";
 import line from "../../../recordings/audit-declined.json";
-import { type Snippets, inFile } from "../code";
+import { type Snippets, inFile, short } from "../code";
 
 const POM = "pom.xml";
 const GLOBAL = "src/main/mule/common/global.xml";
@@ -36,7 +36,6 @@ const outcomes = [
 /** The smallest configuration: the one of the example, without its choice about the user. */
 const smallest = swap(plain(cut(GLOBAL, "<tenavu-audit:config")), / releaseUserId="[^"]*"/, "");
 
-const short = (lang: Lang, path: string) => `${path}, ${lang === "pt" ? "encurtado" : "shortened"}`;
 const log = (lang: Lang) => (lang === "pt" ? "o log da aplicação" : "the application's log");
 /** The fields that say who did what; the whole line is on its own page. */
 const {
