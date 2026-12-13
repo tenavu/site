@@ -1,7 +1,7 @@
-import type { Lang } from "../../i18n";
+import { type Lang, UI } from "../../i18n";
 import { block, cut, entry, file, plain, swap, uncommented } from "../../lib/example";
-import declined from "../../../recordings/errors-declined.json";
 import { type Snippets, files, inFile, short } from "../code";
+import { declined } from "../declined";
 import { inPom } from "./pom";
 
 const HANDLER = "src/main/mule/common/error-handler.xml";
@@ -54,7 +54,7 @@ const {
   "tenavu.problem.origin": _origin,
   "tenavu.masked_fields": _masked,
   ...event
-} = declined;
+} = declined("Error handled");
 
 /** The caption of code of the example that was changed for an application without tenavu-logger. */
 const withoutLogger = (lang: Lang, path: string) =>
@@ -65,12 +65,7 @@ const SAMPLE = [HANDLER, GLOBAL, TABLE, COMPANY, API, PAYMENTS, RISK, PROPERTIES
 
 export const ERRORS: Snippets = {
   ...inPom("errors"),
-  event: (l) =>
-    inFile(
-      l,
-      short(l, l === "pt" ? "o log da aplicação no CloudHub" : "the application's log on CloudHub"),
-      JSON.stringify(event, null, 2),
-    ),
+  event: (l) => inFile(l, short(l, UI[l].cloudhubLog), JSON.stringify(event, null, 2)),
   sample: (l) =>
     files(
       l,

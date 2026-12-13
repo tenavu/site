@@ -1,0 +1,18 @@
+receivers:
+  otlp:
+    protocols:
+      http: {endpoint: 0.0.0.0:4318}
+processors:
+  transform:
+    error_mode: ignore
+    log_statements:
+      - context: log
+        conditions:
+          - IsMatch(body, "^\\{\"timestamp\"")
+        statements:
+          - merge_maps(attributes, ParseJSON(body), "upsert")
+          - set(body, attributes["body"])
+          - delete_key(attributes, "body")
+service:
+  pipelines:
+    logs: {receivers: [otlp], processors: [transform], exporters: [<yours>]}

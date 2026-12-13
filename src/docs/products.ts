@@ -2,6 +2,7 @@ import type { Lang } from "../i18n";
 import type { Sign } from "../lib/mark";
 import { AUDIT } from "./snippets/audit";
 import { ERRORS } from "./snippets/errors";
+import { LOGGER } from "./snippets/logger";
 import type { Snippets } from "./code";
 
 type Text = Record<Lang, string>;
@@ -63,6 +64,43 @@ export const PRODUCTS: Product[] = [
       { name: EXPLANATION, pages: [page("how-it-decides", "How a failure is decided", "Como a resposta é escolhida")] },
     ],
     snippets: ERRORS,
+  },
+  {
+    key: "logger",
+    sign: "log",
+    version: "1.0.0-SNAPSHOT",
+    what: { en: "One log line for each event, with the id.", pt: "Uma linha de log para cada evento, com o ID." },
+    groups: [
+      {
+        name: START,
+        pages: [
+          page("index", "Overview", "Visão geral"),
+          page("first-events", "Your first events", "Os primeiros eventos"),
+          page("install", "Add it to your application", "Colocar na sua aplicação"),
+          page("cloudhub", "Read it on CloudHub", "Ler no CloudHub"),
+        ],
+      },
+      {
+        name: HOW_TO,
+        pages: [
+          page("send-the-events", "Send the events somewhere else", "Levar os eventos a outra ferramenta"),
+          page("outbound-calls", "Log a call to another system", "Registrar a chamada a outro sistema"),
+          page("automatic-events", "Log without changing your flows", "Registrar sem mudar os flows"),
+          page("protect-your-data", "Hide your own fields", "Esconder os seus campos"),
+          page("follow-a-record", "Follow one order", "Seguir um pedido"),
+          page("debug-one-request", "See more of one request", "Ver mais de uma chamada"),
+        ],
+      },
+      {
+        name: REFERENCE,
+        pages: [
+          page("configuration", "Configuration", "Configuração"),
+          page("the-event", "The event", "O evento"),
+          page("limits", "Limits", "Limites"),
+        ],
+      },
+    ],
+    snippets: LOGGER,
   },
   {
     key: "audit",

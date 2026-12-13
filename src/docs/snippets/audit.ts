@@ -1,7 +1,7 @@
 import type { Lang } from "../../i18n";
 import { cut, plain, swap, tall } from "../../lib/example";
-import line from "../../../recordings/audit-declined.json";
 import { type Snippets, inFile, short } from "../code";
+import { declined } from "../declined";
 import { inPom } from "./pom";
 
 const GLOBAL = "src/main/mule/common/global.xml";
@@ -33,6 +33,7 @@ const outcomes = [
 const smallest = swap(plain(cut(GLOBAL, "<tenavu-audit:config")), / releaseUserId="[^"]*"/, "");
 
 const log = (lang: Lang) => (lang === "pt" ? "o log da aplicação" : "the application's log");
+const line = declined("Payment declined");
 /** The fields that say who did what; the whole line is on its own page. */
 const {
   severity_text,

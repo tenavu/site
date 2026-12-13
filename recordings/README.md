@@ -4,10 +4,11 @@ What really ran, for the pages that quote it. No file has an organisation id or 
 
 | File | What it is | Where and when |
 |---|---|---|
-| `audit-declined.json` | the audit line of a declined card, id `run-declined` | tenavu-examples on CloudHub 2.0, Mule 4.9.17, 2026-12-13 |
-| `errors-declined.json` | the error event of the same call | the same run |
+| `declined.json` | the events of a declined card, id `run-declined`, in the order of the log | tenavu-examples on CloudHub 2.0, Mule 4.9.17, 2026-12-13 |
 | `errors-answers.json` | the answers to the failures of the example | the same run, one replica of 0.1 vCore |
 | `errors-unauthorized.json` | the error event of a call that got a 401 from the system below | `orders-sys-api`, of tenavu-tests, changed for a test of the log, on CloudHub 2.0, Mule 4.13.2, 2026-12-13 |
+| `logger-otel.properties` | the export of the log that MuleSoft's Direct Telemetry Stream made, with the address replaced | the same application. Another application received 2 posts of the export and 6 lines from an HTTP appender for one failed call, all with its id |
+| `logger-collector.yaml` | the configuration of the collector, without the parts that were only for the test | `opentelemetry-collector-contrib` 0.140.0 and the three APIs of tenavu-tests on Mule Community Edition 4.11.0, in Docker, 2026-12-13: the fields of the event arrived as attributes |
 
 Also seen, with no file of its own:
 

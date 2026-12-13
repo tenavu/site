@@ -1,0 +1,51 @@
+# Hide your own fields
+
+With no configuration, the connector hides card numbers, passwords, tokens and other known formats. For the names that only your company uses, write a policy.
+
+## Write the policy
+
+Create this file. The path has to be exactly this one:
+
+{{policy}}
+
+| Action | The log has | Use it for |
+|---|---|---|
+| `redact`, when you write none | `[REDACTED]` | most fields |
+| `remove` | nothing: the field is not there | texts that nobody needs |
+| `hash` | `hmac:7892a01a…`, always the same for the same value | following a customer without saying who it is |
+
+A name matches in any level of the JSON. Capital letters, `_` and `-` do not matter.
+
+## See it work
+
+This is what the client sent, and what the example wrote:
+
+{{masked}}
+
+`tenavu.masked_fields` lists what was hidden, so you can tell a hidden field from one that never came.
+
+## One policy for the whole company
+
+Your company publishes one file, and each application extends it. The example has it inside, so that you can read it:
+
+{{acme}}
+
+In a real company this file is in a jar, at this same path, and each application adds the jar as a dependency. An application can add rules, and it cannot remove the protection of cards, passwords and tokens.
+
+## The key of the hash
+
+`hash` needs the property `tenavu.policy.hash_key`. It is a secret: on CloudHub, give it in the Properties tab, as a [protected property](https://docs.mulesoft.com/cloudhub-2/ch2-protect-app-props). Without it, the value is written as `[REDACTED]`.
+
+## Only what you list
+
+For an application with very sensitive data, turn it around with `tenavu.policy.mode=strict`. Then only the fields of `allow` can be read, and everything else is hidden.
+
+## What can pass
+
+Masking knows formats and names. It is not a guarantee:
+
+- a secret under a name that nobody listed, such as `newPassword`
+- personal data in a free text, such as a message or a note
+- a card number next to other digits
+
+Log the fields that you need, and not the whole payload. [Limits](limits.md) has the complete list.

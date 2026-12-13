@@ -1,0 +1,32 @@
+# Ver mais de uma chamada
+
+Às vezes você precisa dos cabeçalhos ou do payload, e não pode ligar `DEBUG` para todo mundo. Uma sessão de debug faz isso para um cliente, um pedido ou uma chamada, e termina sozinha.
+
+## Ligue
+
+Adicione estas propriedades à aplicação, no Runtime Manager. A MuleSoft mostra como: [Changing App Behavior with Properties](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
+
+```properties
+tenavu.debug.business_keys=O-1042
+tenavu.debug.until=2026-12-14T18:30:00Z
+```
+
+O log também precisa deixar essas linhas passarem. No Runtime Manager, coloque a categoria `tenavu.logger.debug` em `DEBUG`. A MuleSoft mostra como: [Configure Log Levels and Categories](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#configure-log-levels-and-categories). O CloudHub reinicia a aplicação. Na sua máquina, o exemplo já tem isso no `log4j2.xml`.
+
+Cada evento desse pedido que tem mais para mostrar ganha agora um segundo, com `tenavu.debug_session` e mais detalhes. Ele tem os cabeçalhos que você permite e o stack trace de um erro. Com `tenavu.payload.enabled=true`, tem também o payload. Tudo mascarado.
+
+## Escolha o que seguir
+
+| Propriedade | Segue |
+|---|---|
+| `tenavu.debug.business_keys` | uma [chave de negócio](follow-a-record.md) |
+| `tenavu.debug.client_ids` | um cliente, pelo cabeçalho `client_id` |
+| `tenavu.debug.correlation_ids` | uma chamada |
+
+Separe os valores com vírgulas: no máximo 10.
+
+## Termina sozinha
+
+- `tenavu.debug.until` é obrigatória e pode ser no máximo 24 horas à frente.
+- Cada valor escreve no máximo 1.000 linhas extras em cada réplica.
+- Depois do fim, a aplicação volta a funcionar como antes, mesmo com as propriedades ainda lá.
