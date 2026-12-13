@@ -6,5 +6,9 @@ Licensed under the Apache License, Version 2.0.
 examples/tenavu-examples/ holds copies of files of tenavu-examples
 (https://github.com/tenavu/tenavu-examples), under the same licence.
 
+public/og.png and public/apple-touch-icon.png are marks of tenavu and are not licensed under
+Apache-2.0: see https://github.com/tenavu/.github/blob/main/TRADEMARKS.md. They are copies of
+brand/png/og-1200x630.png and brand/png/apple-touch-icon-180.png of https://github.com/tenavu/.github.
+
 tenavu is not affiliated with or endorsed by Salesforce or MuleSoft. Mule and
 MuleSoft are trademarks of Salesforce, Inc.
