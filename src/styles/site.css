@@ -476,7 +476,8 @@ footer .name {
   padding-left: 8px;
   margin-left: -8px;
 }
-.prose .code:not(.named) pre {
+.prose .code:not(.named) pre,
+.prose .code.wrap pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -487,8 +488,8 @@ footer .name {
 /* The home of the docs */
 .docs-home {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px 48px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 56px 40px;
 }
 .docs-home h2 {
   display: flex;

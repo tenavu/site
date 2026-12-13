@@ -1,0 +1,16 @@
+apiVersion: tenavu/v1
+kind: EngineeringProfile
+name: acme-orders
+mulesoft:
+  naming:
+    flow: "acme-{resource}-{operation}-flow"   # acme-orders-cancel-flow
+rules:
+  add:
+    - id: ACME-IDEM-1
+      text: "An Idempotency-Key is remembered for 48 hours. A repeat whose first call has no known result answers 409."
+      why: "The mobile app can send a request again up to two days later."
+      check: "the store keeps a key for 48 hours, and a test repeats a call after a 504"
+  override:
+    MERR-3:
+      text: "A backend that times out reaches the caller as 504, and one that cannot be reached as 503, both with the header Retry-After: 30."
+      why: "Our apps read Retry-After to decide when to try again."

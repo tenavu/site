@@ -16,6 +16,10 @@ export const short = (lang: Lang, path: string) => `${path}, ${lang === "pt" ? "
 export const inFile = (lang: Lang, where: string, text: string) =>
   `<div class="code named"><p class="path mono">${esc(where)}</p>${box(lang, text, UI[lang].copyFile(where))}</div>`;
 
+/** The same for text with long lines, which break instead of scrolling. */
+export const prose = (lang: Lang, where: string, text: string) =>
+  inFile(lang, where, text).replace('class="code named"', 'class="code named wrap"');
+
 /** Several files, one at a time. Without JavaScript they are all there, one after the other. */
 export const files = (lang: Lang, list: { path: string; text: string }[]) => {
   const tree = list.map(
