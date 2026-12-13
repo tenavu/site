@@ -59,7 +59,7 @@ export const UI = {
     contribute: "Mudar um conector",
     contributeMenu: "Contribuir",
     languages: "Idioma",
-    top: "Voltar ao início",
+    top: "Voltar ao topo",
     all: "Todas as docs",
     docsOf: (name: string) => `Docs de ${name}`,
     pagesOf: (name: string) => `Todas as páginas de ${name}`,

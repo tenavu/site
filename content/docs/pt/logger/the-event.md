@@ -1,6 +1,6 @@
 # O evento
 
-Uma linha de JSON. Os nomes vêm do [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), e o que ele não tem começa com `tenavu.`. Esta página tem os que você mais usa. [O contrato](../contribute/contract.md) explica todos os campos, e há um [schema](https://github.com/tenavu/tenavu-contract/blob/main/schemas/log-event.schema.json).
+Uma linha de JSON. Os nomes vêm do [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), e o que ele não tem começa com `tenavu.`. Esta página tem os que você mais usa. [O contrato](../contribute/contract.md) explica todos os campos que os conectores escrevem, e há um [schema](https://github.com/tenavu/tenavu-contract/blob/main/schemas/log-event.schema.json).
 
 ## Em todo evento
 

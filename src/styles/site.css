@@ -233,6 +233,7 @@ footer .name {
 }
 .sign {
   display: flex;
+  flex: none;
 }
 @media (max-width: 860px) {
   .top {

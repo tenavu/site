@@ -15,7 +15,7 @@ This page says what each field means and which connector writes it. To change on
 
 The complete text is in [docs/contract.md](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md), with a [schema](https://github.com/tenavu/tenavu-contract/tree/main/schemas) for a program to check a line.
 
-Most names come from [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/). What it does not have starts with `tenavu.`.
+The names come from [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), when it has one. The others start with `tenavu.`.
 
 In the tables below, "errors" is tenavu-errors when it writes its own line. [With tenavu-logger](../errors/with-logger.md), the logger writes the line of the error. A field with no value is left out.
 
@@ -24,7 +24,7 @@ In the tables below, "errors" is tenavu-errors when it writes its own line. [Wit
 | Field | What it means | Written by |
 |---|---|---|
 | `timestamp` | when, in UTC | all three |
-| `severity_text`, `severity_number` | how serious it is, as a word and as a number: `INFO` is 9, `WARN` is 13, `ERROR` is 17 | all three |
+| `severity_text`, `severity_number` | how serious it is, as a word and as a number: `DEBUG` is 5, `INFO` is 9, `WARN` is 13, `ERROR` is 17 | all three |
 | `body` | the message | all three |
 | `service.name` | the application | all three |
 | `service.version` | its version, from `tenavu.service.version` | all three |
@@ -58,7 +58,7 @@ In the tables below, "errors" is tenavu-errors when it writes its own line. [Wit
 
 | Field | What it means | Written by |
 |---|---|---|
-| `tenavu.outcome` | the result. In the audit, only `success`, `failure` or `denied` | logger, audit |
+| `tenavu.outcome` | the result: `success`, `failure`, `partial`, `skipped`, `not_found`, `denied`, or one of your own. In the audit, only `success`, `failure` or `denied` | logger, audit |
 | `tenavu.outcome_category` | who has to act when it was not a success: `business` (the request was not accepted) or `technical` (a system failed) | logger |
 | `tenavu.duration_ms` | how long the flow or the call took, in milliseconds | logger |
 | `http.response.status_code` | the HTTP status | logger, errors |
@@ -73,9 +73,9 @@ Only tenavu-logger writes these:
 | `http.request.method`, `http.route` | the method and the route of the request |
 | `http.request.body.size`, `http.response.body.size`, `messaging.message.body.size` | the size in bytes, when Mule already knows it |
 | `tenavu.media_type` | the type of the content, such as `application/json` |
-| `url.query`, `http.request.header.`, `http.response.header.` | the query and the headers that you listed, only at `DEBUG` |
+| `url.query`, `http.request.header.`, `http.response.header.` | the query, and the headers of [your list](../logger/configuration.md#data) or of the default one, each with its name after the dot. Only at `DEBUG` |
 | `server.service.name` | the system that you called, with the name that you gave it |
-| `tenavu.connector` | the connector of the call: `http`, `db`, `jms` |
+| `tenavu.connector` | the connector of the call, such as `http`, `db` or `jms` |
 | `db.operation.name`, `tenavu.db.affected_rows` | the database operation, and how many rows it changed |
 | `db.response.status_code`, `tenavu.db.vendor_code` | the code of a database error: the standard one, and the one of that database |
 | `rpc.system.name`, `rpc.status_code`, `tenavu.soap.fault.subcode` | a SOAP call, and the codes of its fault |
@@ -90,7 +90,7 @@ Some of these say in the log what the client got. For those, the table names the
 | Field | What it means | Written by |
 |---|---|---|
 | `error.type` | the Mule error, such as `HTTP:TIMEOUT` | logger, errors |
-| `exception.message` | the text of the error, with the data hidden | logger |
+| `exception.message` | the text of the error, with the data hidden. Not there for a database error or a SOAP fault, because it can repeat your data | logger |
 | `exception.stacktrace` | the Java stack trace, only at `DEBUG` | logger |
 | `tenavu.upstream.body` | what the other system answered, with the data hidden | logger |
 | `tenavu.problem.type` | the kind of problem: in the answer, `type` | logger, errors |
@@ -98,7 +98,7 @@ Some of these say in the log what the client got. For those, the table names the
 | `tenavu.problem.origin` | the application that found the problem: in the answer, `origin` | logger |
 | `tenavu.problem.causes`, `tenavu.problem.causes_omitted` | each route that failed, and how many were left out: in the answer, `causes`, `causes_omitted` | logger |
 
-The `correlationId` of the answer is `tenavu.correlation_id`: with it, the client's call for help finds the line.
+The `correlationId` of the answer is `tenavu.correlation_id`: when the client sends you this id, you find the line.
 
 ## The audit
 
@@ -125,13 +125,13 @@ You can add fields of your own to a log event, with [`attributes`](../logger/the
 
 ## What is never written
 
-No configuration turns these off:
+In a log or audit line, no configuration turns these off:
 
 - A field with the name of a password, a token or a key is removed.
 - A card number never appears whole: at most its last four digits.
 - The whole message and the stack trace never appear at `INFO` or above.
 
-E-mails, IBANs, phones and IP addresses are hidden too, until a policy says something else. All of this knows names and formats, so it is not a guarantee: see [what can pass](../logger/protect-your-data.md#what-can-pass).
+E-mails, IBANs, phones and IP addresses are hidden too. Only tenavu-logger can change that, with a policy. All of this knows names and formats, so it is not a guarantee: see [what can pass](../logger/protect-your-data.md#what-can-pass).
 
 ## When the contract changes
 
