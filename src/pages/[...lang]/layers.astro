@@ -3,6 +3,7 @@ import Copy from "../../components/Copy.astro";
 import Grid from "../../components/Grid.astro";
 import Story from "../../components/Story.astro";
 import { inFile } from "../../docs/code";
+import { call } from "../../docs/orders";
 import { docPath } from "../../docs/products";
 import { hops, refused, refusedCredential } from "../../drawings/orders";
 import { LANGS, type Lang, url } from "../../i18n";
@@ -16,12 +17,13 @@ const docs = (slug: string) => url(lang, docPath("errors", slug));
 const MULESOFT = "https://docs.mulesoft.com/";
 const TRUST = cut("tenavu-tests:layers/orders-exp-api/src/main/resources/app.properties", "tenavu.errors.trusted_type_bases=");
 const { id, at, line } = refused;
+if (call("unauthorised").plain.answer.status !== 500) throw new Error("The page says that Mule only answered 500");
 
 const en = {
   title: "The card processor said 401. Why did the client get a 502?",
   name: "why a 401 becomes a 502",
-  description: "Why a 401 becomes a 500 and then a 502 across three Mule APIs, and where the log keeps the reason.",
-  lead: "Because each API answers for itself. The 401 does not travel up, but the ID takes you to it.",
+  description: "Why, with tenavu-errors, a 401 becomes a 500 and then a 502 across three Mule APIs, and where the log keeps the reason.",
+  lead: "Because, with tenavu-errors, each API answers for itself. The 401 does not travel up, but the ID takes you to it.",
   story: "The path of the 401",
   told: `The client calls the Experience API, which calls Process, which calls System, which calls the card processor. The processor answers 401. System answers 500, Process 502 and Experience 502. The reason stays in the System log, at ${at}, with the ID ${id}.`,
   steps: [
@@ -41,10 +43,10 @@ const en = {
     "The same. The client knows the fault is not theirs.",
   ],
   recorded: "The three APIs ran on CloudHub 2.0, with a simulated card processor.",
-  default: "You write no rule for this. It is the default of tenavu-errors.",
+  default: "You write no rule for this. It is the default of tenavu-errors. With Mule only, the client of the same call got a 500.",
   how: "How each status is chosen",
   find: "How to find the 401",
-  manager: "The client's answer has the ID. With the property below, it also names the API in <code>origin</code>. Open the logs of that API and search for the ID.",
+  manager: "The client's answer has the ID. With the property below, <code>origin</code> names the API where it failed: search for the ID in its logs. Without it, <code>origin</code> is the API that the client called, and you search the logs of each one.",
   managerLink: "View the logs, at MuleSoft",
   monitoring: "One search for the ID reads the log of the three APIs. It needs the Advanced or Titanium plan.",
   monitoringLink: "Use the logs in Monitoring, at MuleSoft",
@@ -59,8 +61,8 @@ const en = {
 const pt: typeof en = {
   title: "O processador do cartão disse 401. Por que o cliente recebeu 502?",
   name: "por que um 401 vira 502",
-  description: "Por que um 401 vira 500 e depois 502 em três APIs Mule, e onde o log guarda o motivo.",
-  lead: "Porque cada API responde por si. O 401 não sobe, mas o ID leva você até ele.",
+  description: "Por que, com o tenavu-errors, um 401 vira 500 e depois 502 em três APIs Mule, e onde o log guarda o motivo.",
+  lead: "Porque, com o tenavu-errors, cada API responde por si. O 401 não sobe, mas o ID leva você até ele.",
   story: "O caminho do 401",
   told: `O cliente chama a API Experience, que chama a Process, que chama a System, que chama o processador do cartão. O processador responde 401. A System responde 500, a Process 502 e a Experience 502. O motivo fica no log da System, em ${at}, com o ID ${id}.`,
   steps: [
@@ -80,10 +82,10 @@ const pt: typeof en = {
     "O mesmo. O cliente sabe que o erro não é dele.",
   ],
   recorded: "As três APIs rodaram no CloudHub 2.0, com um processador de cartão simulado.",
-  default: "Você não escreve nenhuma regra para isso. É o padrão do tenavu-errors.",
+  default: "Você não escreve nenhuma regra para isso. É o padrão do tenavu-errors. Só com o Mule, o cliente da mesma chamada recebeu 500.",
   how: "Como cada status é escolhido",
   find: "Como achar o 401",
-  manager: "A resposta do cliente traz o ID. Com a propriedade mais abaixo, ela também diz a API em <code>origin</code>. Abra os logs dessa API e procure o ID.",
+  manager: "A resposta do cliente traz o ID. Com a propriedade mais abaixo, o <code>origin</code> diz em qual API falhou: procure o ID nos logs dela. Sem a propriedade, o <code>origin</code> é a API que o cliente chamou, e você procura nos logs de cada uma.",
   managerLink: "Ver os logs, na MuleSoft",
   monitoring: "Uma busca pelo ID lê o log das três APIs. Precisa do plano Advanced ou Titanium.",
   monitoringLink: "Usar os logs no Monitoring, na MuleSoft",

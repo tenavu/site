@@ -26,8 +26,9 @@ const place = (event: Event) => {
 
 const failed = found("after201", { app: "sys", body: "Request failed" });
 const answered = found("after201", { app: "exp", body: "Flow finished" });
-if (statusOf(answered) !== 201 || time(failed) <= time(answered))
-  throw new Error("The home says that the order failed after the 201");
+const shipment = found("after201", { app: "sys", body: "Shipment requested" });
+if (statusOf(answered) !== 201 || time(shipment) <= time(answered) || time(failed) <= time(shipment))
+  throw new Error("The home says that the carrier was called, and failed, after the 201");
 export const late = { ...place(failed), status: statusOf(failed) };
 
 const refusal = found("unauthorised", { app: "sys", body: "Request failed" });
@@ -158,7 +159,7 @@ export const lateFailure = (lang: Lang) => {
       on(5, 5, below(name.carrier, { state: "failure", event: true })),
       on(6, undefined, below(name.carrier, { state: "failure" })),
       on(4, undefined, sheet(110, 272, ["201", "ACCEPTED"], 160, COLORS.ok)),
-      on(6, undefined, sheet(1075, 420, where, 214, COLORS.err)),
+      on(6, undefined, sheet(700, 575, where, 214, COLORS.err)),
       go(1, [[190, 112], ...call.slice(1)]),
       go(2, [
         [510, 338],
@@ -245,9 +246,9 @@ export const refusedCredential = (lang: Lang) => {
       h(Caller, { x: 110, y: 112, name: name.client }),
       ...tag(refused.id),
       below(name.card),
-      on(3, 5, sheet(1075, 424, where.slice(0, 2), 214, COLORS.err)),
-      on(6, undefined, sheet(1075, 424, where, 214, COLORS.err)),
-      on(4, undefined, sheet(640, 518, system!, 170, COLORS.err)),
+      on(3, 3, sheet(640, 564, where.slice(0, 2), 214, COLORS.err)),
+      on(6, undefined, sheet(640, 564, where, 214, COLORS.err)),
+      on(4, 5, sheet(640, 564, system!, 170, COLORS.err)),
       on(
         5,
         undefined,
