@@ -1,0 +1,62 @@
+# The event
+
+One line of JSON. The names come from [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/), and what it does not have starts with `tenavu.`. The schema is in the [contract](https://github.com/tenavu/tenavu-contract).
+
+## In every event
+
+| Field | What it is |
+|---|---|
+| `timestamp`, `severity_text`, `body` | when, how serious, and your message |
+| `service.name`, `service.version`, `deployment.environment.name` | the application, its version and its environment |
+| `tenavu.correlation_id` | the id of the request |
+| `tenavu.business.key` | the [order or record](follow-a-record.md), when you gave one |
+| `tenavu.flow.name` | the flow |
+| `trace_id`, `span_id` | the trace, when Mule puts one in its log. [What a trace is](send-the-events.md#and-the-traces) |
+| `tenavu.masked_fields` | what was hidden |
+
+A field with no value is left out.
+
+## Trace points
+
+`tenavu.trace_point` says where in the flow the event was written, and each one adds its own fields:
+
+| Trace point | Adds |
+|---|---|
+| `server.start` | the method, the route, the client and the size of the request |
+| `server.end` | the status, the time, the outcome and the summary |
+| `consumer.start`, `consumer.end` | the same idea, for a message or a schedule |
+| `client.start`, `client.end` | the system you called, the time, and how it ended |
+| `producer.send` | a message that was sent |
+| `error` | the type, the message, and the place in the flow |
+| `internal` | nothing: it is a step of your own |
+
+## Fields that you fill
+
+| In the step | In the event |
+|---|---|
+| `message` | `body` |
+| `eventName` | `otel.event.name`, a fixed name to search for |
+| `processStage` | `tenavu.process.stage`, the step of the business |
+| `outcome` | `tenavu.outcome`, such as `payment_declined` |
+| `content` | `tenavu.content`, masked |
+| `attributes` | fields of your own, with dots in the name |
+
+The example adds the amount and the branch of a payment with `attributes`:
+
+{{attributes}}
+
+## The error
+
+{{event-error}}
+
+The address in the message is hidden. A database error and a SOAP fault have no message here, because it can repeat your data. `tenavu.upstream.body` is what the other system answered, also masked. The `tenavu.problem.` fields are what the client got, when [tenavu-errors](../errors/with-logger.md) answers.
+
+## The summary
+
+The end of a flow says which steps it passed, which calls it made, and where it failed:
+
+{{event-end}}
+
+## Size
+
+An event has at most 7168 bytes. Above that, these leave the event, in this order, until it fits: the payload, the content, the stack trace, the body of the other system, the causes, the summary. Then it has `tenavu.truncated`.

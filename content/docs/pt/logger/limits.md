@@ -1,0 +1,43 @@
+# Limites
+
+## O que ele não faz
+
+- Não guarda, envia nem desenha nada. Ele escreve no log da sua aplicação, e [a sua configuração de log](send-the-events.md) decide para onde isso vai.
+- Não muda uma chamada: a [chave de negócio](follow-a-record.md) só vai para a próxima aplicação se você adicionar o cabeçalho.
+- Não mascara o `logger` normal do Mule, nem o log de outros conectores.
+
+## O que a máscara pode perder
+
+- um segredo com um nome que não está na lista, como `newPassword` ou `authToken`
+- um texto livre com um dado pessoal sem formato conhecido
+- um número de cartão ao lado de outros dígitos, ou dividido de um jeito incomum
+- o correlation ID, que nunca é mascarado. Não aceite dado pessoal nele
+
+Ela também pode esconder demais: uma data depois de um `+` pode parecer um telefone.
+
+## Tamanhos
+
+- Um evento tem no máximo 7168 bytes. [O que sai primeiro](the-event.md#tamanho).
+- Um conteúdo ou payload acima de 1 MiB não é lido, e o evento diz `[REDACTED]`.
+- XML e CSV não são lidos como `content`. Eles viram `[REDACTED]`.
+- Um stream que só pode ser lido uma vez não é lido, para o seu flow ainda poder ler.
+
+## Eventos automáticos
+
+- Eles não têm `trace_id`.
+- Um `log` dentro de um bloco `async` que termina depois do flow pode escrever um segundo fim.
+- Eles usam um caminho do Mule que a MuleSoft não documenta, então uma versão nova do Mule pode parar esses eventos sem nenhum erro. [Como conferir](automatic-events.md#confira-se-esta-ligado).
+
+## Memória
+
+O conector lembra de até 10.000 chamadas ao mesmo tempo, para o tempo e a chave de negócio delas. Acima disso, as mais antigas perdem esses dois campos.
+
+## O que não foi testado
+
+- Uma ferramenta comercial de log no fim [do caminho](send-the-events.md#o-que-foi-testado).
+- Anypoint MQ, Kafka, AMQP, IBM MQ e batch com chave de negócio.
+- Os eventos automáticos das chamadas ao Anypoint MQ e ao SFTP.
+- Uma sessão de debug fora do Mule 4.9.0 e, no CloudHub, do 4.9.24.
+- Uma aplicação dentro de um Mule domain.
+- Uma execução no Anypoint Studio ou no Anypoint Code Builder: nenhuma está registrada.
+- Versões do Mule fora destas: 4.9.0, 4.9.17, 4.9.24, 4.10.5, 4.11, 4.12.6 e 4.13.2.

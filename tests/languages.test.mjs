@@ -10,11 +10,16 @@ const pages = (lang) =>
     .sort();
 const all = (text, pattern) => [...text.matchAll(pattern)].map((found) => found[1] ?? found[0]);
 /** What a reader fills in, or reads in a comment, is in the language of the page also inside the code. */
-const PLACEHOLDERS = { "<sua aplicação>": "<your application>", "<nome>": "<name>" };
+const PLACEHOLDERS = {
+  "<sua aplicação>": "<your application>",
+  "<nome>": "<name>",
+  "<configuração>": "<configuration>",
+};
 const neutral = (code) =>
   Object.entries(PLACEHOLDERS)
     .reduce((text, [pt, en]) => text.replaceAll(pt, en), code)
-    .replace(/<!--[\s\S]*?-->/g, "<!-- -->");
+    .replace(/<!--[\s\S]*?-->/g, "<!-- -->")
+    .replace(/^(\s*)# .*$/gm, "$1#");
 /** What must be equal in the two languages. An anchor is a translated heading, so it is left out. */
 const shape = (text) => ({
   headings: all(text, /^(#+) /gm),

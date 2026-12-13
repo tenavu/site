@@ -18,7 +18,7 @@ Article: none
 - Build: `npm ci && npm run build` (Node in `.nvmrc`)
 - Test: `npm run check`, then `npm run build && npm test`
 - Run locally: `npm run dev`
-- Deliver and verify: nothing is deployed yet. The first deploy waits until `COMING` in `src/docs/render.ts` is empty: the pages link to docs that are not here yet
+- Deliver and verify: nothing is deployed yet. The address and the pipeline of the first deploy come in a change of their own
 
 ## Rules for this repository
 

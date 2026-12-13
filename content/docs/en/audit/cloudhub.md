@@ -12,11 +12,13 @@ Open the logs of the application in Runtime Manager: [Viewing Log Data for Deplo
 
 | To find | Search for |
 |---|---|
-| every audit line | `"otel.event.name":"tenavu.audit"` |
-| what happened to one record | `"tenavu.audit.resource.id":"O-1"` |
-| what one client did | `"tenavu.audit.client.id":"my-client"` |
-| what was refused | `"tenavu.outcome":"denied"` |
+| every audit line | `"tenavu.audit"` |
+| what happened to one record | `"tenavu.audit" AND "O-1"` |
+| what one client did | `"tenavu.audit" AND "my-client"` |
+| what was refused | `"tenavu.audit" AND "denied"` |
 | the rest of the story of one line | its `tenavu.correlation_id` |
+
+These searches follow [MuleSoft's search syntax](https://docs.mulesoft.com/cloudhub-2/ch2-log-search-syntax). We read the log through the API of Runtime Manager, and did not try them on its screen.
 
 Each application has its own log. With three APIs, search the one that did the action.
 

@@ -12,11 +12,13 @@ Abra os logs da aplicação no Runtime Manager: [Viewing Log Data for Deployed A
 
 | Para achar | Procure |
 |---|---|
-| todas as linhas de auditoria | `"otel.event.name":"tenavu.audit"` |
-| o que aconteceu com um registro | `"tenavu.audit.resource.id":"O-1"` |
-| o que um cliente fez | `"tenavu.audit.client.id":"my-client"` |
-| o que foi recusado | `"tenavu.outcome":"denied"` |
+| todas as linhas de auditoria | `"tenavu.audit"` |
+| o que aconteceu com um registro | `"tenavu.audit" AND "O-1"` |
+| o que um cliente fez | `"tenavu.audit" AND "my-client"` |
+| o que foi recusado | `"tenavu.audit" AND "denied"` |
 | o resto da história de uma linha | o `tenavu.correlation_id` dela |
+
+Estas buscas seguem a [sintaxe de busca da MuleSoft](https://docs.mulesoft.com/cloudhub-2/ch2-log-search-syntax). Lemos o log pela API do Runtime Manager e não as testamos na tela dele.
 
 Cada aplicação tem o seu log. Com três APIs, procure na que fez a ação.
 
