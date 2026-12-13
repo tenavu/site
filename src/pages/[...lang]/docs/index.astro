@@ -7,6 +7,27 @@ import { mark } from "../../../lib/mark";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
 const { lang } = Astro.props as { lang: Lang };
 const ui = UI[lang];
+const CONTRACT = "https://github.com/tenavu/tenavu-contract";
+const t = {
+  en: {
+    example: "The example application",
+    exampleText: "A payments API with the three connectors, ready to download and run. See what its tests check.",
+    exampleLink: "See the example",
+    contract: "The contract",
+    contractText: "It has the names that the three connectors use in the log, the rules for hiding data, and the format of the error answer.",
+    contractWhen: "You do not install it. Read it when a program of yours reads the lines, or when you want to change a connector. It is still a draft.",
+    contractLink: "Read the contract, on GitHub",
+  },
+  pt: {
+    example: "O aplicativo de exemplo",
+    exampleText: "Uma API de pagamentos com os três conectores, pronta para baixar e rodar. Veja o que os testes dela conferem.",
+    exampleLink: "Ver o exemplo",
+    contract: "O contrato",
+    contractText: "Ele tem os nomes que os três conectores usam no log, as regras para esconder dados e o formato da resposta de erro.",
+    contractWhen: "Você não precisa instalar. Leia quando um programa seu for ler as linhas, ou quando quiser mudar um conector. Ele ainda é um rascunho.",
+    contractLink: "Ler o contrato, no GitHub (em inglês)",
+  },
+}[lang];
 ---
 
 <Page lang={lang} path="/docs/" title={`tenavu: ${ui.docs}`} description={ui.docsSearch}>
@@ -34,6 +55,23 @@ const ui = UI[lang];
           </section>
         ))
       }
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <div class="split even">
+        <div>
+          <h2>{t.example}</h2>
+          <p>{t.exampleText}</p>
+          <p><a class="go" href={url(lang, "/example/")}>{t.exampleLink}</a></p>
+        </div>
+        <div id="contract">
+          <h2>{t.contract}</h2>
+          <p>{t.contractText}</p>
+          <p>{t.contractWhen}</p>
+          <p><a class="go" href={`${CONTRACT}/blob/main/docs/contract.md`}>{t.contractLink}</a></p>
+        </div>
+      </div>
     </div>
   </section>
 </Page>

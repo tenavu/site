@@ -2,7 +2,7 @@
 
 The website and the documentation of [tenavu](https://github.com/tenavu), the open-source connectors for Mule 4. It is made for `tenavu.com`, in English at the root and in Portuguese under `/pt/`.
 
-Today it has the docs of the three connectors (tenavu-errors, tenavu-logger and tenavu-audit) and of the skills for Claude Code. It also has the home, a page for each connector, the story of a 401 that becomes a 502, a page to get started, and the pages of the skills and the tools.
+Today it has the docs of the three connectors (tenavu-errors, tenavu-logger and tenavu-audit) and of the skills for Claude Code. It also has the home, a page for each connector, the story of a 401 that becomes a 502, a page to get started, a page about the example application and what its tests check, and the pages of the skills and the tools.
 
 ## Run it
 
@@ -44,7 +44,7 @@ The files are copied to `examples/`, with the commit of each repository in its `
 npm run sync-example -- <repository> <commit>
 ```
 
-The build fails when the code that a page shows is no longer there. [`recordings/`](recordings/README.md) has what really ran, and where.
+The build fails when the code that a page shows is no longer there, or when the example has a test that its page does not list. [`recordings/`](recordings/README.md) has what really ran, and where.
 
 ## Publish
 

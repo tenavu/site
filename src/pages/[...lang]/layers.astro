@@ -43,6 +43,7 @@ const en = {
     "The same. The client knows the fault is not theirs.",
   ],
   recorded: "The three APIs ran on CloudHub 2.0, with a simulated card processor.",
+  code: "The three APIs, on GitHub",
   default: "You write no rule for this. It is the default of tenavu-errors. With Mule only, the client of the same call got a 500.",
   how: "How each status is chosen",
   find: "How to find the 401",
@@ -82,6 +83,7 @@ const pt: typeof en = {
     "O mesmo. O cliente sabe que o erro não é dele.",
   ],
   recorded: "As três APIs rodaram no CloudHub 2.0, com um processador de cartão simulado.",
+  code: "As três APIs, no GitHub",
   default: "Você não escreve nenhuma regra para isso. É o padrão do tenavu-errors. Só com o Mule, o cliente da mesma chamada recebeu 500.",
   how: "Como cada status é escolhido",
   find: "Como achar o 401",
@@ -111,7 +113,7 @@ const rows = ["System", "Process", "Experience"].map((name, i) => [name, String(
     <h2>{t.rule}</h2>
     <p class="lead">{t.ruleLead}</p>
     <Grid head={t.head} rows={rows} />
-    <p class="note">{t.recorded} {t.default} <a class="go" href={docs("how-it-decides")}>{t.how}</a></p>
+    <p class="note">{t.recorded} <a class="go" href="https://github.com/tenavu/tenavu-tests/tree/main/layers">{t.code}</a> {t.default} <a class="go" href={docs("how-it-decides")}>{t.how}</a></p>
   </section>
   <section class="rule">
     <div class="in band">

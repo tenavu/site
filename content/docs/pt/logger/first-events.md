@@ -4,10 +4,10 @@ Você vai rodar uma API de pagamentos, enviar um pagamento e ler o que ela escre
 
 ## Rode
 
-Você precisa do Git e do Anypoint Studio com Java 17.
+Você precisa do Git e do Anypoint Studio, com o Mule 4.9 ou mais novo e o Java 17.
 
 1. Baixe o exemplo: `git clone https://github.com/tenavu/tenavu-examples`
-2. No Studio, use *File > Import > Anypoint Studio project from File System* e escolha a pasta.
+2. No Studio, use *File > Import > Anypoint Studio > Anypoint Studio project from File System* e escolha a pasta.
 3. Rode o projeto. Ele está pronto quando o console diz `DEPLOYED`.
 
 ## Envie um pagamento que será recusado

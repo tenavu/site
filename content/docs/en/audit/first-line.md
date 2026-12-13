@@ -4,10 +4,10 @@ You will run a payments API, send a card that is declined, and read who asked fo
 
 ## Run it
 
-You need Git, and Anypoint Studio with Java 17.
+You need Git, and Anypoint Studio with Mule 4.9 or later and Java 17.
 
 1. Clone the example: `git clone https://github.com/tenavu/tenavu-examples`
-2. In Studio, use *File > Import > Anypoint Studio project from File System*, and choose the folder.
+2. In Studio, use *File > Import > Anypoint Studio > Anypoint Studio project from File System*, and choose the folder.
 3. Run the project. It is ready when the console says `DEPLOYED`.
 
 ## Send a payment that will be declined

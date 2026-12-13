@@ -877,3 +877,39 @@ footer .name {
     grid-column: 1;
   }
 }
+
+/* The example: what each test checks, and the test */
+.checks {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 4px 48px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.checks .mono,
+.mono.small {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.note-text {
+  max-width: 46em;
+}
+.notice > * + p {
+  margin-top: 10px;
+}
+@media (max-width: 860px) {
+  .checks li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .grid-table.brief td::before {
+    content: none;
+  }
+}

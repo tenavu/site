@@ -21,4 +21,4 @@ It calls the application through this sub-flow:
 
 `HTTP:TIMEOUT` is an error with no response, so a mock of it is true to life. `HTTP:NOT_FOUND` is different. In a real call the connector reads the status from the response, and a mocked error has no response. The answer in the test is then a 500.
 
-To test a status that another system answers, call a small HTTP flow that answers it, in place of a mock. The example does this with its simulated card processor.
+To test a status that another system answers, call a small HTTP flow that answers it, in place of a mock. The example does this with its simulated card processor. [See all its tests](../../../example/#tests).

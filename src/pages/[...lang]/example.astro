@@ -1,0 +1,230 @@
+---
+import Copy from "../../components/Copy.astro";
+import { codeBlock } from "../../docs/code";
+import { docPath } from "../../docs/products";
+import { complete, test, total, withText } from "../../docs/suite";
+import { LANGS, type Lang, url } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (product: string, slug: string) => url(lang, docPath(product, slug));
+
+const REPOSITORY = "https://github.com/tenavu/tenavu-examples";
+
+/** The tests that the page talks about, each with what it must still check. */
+const FOLLOW = [
+  test("one-id-from-request-to-settlement", "One id and one business key, in every line of the log and of the audit"),
+  test("settlement-fails-after-the-answer", "equalTo(201)", "SETTLEMENT:FAILED", "One id"),
+  test("invalid-payment-is-refused", 'variableName="marker" value="#[vars.answer.body.correlationId]"', "== 'error'"),
+];
+const ANSWERS = [
+  ["400", test("malformed-payment-is-refused", "equalTo(400)")],
+  ["402", test("declined-payment", "equalTo(402)", "'denied'")],
+  ["404", test("no-reconciliation-yet", "equalTo(404)")],
+  ["409", test("duplicate-payment-is-refused", "409")],
+  ["422", test("payment-over-the-limit", "422", "'/amount'")],
+  ["422", test("transfer-refused-by-the-bank", "equalTo(422)", "'denied'")],
+  ["502", test("processor-error", "equalTo(502)", "'ORDER-ERROR', 'failure'")],
+  ["502", test("transfer-bank-service-fails", "502", "'failure'")],
+  ["503", test("transfer-bank-unreachable", "503", "'failure'")],
+  ["504", test("processor-timeout", "equalTo(504)", "'ORDER-TIMEOUT', 'failure'")],
+] as const;
+const HIDDEN = [
+  test("approved-payment-is-masked", "'************1111'", "content.card.cvv", "c.card.holderName, c.customer.email, c.customer.phone", "assert-nothing-sensitive"),
+  test("secret-fields-are-removed", "synthetic-password", "synthetic-secret", "synthetic-api-key"),
+  test("transfer-uk-pack-and-iban", "GB82WEST12345698765432"),
+  test("csv-file-is-redacted", "[REDACTED]"),
+  test("reconciliation-is-read-back", "Neither the path nor the name of the file"),
+  test("large-body-is-truncated", "tenavu.truncated"),
+  test("high-payment-is-marked", "'WARN'"),
+];
+const MISSED = test("documented-limits-do-pass", "Still visible");
+complete([...FOLLOW, ...ANSWERS.map(([, one]) => one), ...HIDDEN, MISSED].map((one) => one.name));
+
+const en = {
+  title: "The example application",
+  description: `A payments API with the three tenavu connectors: download it, run it, and see what its ${total} tests check.`,
+  lead: "A payments API that uses the three connectors. Download it, run it and copy what you need.",
+  zip: "Download the ZIP",
+  github: "See it on GitHub",
+  inside: "The database, the queue, the card processor and the bank run inside it. The folder <code>bruno</code> has requests ready to send, for the Bruno application.",
+  run: "Run it, step by step",
+  what: `What its ${total} tests check`,
+  whatLead: "Each test calls the API over HTTP, as a client does. Then it reads the answer and the lines of the log.",
+  followTitle: "One ID takes you to the error",
+  follow: [
+    "The call, the queue and the settlement have the same ID, in the log and in the audit.",
+    "The client got a 201, and the settlement failed later. The error is in the log, with the ID of the call.",
+    "The ID that the client got in the answer finds the error in the log.",
+  ],
+  answersTitle: "Each kind of failure has a defined answer",
+  answersLead: "When the card or the transfer is refused, the audit says <code>denied</code>. When the other system fails, it says <code>failure</code>.",
+  head: ["Answer", "When", "Test"],
+  answers: [
+    "The body is not valid JSON",
+    "The card was declined",
+    "No reconciliation file was received yet",
+    "A payment with this order number was already received",
+    "The amount is over the limit. The answer says which field to correct",
+    "The bank refused the transfer",
+    "The card processor failed",
+    "The bank's service failed",
+    "The bank cannot be reached",
+    "The card processor took too long",
+  ],
+  hiddenTitle: "What goes to the log, and what does not",
+  hidden: [
+    "The card number keeps only its last four digits. The CVV, the name, the e-mail and the phone do not appear.",
+    "A password, a client secret and an API key do not appear.",
+    "The bank details of a transfer do not appear.",
+    "The content of a CSV file becomes [REDACTED].",
+    "The path and the name of a file do not appear.",
+    "When the line would pass 7168 bytes, the content is left out.",
+    "A payment of a high amount is accepted, and the log gets a WARN.",
+  ],
+  missedTitle: "What masking misses",
+  missed: "One test shows two values that still reach the log: a card number glued to other digits, and a password in a field called <code>newPassword</code>.",
+  missedLink: "What can pass",
+  missedAnchor: "#what-can-pass",
+  mine: "Run the tests",
+  mineText: "You need Java 17 and Maven 3.9. Maven 3.10 does not work with the Mule plugins.",
+  limits: "These tests run on Mule Community Edition on every change, with no licence. They do not run on CloudHub, and they cover one application, not a call between two APIs.",
+  layers: "To see one error across three APIs, read the story of the 401",
+  add: "Add it to my application",
+};
+const pt: typeof en = {
+  title: "O aplicativo de exemplo",
+  description: `Uma API de pagamentos com os três conectores do tenavu: baixe, rode e veja o que os ${total} testes dela conferem.`,
+  lead: "Uma API de pagamentos que usa os três conectores. Baixe, rode e copie o que precisar.",
+  zip: "Baixar o ZIP",
+  github: "Ver no GitHub",
+  inside: "O banco de dados, a fila, o processador do cartão e o banco das transferências rodam dentro dela. A pasta <code>bruno</code> tem chamadas prontas para enviar, para o aplicativo Bruno.",
+  run: "Rodar, passo a passo",
+  what: `O que os ${total} testes conferem`,
+  whatLead: "Cada teste chama a API por HTTP, como um cliente faz. Depois, lê a resposta e as linhas do log.",
+  followTitle: "Um ID leva você até o erro",
+  follow: [
+    "A chamada, a fila e a liquidação têm o mesmo ID, no log e na auditoria.",
+    "O cliente recebeu 201, e a liquidação falhou depois. O erro está no log, com o ID da chamada.",
+    "O ID que o cliente recebeu na resposta encontra o erro no log.",
+  ],
+  answersTitle: "Cada tipo de falha tem uma resposta definida",
+  answersLead: "Quando o cartão ou a transferência são recusados, a auditoria diz <code>denied</code>. Quando o outro sistema falha, ela diz <code>failure</code>.",
+  head: ["Resposta", "Quando", "Teste"],
+  answers: [
+    "O corpo não é um JSON válido",
+    "O cartão foi recusado",
+    "Nenhum arquivo de conciliação chegou ainda",
+    "Já chegou um pagamento com este número de pedido",
+    "O valor passa do limite. A resposta diz qual campo corrigir",
+    "O banco recusou a transferência",
+    "O processador do cartão falhou",
+    "O serviço do banco falhou",
+    "Não deu para conectar ao banco da transferência",
+    "O processador do cartão demorou demais",
+  ],
+  hiddenTitle: "O que vai para o log, e o que não vai",
+  hidden: [
+    "O número do cartão fica só com os quatro últimos dígitos. O CVV, o nome, o e-mail e o telefone não aparecem.",
+    "Uma senha, um client secret e uma API key não aparecem.",
+    "Os dados bancários de uma transferência não aparecem.",
+    "O conteúdo de um arquivo CSV vira [REDACTED].",
+    "O caminho e o nome de um arquivo não aparecem.",
+    "Quando a linha passaria de 7168 bytes, o conteúdo fica de fora.",
+    "Um pagamento de valor alto é aceito, e o log ganha um WARN.",
+  ],
+  missedTitle: "O que a máscara não pega",
+  missed: "Um teste mostra dois valores que ainda chegam ao log: um número de cartão colado a outros dígitos, e uma senha em um campo chamado <code>newPassword</code>.",
+  missedLink: "O que pode passar",
+  missedAnchor: "#o-que-pode-passar",
+  mine: "Rode os testes",
+  mineText: "Você precisa do Java 17 e do Maven 3.9. O Maven 3.10 não funciona com os plugins do Mule.",
+  limits: "Estes testes rodam no Mule Community Edition a cada mudança, sem licença. Eles não rodam no CloudHub, e cobrem uma aplicação só, não uma chamada entre duas APIs.",
+  layers: "Para ver um erro em três APIs, leia a história do 401",
+  add: "Colocar na minha aplicação",
+};
+const t = { en, pt }[lang];
+const follow = withText(FOLLOW, t.follow);
+const answers = withText(ANSWERS.map(([, one]) => one), t.answers);
+const hidden = withText(HIDDEN, t.hidden);
+---
+
+<Page lang={lang} path="/example/" title={`tenavu: ${t.title}`} description={t.description}>
+  <section class="in hero small">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="actions">
+      <a class="button" href={`${REPOSITORY}/archive/refs/heads/main.zip`}>{t.zip}</a>
+      <a class="button plain" href={REPOSITORY}>{t.github}</a>
+    </p>
+    <p class="need note-text" set:html={t.inside} />
+    <p class="need"><a class="go" href={url(lang, "/start/#example")}>{t.run}</a></p>
+  </section>
+  <section class="rule" id="tests">
+    <div class="in band">
+      <h2>{t.what}</h2>
+      <p class="lead">{t.whatLead}</p>
+      <h3 class="after">{t.followTitle}</h3>
+      <ul class="checks">
+        {
+          follow.map(({ text, href, name }) => (
+            <li>
+              <span>{text}</span>
+              <a class="mono" href={href}>{name}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <h3 class="after">{t.answersTitle}</h3>
+      <p set:html={t.answersLead} />
+      <table class="grid-table brief">
+        <thead>
+          <tr>{t.head.map((name) => <th scope="col">{name}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            answers.map(({ text, href, name }, i) => (
+              <tr>
+                <th scope="row" class="mono">{ANSWERS[i]![0]}</th>
+                <td>{text}</td>
+                <td><a class="mono small" href={href}>{name}</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <h3 class="after">{t.hiddenTitle}</h3>
+      <ul class="checks">
+        {
+          hidden.map(({ text, href, name }) => (
+            <li>
+              <span>{text}</span>
+              <a class="mono" href={href}>{name}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="notice">
+        <h3>{t.missedTitle}</h3>
+        <p set:html={t.missed} />
+        <p><a class="mono small" href={MISSED.href}>{MISSED.name}</a></p>
+        <p><a class="go" href={`${docs("logger", "protect-your-data")}${t.missedAnchor}`}>{t.missedLink}</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="rule" id="run-tests">
+    <div class="in band">
+      <div class="split">
+        <div>
+          <h2>{t.mine}</h2>
+          <p>{t.mineText}</p>
+        </div>
+        <Fragment set:html={codeBlock(lang, "mvn clean verify")} />
+      </div>
+      <p class="note">{t.limits} <a class="go" href={url(lang, "/layers/")}>{t.layers}</a></p>
+      <p class="actions after"><a class="button" href={url(lang, "/start/#application")}>{t.add}</a></p>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>
