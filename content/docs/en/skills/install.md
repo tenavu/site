@@ -51,7 +51,7 @@ The same steps, without leaving the conversation. Since version 2.1.339, Claude 
 2. Click **+** next to the text box, then **Add plugins** (or **Plugins > Browse plugins**). Choose a tenavu plugin and the scope.
 3. To turn on, turn off or remove, use **Plugins > Manage plugins**.
 
-A plugin installed with the `user` or `local` scope does not reach the cloud sessions of the app.
+The cloud sessions of the app do not get a plugin installed on your computer, or one set in the project's `.claude/settings.json`. For them, add the plugins to your account in [claude.ai](https://claude.ai/customize/plugins).
 
 ## In VS Code
 
