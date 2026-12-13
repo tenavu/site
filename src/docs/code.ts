@@ -4,8 +4,10 @@ import { esc } from "../lib/html";
 /** A function for each {{directive}}, because some captions change with the language. */
 export type Snippets = Record<string, (lang: Lang) => string>;
 
+const button = (lang: Lang, label: string) =>
+  `<button type="button" class="copy" hidden aria-label="${esc(label)}">${UI[lang].copy}</button>`;
 const box = (lang: Lang, text: string, label: string) =>
-  `<button type="button" class="copy" hidden aria-label="${esc(label)}">${UI[lang].copy}</button><pre tabindex="0"><code>${esc(text)}</code></pre>`;
+  `${button(lang, label)}<pre tabindex="0"><code>${esc(text)}</code></pre>`;
 
 export const codeBlock = (lang: Lang, text: string) => `<div class="code">${box(lang, text, UI[lang].copyCode)}</div>`;
 
@@ -19,6 +21,21 @@ export const inFile = (lang: Lang, where: string, text: string) =>
 /** The same for text with long lines, which break instead of scrolling. */
 export const prose = (lang: Lang, where: string, text: string) =>
   inFile(lang, where, text).replace('class="code named"', 'class="code named wrap"');
+
+/** Code of a product page. `lit` are the parts that the page talks about; an answer or a log has nothing to copy. */
+export const shown = (
+  lang: Lang,
+  where: string,
+  text: string,
+  { lit = [], copy = false }: { lit?: string[]; copy?: boolean } = {},
+) => {
+  let code = esc(text);
+  for (const part of lit) {
+    if (!code.includes(esc(part))) throw new Error(`${where} has no ${part}`);
+    code = code.replace(esc(part), (found) => `<mark>${found}</mark>`);
+  }
+  return `<div class="code named wrap"><p class="path mono">${esc(where)}</p>${copy ? button(lang, UI[lang].copyFile(where)) : ""}<pre tabindex="0"><code>${code}</code></pre></div>`;
+};
 
 /** Several files, one at a time. Without JavaScript they are all there, one after the other. */
 export const files = (lang: Lang, list: { path: string; text: string }[]) => {

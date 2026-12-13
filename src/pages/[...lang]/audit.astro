@@ -1,0 +1,199 @@
+---
+import Connector from "../../components/Connector.astro";
+import Grid from "../../components/Grid.astro";
+import Log from "../../components/Log.astro";
+import { shown } from "../../docs/code";
+import { only } from "../../docs/declined";
+import { call, found } from "../../docs/orders";
+import { docPath } from "../../docs/products";
+import { LANGS, type Lang, url } from "../../i18n";
+import { file, tall } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (slug: string) => url(lang, docPath("audit", slug));
+
+const line = found("cancel", { "tenavu.audit.action": "cancel" });
+const order = String(line["tenavu.audit.resource.id"]);
+const client = only(line, "tenavu.audit.client.id");
+// Without the connector: every line but the warnings of the HTTP connector.
+const all = call("cancel").plain.lines;
+const lines = all.filter(({ level }) => level !== "WARN");
+if (lines.some(({ message }) => message.includes(String(client["tenavu.audit.client.id"]))))
+  throw new Error("The page says that no line of Mule has the client");
+/** The message of a block that Mule writes for an error. */
+const inBlock = (message: string) => {
+  const found = message.match(/Message\s+: (.*)/);
+  if (!found) throw new Error(`No error block in ${message}`);
+  return found[1]!;
+};
+
+const FLOW = "orders-prc-api/src/main/mule/orders.xml";
+const audit = file(`tenavu-tests:layers/${FLOW}`).match(/<tenavu-audit:audit [^>]*action="cancel"[^>]*outcome="failure"[\s\S]*?\/>/);
+if (!audit) throw new Error(`${FLOW} has no audit of a refused cancellation`);
+
+const recorded = (name: "success" | "cancel" | "unauthorised", outcome: string) => {
+  const event = found(name, { "tenavu.outcome": outcome, "tenavu.audit.resource.type": name === "cancel" ? "order" : "payment" });
+  return [event["tenavu.audit.action"], "·", event["tenavu.audit.resource.type"], event["tenavu.audit.resource.id"]].join(" ");
+};
+
+const en = {
+  title: "Who tried to cancel this order? Did it work?",
+  lead: "tenavu-audit writes one line with who asked, what they asked for, on which record, and how it ended.",
+  description: "Who tried to cancel an order and how it ended, with and without tenavu-audit.",
+  refused: "A refused cancellation",
+  refusedLead: `Order ${order} had already left the warehouse. Both logs are of the same case, recorded on CloudHub 2.0.`,
+  muleOnly: "With Mule only",
+  block: "Mule's error block",
+  count: `${lines.length} of the ${all.length} lines. The others are warnings from the HTTP connector.`,
+  withAudit: "With tenavu-audit",
+  line: "The audit line, shortened",
+  note: "With Mule only, you learn about the order and the refusal. Who asked is on no line, because the steps use Mule's Logger with fixed messages.",
+  step: "You write one step",
+  stepLead: "It goes at the point of the flow where the action ends.",
+  stepClient:
+    "Keep the <code>client_id</code> in a variable at the start of the flow: here it is <code>vars.clientId</code>. After an HTTP call, the attributes may belong to another response.",
+  stepSafe: "The step never breaks the flow. When a line cannot be written, the log has a warning that says why.",
+  code: `The code is from the <a href="https://github.com/tenavu/tenavu-tests/tree/main/layers">three test APIs</a>.`,
+  outcome: "The outcome is always one of three",
+  outcomeLead: "To know who tried and could not, too, record all three.",
+  how: "See how",
+  head: ["Outcome", "When to use it", "Recorded on CloudHub"],
+  success: "The action was done.",
+  failure: "The action could not be done.",
+  denied: "Somebody refused the request.",
+  who: "Where the “who” comes from",
+  whoText:
+    "From the <code>client_id</code> header of the call. The connector does not check that it is true. The one that checks is the Client ID Enforcement policy, in API Manager.",
+  policy: "Client ID Enforcement, at MuleSoft",
+  user: "You can also give the user. It comes out hidden, unless you allow it.",
+  not: "What it does not do",
+  notText:
+    "It does not store the lines or guarantee their delivery. They go to the application's log, and CloudHub keeps 100 MB or 30 days of it, whichever comes first.",
+  keep: "Keep the lines for longer",
+};
+const pt: typeof en = {
+  title: "Quem tentou cancelar este pedido? Deu certo?",
+  lead: "O tenavu-audit escreve uma linha com quem pediu, o que pediu, em qual registro e como terminou.",
+  description: "Quem tentou cancelar um pedido e como terminou, com e sem o tenavu-audit.",
+  refused: "Um cancelamento recusado",
+  refusedLead: `O pedido ${order} já tinha saído do estoque. Os dois logs são do mesmo caso, gravado no CloudHub 2.0.`,
+  muleOnly: "Só com o Mule",
+  block: "Bloco de erro do Mule",
+  count: `${lines.length} das ${all.length} linhas. As outras são avisos do conector HTTP.`,
+  withAudit: "Com o tenavu-audit",
+  line: "A linha da auditoria, encurtada",
+  note: "Só com o Mule, você descobre o pedido e a recusa. Quem pediu não está em nenhuma linha, porque os passos usam o Logger do Mule com mensagens fixas.",
+  step: "Você escreve um passo",
+  stepLead: "Ele fica no ponto do flow em que a ação termina.",
+  stepClient:
+    "Guarde o <code>client_id</code> em uma variável no começo do flow: aqui, é a <code>vars.clientId</code>. Depois de uma chamada HTTP, os atributos podem ser de outra resposta.",
+  stepSafe: "O passo nunca derruba o flow. Quando uma linha não pode ser escrita, o log tem um aviso com o motivo.",
+  code: `O código é das <a href="https://github.com/tenavu/tenavu-tests/tree/main/layers">três APIs de teste</a>.`,
+  outcome: "O resultado é sempre um de três",
+  outcomeLead: "Para saber também quem tentou e não conseguiu, registre os três.",
+  how: "Ver como",
+  head: ["Resultado", "Quando usar", "Gravado no CloudHub"],
+  success: "A ação foi feita.",
+  failure: "Não foi possível fazer a ação.",
+  denied: "Alguém recusou o pedido.",
+  who: "De onde vem o “quem”",
+  whoText:
+    "Do cabeçalho <code>client_id</code> da chamada. O conector não confere se ele é verdadeiro. Quem confere é a política Client ID Enforcement, no API Manager.",
+  policy: "Client ID Enforcement, na MuleSoft",
+  user: "Você também pode informar o usuário. Ele sai escondido, a não ser que você libere.",
+  not: "O que ele não faz",
+  notText:
+    "Ele não guarda as linhas nem garante a entrega. Elas vão para o log da aplicação, e o CloudHub guarda 100 MB ou 30 dias dele, o que vier primeiro.",
+  keep: "Guardar as linhas por mais tempo",
+};
+const t = { en, pt }[lang];
+const rows = lines.map(({ app, level, message }) => {
+  const bad = level === "ERROR";
+  return { app, bad, text: bad ? t.block : message, more: bad ? inBlock(message) : undefined };
+});
+---
+
+<Connector lang={lang} product="audit" install="install" text={t}>
+  <section class="in band first">
+    <h2>{t.refused}</h2>
+    <p class="lead">{t.refusedLead}</p>
+    <div class="split even">
+      <div>
+        <h3>{t.muleOnly}</h3>
+        <Log rows={rows} />
+        <p class="soft">{t.count}</p>
+      </div>
+      <div>
+        <h3>{t.withAudit}</h3>
+        <Fragment
+          set:html={shown(
+            lang,
+            t.line,
+            JSON.stringify(
+              only(
+                line,
+                "tenavu.audit.client.id",
+                "tenavu.audit.action",
+                "tenavu.audit.resource.type",
+                "tenavu.audit.resource.id",
+                "tenavu.outcome",
+                "tenavu.correlation_id",
+              ),
+              null,
+              2,
+            ),
+            { lit: [`"tenavu.audit.client.id": "${client["tenavu.audit.client.id"]}"`] },
+          )}
+        />
+      </div>
+    </div>
+    <p class="note">{t.note}</p>
+  </section>
+  <section class="rule">
+    <div class="in band split">
+      <div>
+        <h2>{t.step}</h2>
+        <p class="lead">{t.stepLead}</p>
+        <p set:html={t.stepClient} />
+        <p>{t.stepSafe}</p>
+        <p set:html={t.code} />
+      </div>
+      <Fragment
+        set:html={shown(lang, FLOW, tall(audit[0]), { lit: ['action="cancel"', 'outcome="failure"', "vars.clientId"] })}
+      />
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.outcome}</h2>
+      <p class="lead">{t.outcomeLead} <a class="go" href={docs("three-outcomes")}>{t.how}</a></p>
+      <Grid
+        mono
+        head={t.head}
+        rows={[
+          ["success", t.success, recorded("success", "success")],
+          ["failure", t.failure, recorded("cancel", "failure")],
+          ["denied", t.denied, recorded("unauthorised", "denied")],
+        ]}
+      />
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band split even">
+      <div>
+        <h2>{t.who}</h2>
+        <p set:html={t.whoText} />
+        <p>
+          <a class="go" href="https://docs.mulesoft.com/gateway/latest/policies-included-client-id-enforcement">{t.policy}</a>
+        </p>
+        <p>{t.user}</p>
+      </div>
+      <div>
+        <h2>{t.not}</h2>
+        <p>{t.notText}</p>
+        <p><a class="go" href={docs("keep-the-lines")}>{t.keep}</a></p>
+      </div>
+    </div>
+  </section>
+</Connector>

@@ -2,7 +2,7 @@
 
 The website and the documentation of [tenavu](https://github.com/tenavu), the open-source connectors for Mule 4. It will be at `tenavu.com`, in English at the root and in Portuguese under `/pt/`.
 
-Today it has the docs of the three connectors (tenavu-errors, tenavu-logger and tenavu-audit) and of the skills for Claude Code. The pages of the products come next. Nothing is deployed yet.
+Today it has the docs of the three connectors (tenavu-errors, tenavu-logger and tenavu-audit) and of the skills for Claude Code. It also has a page for each connector. The pages of the skills and the tools, and the home, come next. Nothing is deployed yet.
 
 ## Run it
 
@@ -29,6 +29,8 @@ Each page of the docs is a Markdown file in both languages, with the same name:
 `npm test` fails when one of them is missing, or when their headings, code, tables or links are not the same. It cannot tell if the translation is right: read it.
 
 To add a page, write the two files and put the page in the menu, in [`src/docs/products.ts`](src/docs/products.ts).
+
+The page of a connector is in `src/pages/[...lang]/`, with its text in both languages in the same file. `npm run check` fails when a text is missing in one of them.
 
 ## The code in the pages
 

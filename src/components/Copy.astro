@@ -1,0 +1,36 @@
+---
+import { type Lang, UI } from "../i18n";
+
+/** Makes the copy buttons of the page work, and tells a screen reader what they did. */
+interface Props {
+  lang: Lang;
+}
+const ui = UI[Astro.props.lang];
+---
+
+<p class="unseen" role="status" data-copied={ui.copied} data-selected={ui.selected}></p>
+
+<script>
+  // The button shows only when JavaScript runs. Without the clipboard, it selects the code.
+  const status = document.querySelector<HTMLElement>("[role=status]")!;
+  const words = status.dataset;
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
+    const label = button.textContent;
+    const code = button.parentElement!.querySelector("code")!;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        button.textContent = words.copied!;
+      } catch {
+        getSelection()?.selectAllChildren(code);
+        button.textContent = words.selected!;
+      }
+      status.textContent = button.textContent;
+      setTimeout(() => {
+        button.textContent = label;
+        status.textContent = "";
+      }, 1600);
+    });
+  }
+</script>

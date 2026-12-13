@@ -1,0 +1,27 @@
+---
+import { LAYERS, type Row } from "../docs/orders";
+
+interface Props {
+  rows: Row[];
+}
+const { rows } = Astro.props;
+---
+
+<ol class="log">
+  {
+    rows.map(({ app, text, more, bad }) => (
+      <li class:list={{ bad }}>
+        <span>{LAYERS[app]}</span>
+        <span>
+          <strong>{text}</strong>
+          {more && (
+            <>
+              <br />
+              <span class="mono">{more}</span>
+            </>
+          )}
+        </span>
+      </li>
+    ))
+  }
+</ol>

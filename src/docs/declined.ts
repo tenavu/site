@@ -1,6 +1,6 @@
 import events from "../../recordings/declined.json";
 
-type Event = Record<string, unknown>;
+export type Event = Record<string, unknown>;
 
 /** An event of the recorded run: by its message and, when more than one has it, its trace point. */
 export const declined = (body: string, point?: string): Event => {
