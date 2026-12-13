@@ -1,0 +1,128 @@
+---
+import { LANGS, type Lang, url } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+
+const GITHUB = "https://github.com/tenavu";
+/** The site of the author has the same addresses as this one: English at the root, Portuguese under /pt/. */
+const author = (path: string) => `https://brunosouzas.com${url(lang, path)}`;
+
+const en = {
+  title: "About tenavu",
+  name: "About",
+  description: "What tenavu is, who makes it, how it is maintained, and where to read more about MuleSoft.",
+  lead: "Open-source connectors and tools for people who build and support Mule 4 applications.",
+  what: "What it is",
+  whatText: [
+    "Three connectors: the answer that the client gets when something fails, the log of what happened, and the record of who did what. They use the same field names, so one search works in the log of any of them.",
+    "There are also skills for Claude Code and a tool to encrypt properties on your machine.",
+  ],
+  connectors: "See the connectors",
+  word: "The name",
+  wordText: "It is an invented word, from tenacious and avenue: to keep going along the way.",
+  who: "Who makes it",
+  whoText: "Bruno Souza, an integration architect who works with MuleSoft, APIs and CI/CD.",
+  whoLink: "Read more about Bruno",
+  read: "Articles about MuleSoft",
+  readLead: "They are on Bruno's own site, in English and Portuguese. Three to start with:",
+  articles: [
+    { path: "/blog/circuit-breaker-in-mulesoft/", name: "Circuit Breaker in MuleSoft", text: "When a retry makes things worse, and what changes with more than one replica on CloudHub 2.0." },
+    { path: "/blog/series/mulesoft-delivery-azure-devops/", name: "Delivering MuleSoft applications with Azure DevOps", text: "A series, from the branches to the deploy on CloudHub 2.0." },
+    { path: "/wiki/eip-catalog-in-mulesoft/", name: "Integration patterns in Mule", text: "A guide to the Enterprise Integration Patterns (EIP), with the Mule component that does each one." },
+  ],
+  all: "All the articles about MuleSoft",
+  kept: "How it is maintained",
+  keptText: [
+    "By one person, in their own time. There is no commercial support and no promised time to answer.",
+    "The code is open. The connectors and the tools are under the Apache-2.0 licence, and the skills are under MIT. Your company can keep a copy of its own and change it, under the terms of the licence.",
+  ],
+  support: "Where to ask for help",
+  change: "Change a connector",
+};
+const pt: typeof en = {
+  title: "Sobre o tenavu",
+  name: "Sobre",
+  description: "O que é o tenavu, quem faz, como ele é mantido e onde ler mais sobre MuleSoft.",
+  lead: "Conectores e ferramentas de código aberto para quem cria e mantém aplicações Mule 4.",
+  what: "O que é",
+  whatText: [
+    "Três conectores: a resposta que o cliente recebe quando algo falha, o log do que aconteceu e o registro de quem fez o quê. Eles usam os mesmos nomes de campo, então a mesma busca funciona no log de qualquer um deles.",
+    "Há também skills para o Claude Code e uma ferramenta para criptografar propriedades na sua máquina.",
+  ],
+  connectors: "Ver os conectores",
+  word: "O nome",
+  wordText: "É uma palavra inventada, a partir de duas palavras em inglês, tenacious (persistente) e avenue (avenida): persistir no caminho.",
+  who: "Quem faz",
+  whoText: "Bruno Souza, arquiteto de integração, que trabalha com MuleSoft, APIs e CI/CD.",
+  whoLink: "Ler mais sobre o Bruno",
+  read: "Artigos sobre MuleSoft",
+  readLead: "Eles ficam no site do próprio Bruno, em português e inglês. Três para começar:",
+  articles: [
+    { path: "/blog/circuit-breaker-in-mulesoft/", name: "Circuit breaker em MuleSoft", text: "Quando tentar de novo piora as coisas, e o que muda com mais de uma réplica no CloudHub 2.0." },
+    { path: "/blog/series/mulesoft-delivery-azure-devops/", name: "Entrega de aplicações MuleSoft com Azure DevOps", text: "Uma série, das branches até o deploy no CloudHub 2.0." },
+    { path: "/wiki/eip-catalog-in-mulesoft/", name: "Padrões de integração no Mule", text: "Um guia dos Enterprise Integration Patterns (EIP), com o componente do Mule que faz cada um." },
+  ],
+  all: "Todos os artigos sobre MuleSoft",
+  kept: "Como é mantido",
+  keptText: [
+    "Por uma pessoa, no tempo livre dela. Não há suporte comercial nem prazo prometido para responder.",
+    "O código é aberto. A licença dos conectores e das ferramentas é a Apache-2.0, e a das skills é a MIT. A sua empresa pode manter uma cópia própria e mudar o código, nos termos da licença.",
+  ],
+  support: "Onde pedir ajuda (em inglês)",
+  change: "Mudar um conector",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/about/" title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="in hero small">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <div class="split even">
+        <div>
+          <h2>{t.what}</h2>
+          {t.whatText.map((text) => <p>{text}</p>)}
+          <p><a class="go" href={url(lang, "/#connectors")}>{t.connectors}</a></p>
+        </div>
+        <div>
+          <h2>{t.who}</h2>
+          <p>{t.whoText}</p>
+          <p><a class="go" href={author("/about/")}>{t.whoLink}</a></p>
+          <h3 class="after">{t.word}</h3>
+          <p>{t.wordText}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.read}</h2>
+      <p class="lead">{t.readLead}</p>
+      <ul class="plain-list">
+        {
+          t.articles.map(({ path, name, text }) => (
+            <li>
+              <a href={author(path)}><strong>{name}</strong></a>
+              <br />
+              {text}
+            </li>
+          ))
+        }
+      </ul>
+      <p><a class="go" href={author("/tags/mulesoft/")}>{t.all}</a></p>
+    </div>
+  </section>
+  <section class="rule">
+    <div class="in band">
+      <h2>{t.kept}</h2>
+      {t.keptText.map((text) => <p>{text}</p>)}
+      <p><a class="go" href={`${GITHUB}/.github/blob/main/SUPPORT.md`}>{t.support}</a></p>
+      <p><a class="go" href={url(lang, "/docs/contribute/")}>{t.change}</a></p>
+    </div>
+  </section>
+</Page>
