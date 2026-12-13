@@ -64,7 +64,7 @@ Os eventos também podem ir para a ferramenta de log da sua empresa: [Levar os e
 - Um `POST` sem corpo e sem `Content-Length` recebe 411 do próprio CloudHub, antes de chegar à sua aplicação. Essa resposta não é do tenavu-errors.
 - Siga uma chamada pelo `correlationId`. Ele existe em qualquer plano. Os traces são [outro recurso da MuleSoft](../logger/send-the-events.md#e-os-traces).
 - O `origin` de uma resposta e o `service.name` de um evento são o nome da aplicação no CloudHub.
-- Com 0.1 vCore, espere uns 7 segundos depois de enviar `"simulate": "timeout"`. O processador simulado segura a réplica enquanto espera, então a próxima chamada também pode receber 504.
+- Com 0.1 vCore, espere um pouco depois de enviar `"simulate": "timeout"`. O processador simulado leva 5 segundos para responder e segura a réplica enquanto isso, então a próxima chamada também pode receber 504.
 - No nosso teste, cada API chamou a seguinte pelo endereço público, com `HTTPS` e a porta 443. Em um private space a aplicação também tem um [endpoint interno](https://docs.mulesoft.com/cloudhub-2/ch2-config-endpoints-paths), que não testamos.
 
 ## O que foi testado lá

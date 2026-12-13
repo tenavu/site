@@ -9,7 +9,7 @@ export const file = (path: string) => {
   return text.trimEnd();
 };
 
-/** Whether every element that the code opens is also closed in it. */
+/** Whether the code starts with an element or a comment, and closes every element that it opens. */
 const isWhole = (code: string) => {
   const open: string[] = [];
   const rest = code
@@ -19,7 +19,7 @@ const isWhole = (code: string) => {
       if (!closes && !alone) open.push(tag);
       return "";
     });
-  return open.length === 0 && !/<[\w/]/.test(rest);
+  return /^\s*</.test(code) && open.length === 0 && !/<[\w/]/.test(rest);
 };
 
 /** The lines from the one with `from` to the first one with `to`, without the indentation they share. */
@@ -32,7 +32,7 @@ export const cut = (path: string, from: string, to = from) => {
   const edge = Math.min(...part.filter((line) => line.trim()).map((line) => line.search(/\S/)));
   const code = part.map((line) => line.slice(edge)).join("\n");
   if (path.endsWith(".xml") && !isWhole(code))
-    throw new Error(`${path}: the code from ${from} stops inside an element`);
+    throw new Error(`${path}: the code from ${from} starts or stops inside an element`);
   return code;
 };
 
@@ -43,6 +43,10 @@ export const block = (path: string, from: string) => {
   const [, edge, tag] = lines[start]?.match(/^( *)<([\w:-]+)/) ?? [];
   const end = lines.findIndex((line, i) => i > start && line === `${edge}</${tag}>`);
   if (tag === undefined || end < 0) throw new Error(`${path} has no element with ${from}`);
+  const inside = lines.slice(start + 1, end);
+  // An element that closes itself has no closing tag: the one found is of another element.
+  if (inside.some((line) => line.startsWith(`${edge}<`)))
+    throw new Error(`${path}: ${from} has no closing tag of its own`);
   return lines
     .slice(start, end + 1)
     .map((line) => line.slice(edge!.length))
@@ -55,7 +59,7 @@ export const entry = (path: string, key: string) => {
   const start = lines.findIndex((line) => line.trim() === `${key}:`);
   if (start < 0) throw new Error(`${path} has no ${key}`);
   const edge = lines[start]!.search(/\S/);
-  const next = lines.findIndex((line, i) => i > start && line.search(/\S/) <= edge);
+  const next = lines.findIndex((line, i) => i > start && /^\s*[^\s#]/.test(line) && line.search(/\S/) <= edge);
   return lines
     .slice(start, next < 0 ? undefined : next)
     .map((line) => line.slice(edge))

@@ -13,3 +13,4 @@ Also seen, with no file of its own:
 
 - In the run of the example, the log of the application had 230 lines and no card number. A `POST` with no body and no `Content-Length` got a 411.
 - Without the `<http:error-response>` of the connector in its listener, an application with tenavu-errors answered 500, as plain text, with Mule's own message: `HTTP GET on resource 'http://<an internal host>/payments/3' failed: internal server error (500).` Mule Community Edition 4.9.0 in Docker, 2026-12-12.
+- The three answers of "Pass up another API's error", with the id `run-trust`, came from the three APIs of tenavu-tests on Mule Community Edition 4.9.0 in Docker, 2026-12-13. They pass the problem up as they are; for the answer without the property, a second copy of `orders-exp-api` ran with another address in `tenavu.errors.trusted_type_bases`.

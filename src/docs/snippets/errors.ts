@@ -31,7 +31,10 @@ const mapping = swap(
   /(<error-mapping [^>]*\/>)[\s\S]*(?=\n<\/http:request>)/,
   "$1\n  <!-- ... -->",
 );
-const row = `tenavu_errors: 1\nrows:\n${entry(TABLE, "PAYMENT:OVER_LIMIT").replace(/^/gm, "  ")}`;
+const overLimit = entry(TABLE, "PAYMENT:OVER_LIMIT");
+for (const field of ["status", "slug", "title", "detail", "code"])
+  if (!overLimit.includes(`\n  ${field}: `)) throw new Error(`${TABLE}: PAYMENT:OVER_LIMIT has no ${field}`);
+const row = `tenavu_errors: 1\nrows:\n${overLimit.trimEnd().replace(/^/gm, "  ")}`;
 /** The test of the declined card, with only what is about the answer. */
 const test = [
   / *<flow-ref name="read-lines"\/>\n/,
