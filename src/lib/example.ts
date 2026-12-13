@@ -87,6 +87,12 @@ export const element = (path: string, tag: string, text: string) => {
     .join("\n");
 };
 
+/** The same code, when it still has what the page says about it. */
+export const having = (code: string, ...parts: string[]) => {
+  for (const part of parts) if (!code.includes(part)) throw new Error(`The example has no ${part} in:\n${code}`);
+  return code;
+};
+
 /** `replace` that fails when the example changed and there is nothing to replace. */
 export const swap = (code: string, pattern: RegExp, by: string) => {
   if (code.search(pattern) < 0) throw new Error(`Nothing in the example matches ${pattern}`);

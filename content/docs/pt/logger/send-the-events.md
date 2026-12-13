@@ -14,14 +14,14 @@ Todo evento é mascarado antes de sair do conector, então cada um destes caminh
 
 | Você quer | Use | O seu plano | Na sua aplicação |
 |---|---|---|---|
-| uma busca para todas as aplicações, dentro da Anypoint | [Anypoint Monitoring](#no-anypoint-monitoring) | Por uso ou Titanium | Nada |
+| uma busca para todas as aplicações, dentro da Anypoint | [Anypoint Monitoring](#no-anypoint-monitoring) | Advanced ou Titanium | Nada |
 | os eventos no Splunk ou em outra ferramenta de log | [Um appender do Log4j](#na-sua-ferramenta-de-log) | Qualquer um | Um `log4j2.xml` e a biblioteca da ferramenta |
 | os eventos em um collector OpenTelemetry | [Direct Telemetry Stream](#em-um-collector-opentelemetry) | Advanced ou Titanium | Nada, com Mule 4.11 ou mais novo |
 | só alguns eventos, em uma fila, um arquivo ou uma API | [O seu flow](#a-partir-do-seu-flow) | Qualquer um | Uma operação |
 
 ## No Anypoint Monitoring
 
-A [busca de logs do Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs) lê os logs de todas as suas aplicações. Procure o correlation ID e você recebe os eventos das três APIs juntos. [O que cada plano da MuleSoft inclui](https://docs.mulesoft.com/monitoring/).
+A [busca de logs do Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs) lê os logs de todas as suas aplicações. Assim, um só correlation ID pode achar os eventos de todas as aplicações por onde a chamada passou. [O que cada plano da MuleSoft inclui](https://docs.mulesoft.com/monitoring/).
 
 Ainda não testamos os eventos lá.
 
@@ -46,7 +46,7 @@ Não coloque `additivity="false"` em `tenavu.logger`. No nosso teste, isso tirou
 
 {{otel}}
 
-Você vê os eventos na ferramenta que fica atrás do seu collector. Eles continuam também no Runtime Manager.
+Você vê os eventos na ferramenta que fica atrás do seu collector. Eles continuam também no Runtime Manager. O Mule só exporta de `INFO` para cima, a não ser que você mude `mule.openTelemetry.logging.exporter.level`: as linhas de [uma sessão de debug](debug-one-request.md) não vão para lá.
 
 O collector recebe cada evento como texto. Esta parte da configuração dele transforma a linha em campos:
 

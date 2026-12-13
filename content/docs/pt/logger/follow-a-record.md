@@ -16,13 +16,11 @@ Use o número de um registro, nunca um dado pessoal. Se a chave parece um númer
 
 A chave não viaja sozinha. Adicione um cabeçalho à chamada:
 
-```xml
-<http:headers>#[TenavuLogger::businessHeaders(vars.request.orderId)]</http:headers>
-```
+{{headers}}
 
-Esta linha está na chamada do [exemplo](outbound-calls.md). Se a outra aplicação tem o conector, os eventos dela têm a mesma chave, e você não escreve nada lá.
+Esta linha está na chamada do [exemplo](outbound-calls.md). Se a outra aplicação tem o conector, ela pega a chave quando registra o começo da chamada: com um passo `server.start`, ou com os [eventos automáticos](automatic-events.md). Dali em diante, os eventos dela têm a mesma chave.
 
-Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem.
+Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem. A outra aplicação pega a chave no `consumer.start`, ou com os eventos automáticos.
 
 ## Quem pode enviar uma chave
 

@@ -9,7 +9,7 @@ Defina o ambiente no arquivo de propriedades que a aplicação carrega lá, ou [
 ## Ache uma chamada
 
 1. Abra os logs da aplicação no Runtime Manager: [Viewing Log Data for Deployed Apps](https://docs.mulesoft.com/cloudhub-2/ch2-view-logs).
-2. Procure o `correlationId`. Ele está na resposta que o cliente recebeu, e o Mule também aceita o que o cliente envia em `X-Correlation-ID`.
+2. Procure o correlation ID. Com o [tenavu-errors](../errors/index.md), toda resposta de erro tem o ID, em `correlationId`. O Mule também aceita o que o cliente envia em `X-Correlation-ID`.
 
 Este é um pagamento recusado lá, encurtado:
 
@@ -19,10 +19,12 @@ Este é um pagamento recusado lá, encurtado:
 |---|---|
 | uma chamada | o `tenavu.correlation_id` dela |
 | tudo sobre um pedido | a [chave de negócio](follow-a-record.md) dele |
-| as falhas | `"tenavu.trace_point":"error"` |
-| um tipo de falha | o tipo, como `HTTP:TIMEOUT` |
+| as falhas | a mensagem do seu evento de erro, como `"Error handled"` no exemplo |
+| um tipo de falha | o tipo, como `"HTTP:TIMEOUT"` |
 
-Cada aplicação tem o seu log. O CloudHub guarda 100 MB ou 30 dias, o que vier primeiro. Para buscar em várias ao mesmo tempo, use a [busca de logs do Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs), que precisa do plano por uso ou do Titanium, ou [leve os eventos a uma ferramenta sua](send-the-events.md).
+Mantenha as aspas: na [busca do Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-log-search-syntax), os dois-pontos têm um significado próprio.
+
+Cada aplicação tem o seu log. O CloudHub guarda 100 MB ou 30 dias, o que vier primeiro. Para buscar em várias ao mesmo tempo, use a [busca de logs do Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs), que precisa do plano Advanced ou do Titanium, ou [leve os eventos a uma ferramenta sua](send-the-events.md).
 
 ## Mude o nível de um tipo de evento
 
@@ -55,3 +57,4 @@ O log está vazio? Confira se a aplicação ainda envia os logs para a Anypoint 
 
 - **Mule 4.9.17, 4.9.24 e 4.13.2**, todos com Java 17: o exemplo e os eventos dele, lidos no log da aplicação.
 - **O nível de um logger**, mudado no Runtime Manager, com 4.9.24 e duas réplicas.
+- **Não testado:** as buscas desta página na tela do Runtime Manager. Lemos o log pela API dele.

@@ -37,6 +37,7 @@ The connector remembers up to 10,000 requests at a time, for their time and thei
 - A commercial log tool at the end of [the path](send-the-events.md#what-was-tested).
 - Anypoint MQ, Kafka, AMQP, IBM MQ and batch with a business key.
 - The automatic events of calls to Anypoint MQ and SFTP.
+- A debug session outside Mule 4.9.0 and, on CloudHub, 4.9.24.
 - An application inside a Mule domain.
 - A run in Anypoint Studio or in Anypoint Code Builder: none is recorded.
 - Versions of Mule other than 4.9.0, 4.9.17, 4.9.24, 4.10.5, 4.11, 4.12.6 and 4.13.2.

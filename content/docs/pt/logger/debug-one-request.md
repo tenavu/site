@@ -4,7 +4,7 @@
 
 ## Ligue
 
-Adicione estas propriedades à aplicação, no Runtime Manager. A MuleSoft mostra como: [Changing App Behavior with Properties](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
+Adicione estas propriedades à aplicação, no Runtime Manager. Elas não estão no exemplo. A MuleSoft mostra como: [Changing App Behavior with Properties](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
 
 ```properties
 tenavu.debug.business_keys=O-1042

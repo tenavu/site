@@ -21,7 +21,7 @@ Estas duas não estão no exemplo:
 
 ```yaml
 tenavu:
-  # Flows que não devem escrever nada, como um health check.
+  # Flows sem começo e fim automáticos, como um health check. As chamadas deles ainda são escritas.
   trace.flows.exclude: "health-flow,ping-flow"
   # Só estes conectores.
   trace.calls.connectors: "http,db"
@@ -34,5 +34,5 @@ Quando a aplicação começa, o log tem uma linha que inicia com `tenavu-logger:
 ## O que eles não têm
 
 - Nenhum `trace_id`. Só os eventos que você escreve têm.
-- Nenhum payload e nenhum cabeçalho, em nenhum nível.
+- Nenhum payload e nenhum cabeçalho, a não ser em [uma sessão de debug](debug-one-request.md).
 - Um flow que outro flow chama com `flow-ref` não escreve nada próprio.

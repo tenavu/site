@@ -1,5 +1,5 @@
 import { type Lang, UI } from "../../i18n";
-import { block, cut, file, plain, swap, tall, uncommented } from "../../lib/example";
+import { block, cut, file, having, plain, tall, uncommented } from "../../lib/example";
 import { esc } from "../../lib/html";
 import collector from "../../../recordings/logger-collector.yaml?raw";
 import otel from "../../../recordings/logger-otel.properties?raw";
@@ -19,7 +19,24 @@ const COMPANY = "src/main/resources/tenavu/policies/acme-baseline.yaml";
 
 const config = cut(GLOBAL, "<tenavu-logger:config", "/>");
 /** The smallest configuration: the one of the example, with only the field that is required. */
-const smallest = swap(config, /\s+serviceVersion="[^>]*(?=\/>)/, "");
+const smallest = `<tenavu-logger:config ${["name", "environmentName"]
+  .map((field) => {
+    const found = config.match(new RegExp(`\\s${field}="[^"]*"`));
+    if (!found) throw new Error(`${GLOBAL}: the configuration of the logger has no ${field}`);
+    return found[0].trim();
+  })
+  .join(" ")}/>`;
+
+// Each text given to `having` is what a page says about the code.
+const logCall = uncommented(
+  plain(block(PAYMENTS, '<tenavu-logger:log-request eventName="payments.card_authorisation"')),
+);
+having(logCall.slice(0, logCall.indexOf("<http:request")), 'peer="', 'target="');
+const automatic = having(
+  cut(PROPERTIES, "trace.flows.enabled:", "trace.peers."),
+  'trace.flows.enabled: "true"',
+  'trace.calls.enabled: "true"',
+);
 
 const start = declined("Payment received");
 const call = declined("Card authorisation", "client.end");
@@ -62,7 +79,17 @@ export const LOGGER: Snippets = {
   "config-small": (l) => inFile(l, short(l, GLOBAL), tall(smallest)),
   config: (l) => inFile(l, GLOBAL, tall(config)),
   "env-local": (l) => inFile(l, LOCAL, cut(LOCAL, "tenavu:", "environment.name")),
-  start: (l) => inFile(l, API, tall(cut(API, 'message="Payment received"', "/>"))),
+  start: (l) =>
+    inFile(
+      l,
+      API,
+      having(
+        tall(cut(API, 'message="Payment received"', "/>")),
+        'tracePoint="server.start"',
+        'businessKey="',
+        'content="',
+      ),
+    ),
   "event-start": (l) =>
     seen(
       l,
@@ -141,25 +168,36 @@ export const LOGGER: Snippets = {
       l === "pt" ? "a configuração do seu collector" : "the configuration of your collector",
       collector.trimEnd(),
     ),
-  "log-json": (l) => inFile(l, SETTLEMENTS, tall(cut(SETTLEMENTS, "<tenavu-logger:log-json", "/>"))),
-  "log-use": (l) => inFile(l, SETTLEMENTS, tall(block(SETTLEMENTS, '<file:write config-ref="reconciliations"'))),
-  "log-call": (l) =>
+  "log-json": (l) =>
+    inFile(l, SETTLEMENTS, having(tall(cut(SETTLEMENTS, "<tenavu-logger:log-json", "/>")), 'target="settledEvent"')),
+  "log-use": (l) =>
     inFile(
       l,
-      PAYMENTS,
-      uncommented(plain(block(PAYMENTS, '<tenavu-logger:log-request eventName="payments.card_authorisation"'))),
+      SETTLEMENTS,
+      having(tall(block(SETTLEMENTS, '<file:write config-ref="reconciliations"')), "vars.settledEvent"),
     ),
-  trace: (l) =>
-    inFile(
-      l,
-      short(l, PROPERTIES),
-      `tenavu:\n${cut(PROPERTIES, "trace.flows.enabled:", "trace.peers.").replace(/^/gm, "  ")}`,
-    ),
+  "log-call": (l) => inFile(l, PAYMENTS, logCall),
+  headers: (l) =>
+    inFile(l, short(l, PAYMENTS), having(cut(PAYMENTS, "TenavuLogger::businessHeaders"), "<http:headers>")),
+  trace: (l) => inFile(l, short(l, PROPERTIES), `tenavu:\n${automatic.replace(/^/gm, "  ")}`),
   policy: (l) => inFile(l, POLICY, file(POLICY)),
   acme: (l) => inFile(l, COMPANY, file(COMPANY)),
-  levels: (l) => inFile(l, LOG4J, cut(LOG4J, '<AsyncLogger name="tenavu.logger"', '<AsyncLogger name="tenavu.audit"')),
+  levels: (l) =>
+    inFile(
+      l,
+      LOG4J,
+      having(
+        cut(LOG4J, '<AsyncLogger name="tenavu.logger"', '<AsyncLogger name="tenavu.audit"'),
+        'name="tenavu.logger.debug" level="DEBUG"',
+      ),
+    ),
   masked: (l) =>
     inFile(l, short(l, l === "pt" ? "o que o cliente enviou" : "what the client sent"), JSON.stringify(sent, null, 2)) +
     seen(l, { ...only(start, "tenavu.masked_fields"), "tenavu.content": { orderId, card } }),
-  attributes: (l) => inFile(l, PAYMENTS, tall(cut(PAYMENTS, 'message="Card authorised"', "/>"))),
+  attributes: (l) =>
+    inFile(
+      l,
+      PAYMENTS,
+      having(tall(cut(PAYMENTS, 'message="Card authorised"', "/>")), "payment.amount", "payment.branch"),
+    ),
 };

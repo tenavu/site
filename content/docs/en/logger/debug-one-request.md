@@ -4,7 +4,7 @@ Sometimes you need the headers or the payload, and you cannot turn on `DEBUG` fo
 
 ## Turn it on
 
-Add these properties to the application, in Runtime Manager. MuleSoft shows how: [Changing App Behavior with Properties](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
+Add these properties to the application, in Runtime Manager. They are not in the example. MuleSoft shows how: [Changing App Behavior with Properties](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
 
 ```properties
 tenavu.debug.business_keys=O-1042

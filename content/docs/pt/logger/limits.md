@@ -37,6 +37,7 @@ O conector lembra de até 10.000 chamadas ao mesmo tempo, para o tempo e a chave
 - Uma ferramenta comercial de log no fim [do caminho](send-the-events.md#o-que-foi-testado).
 - Anypoint MQ, Kafka, AMQP, IBM MQ e batch com chave de negócio.
 - Os eventos automáticos das chamadas ao Anypoint MQ e ao SFTP.
+- Uma sessão de debug fora do Mule 4.9.0 e, no CloudHub, do 4.9.24.
 - Uma aplicação dentro de um Mule domain.
 - Uma execução no Anypoint Studio ou no Anypoint Code Builder: nenhuma está registrada.
 - Versões do Mule fora destas: 4.9.0, 4.9.17, 4.9.24, 4.10.5, 4.11, 4.12.6 e 4.13.2.

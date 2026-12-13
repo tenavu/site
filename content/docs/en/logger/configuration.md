@@ -33,7 +33,7 @@ Every field is optional when its property is set. If you fill both with differen
 | Property | Default | What it does |
 |---|---|---|
 | `tenavu.trace.flows.enabled` | `false` | Writes the start and the end of each flow |
-| `tenavu.trace.flows.exclude` | None | Flows to leave out |
+| `tenavu.trace.flows.exclude` | None | Flows with no automatic start and end. Their calls are still written |
 | `tenavu.trace.calls.enabled` | `false` | Writes each call to another system |
 | `tenavu.trace.calls.connectors` | All | `http`, `wsc`, `db`, `jms`, `vm`, `anypoint-mq`, `sftp`, `file` |
 | `tenavu.trace.peers.<configuration>` | Not written | The name of the system that this configuration calls |

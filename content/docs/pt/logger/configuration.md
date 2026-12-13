@@ -33,7 +33,7 @@ Cada campo é opcional quando a propriedade dele está definida. Se você preenc
 | Propriedade | Padrão | O que faz |
 |---|---|---|
 | `tenavu.trace.flows.enabled` | `false` | Escreve o começo e o fim de cada flow |
-| `tenavu.trace.flows.exclude` | Nenhum | Flows para deixar de fora |
+| `tenavu.trace.flows.exclude` | Nenhum | Flows sem começo e fim automáticos. As chamadas deles ainda são escritas |
 | `tenavu.trace.calls.enabled` | `false` | Escreve cada chamada a outro sistema |
 | `tenavu.trace.calls.connectors` | Todos | `http`, `wsc`, `db`, `jms`, `vm`, `anypoint-mq`, `sftp`, `file` |
 | `tenavu.trace.peers.<configuração>` | Não escrita | O nome do sistema que essa configuração chama |

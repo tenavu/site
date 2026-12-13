@@ -14,14 +14,14 @@ Every event is masked before it leaves the connector, so each of these ways gets
 
 | You want | Use | Your plan | In your application |
 |---|---|---|---|
-| one search for all your applications, inside Anypoint | [Anypoint Monitoring](#in-anypoint-monitoring) | Usage-based or Titanium | Nothing |
+| one search for all your applications, inside Anypoint | [Anypoint Monitoring](#in-anypoint-monitoring) | Advanced or Titanium | Nothing |
 | the events in Splunk or another log tool | [A Log4j appender](#in-your-own-log-tool) | Any | A `log4j2.xml` and the library of the tool |
 | the events in an OpenTelemetry collector | [Direct Telemetry Stream](#in-an-opentelemetry-collector) | Advanced or Titanium | Nothing, with Mule 4.11 or later |
 | only some events, in a queue, a file or an API | [Your flow](#from-your-flow) | Any | One operation |
 
 ## In Anypoint Monitoring
 
-The [log search of Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs) reads the logs of all your applications. Search for the correlation id, and you get the events of the three APIs together. [What MuleSoft's plans include](https://docs.mulesoft.com/monitoring/).
+The [log search of Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs) reads the logs of all your applications. So one correlation id can find the events of every application that the request passed through. [What MuleSoft's plans include](https://docs.mulesoft.com/monitoring/).
 
 We have not tested the events there yet.
 
@@ -46,7 +46,7 @@ This is the simplest way when you already have it. Mule sends its own log to a c
 
 {{otel}}
 
-You see the events in the tool behind your collector. They stay in Runtime Manager too.
+You see the events in the tool behind your collector. They stay in Runtime Manager too. Mule exports only `INFO` and above, unless you change `mule.openTelemetry.logging.exporter.level`: the lines of [a debug session](debug-one-request.md) are not there.
 
 The collector receives each event as text. This part of its configuration turns the line into fields:
 

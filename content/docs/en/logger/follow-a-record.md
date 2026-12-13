@@ -16,13 +16,11 @@ Use the number of a record, never personal data. If the key looks like a card nu
 
 The key does not travel by itself. Add one header to the call:
 
-```xml
-<http:headers>#[TenavuLogger::businessHeaders(vars.request.orderId)]</http:headers>
-```
+{{headers}}
 
-This line is in the call of [the example](outbound-calls.md). If the other application has the connector, its events have the same key, and you write nothing there.
+This line is in the call of [the example](outbound-calls.md). If the other application has the connector, it takes the key when it logs the start of the request: with a `server.start` step, or with the [automatic events](automatic-events.md). From there, its events have the same key.
 
-For a message on JMS, use `TenavuLogger::businessProperties(…)` in the properties of the message.
+For a message on JMS, use `TenavuLogger::businessProperties(…)` in the properties of the message. The other application takes it at `consumer.start`, or with the automatic events.
 
 ## Who can send you a key
 
