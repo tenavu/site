@@ -26,3 +26,9 @@
 
 - A commercial log tool at the end of the path.
 - The volume of a real application.
+
+## The same for the three connectors
+
+- [The time they add to a call](../connectors/time.md).
+- [What to look at when something is missing](../connectors/index.md).
+- [How to remove one](../connectors/remove.md).

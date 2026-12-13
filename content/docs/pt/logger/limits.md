@@ -44,3 +44,9 @@ O conector lembra de até 10.000 chamadas ao mesmo tempo, para o tempo e a chave
 - Uma aplicação dentro de um Mule domain.
 - Uma execução no Anypoint Studio ou no Anypoint Code Builder: nenhuma está registrada.
 - Versões do Mule fora destas: 4.9.0, 4.9.17, 4.9.24, 4.10.5, 4.11, 4.12.6 e 4.13.2.
+
+## O que vale para os três conectores
+
+- [O tempo que eles somam a uma chamada](../connectors/time.md).
+- [O que olhar quando falta alguma coisa](../connectors/index.md).
+- [Como remover um](../connectors/remove.md).
