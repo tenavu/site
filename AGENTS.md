@@ -29,6 +29,6 @@ Article: none
 - When a page names a setting of Anypoint Platform, it links to MuleSoft's own documentation and says only how the connector fits.
 - CloudHub 2.0 comes first. Mule Community Edition is a note.
 - Pages are short, with one goal each, in plain words.
-- A pull request runs with no secret and deploys nothing. The Cloudflare token is in the environment `production`, which accepts only `main`: it can change every Worker of the account. The job that has it runs no code of this repository.
+- A pull request runs with no secret and deploys nothing. The Cloudflare token is in the environment `production`, which accepts only `main`: it can change every Worker of the account. The job that has it runs no code of this repository and takes only `dist` from the build.
 - The site is never connected to Cloudflare by its Git integration (Workers Builds): the deploy is in the CI.
 - Never put an organisation id, the host of a deployed application, an e-mail or a credential in a page or a recording.

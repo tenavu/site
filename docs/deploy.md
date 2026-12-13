@@ -15,7 +15,7 @@ To see the site as Cloudflare serves it: `npm run build && npx wrangler@4.173.1 
 
 Once, by the owner of the Cloudflare account and of the GitHub organisation, before the first merge that deploys.
 
-1. **Create the token** in Cloudflare, named `tenavu-site-builds`, with only these permissions:
+1. **Create the token.** In Cloudflare, open the [API tokens of your user](https://dash.cloudflare.com/profile/api-tokens), then **Create token** > **Start from scratch**, named `tenavu-site-builds`, with only these permissions:
 
    | Permission | Access | On |
    |---|---|---|
@@ -24,6 +24,8 @@ Once, by the owner of the Cloudflare account and of the GitHub organisation, bef
    | Zone: Workers Routes | Edit | only the zone `tenavu.com` |
    | User: User Details | Read | |
    | User: Memberships | Read | |
+
+   It can change every Worker of the account. A token for one Worker cannot do the first deploy, which [creates the Worker](https://developers.cloudflare.com/workers/authorization/workers/), and was not tried with the domain. That is why only `main` gets it.
 
    Cloudflare shows the value [only once](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/): save it in the password manager.
 2. **Create the environment**, for `main` alone:
@@ -46,7 +48,7 @@ Once, by the owner of the Cloudflare account and of the GitHub organisation, bef
    ```
 4. **Send `http` to `https`.** In the zone `tenavu.com`, **SSL/TLS** > **Edge Certificates**, turn on [**Always Use HTTPS**](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/).
 
-The first deploy creates the Worker, the DNS record and the certificate of `tenavu.com`. It does not work while the domain has a `CNAME` record of its own.
+The first deploy creates the Worker, the DNS record and the certificate of `tenavu.com`. It does not work while the domain has a `CNAME` record of its own. That first run may fail in its last step, while the record and the certificate are created: open the site and, when it answers, run the failed job again.
 
 ## Go back
 
