@@ -1,0 +1,36 @@
+---
+import { type Product, docPath } from "../docs/products";
+import { type Lang, UI, url } from "../i18n";
+import { mark } from "../lib/mark";
+
+interface Props {
+  lang: Lang;
+  product: Product;
+  slug: string;
+}
+const { lang, product, slug } = Astro.props;
+const ui = UI[lang];
+const name = `tenavu-${product.key}`;
+---
+
+<nav class="side" aria-label={ui.docsOf(name)}>
+  <p class="all"><a href={url(lang, "/docs/")}>{ui.all}</a></p>
+  <p class="q"><Fragment set:html={mark(32, product.sign)} /><a href={url(lang, docPath(product.key, "index"))}>{name}</a></p>
+  <p class="version">{product.version}</p>
+  {
+    product.groups.map((group) => (
+      <>
+        <h2>{group.name[lang]}</h2>
+        <ul>
+          {group.pages.map((page) => (
+            <li>
+              <a href={url(lang, docPath(product.key, page.slug))} aria-current={page.slug === slug ? "page" : undefined}>
+                {page.name[lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+</nav>

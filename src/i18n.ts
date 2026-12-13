@@ -1,0 +1,58 @@
+export type Lang = "en" | "pt";
+export const LANGS: Lang[] = ["en", "pt"];
+
+/** The address of a page. English is at the root, Portuguese under /pt/ (ADR-010). */
+export const url = (lang: Lang, path: string) => `${lang === "pt" ? "/pt" : ""}${path}`;
+
+export const UI = {
+  en: {
+    html: "en",
+    main: "Main",
+    docs: "Docs",
+    language: "EN: read in English",
+    footer: [
+      "Open source, by Bruno Souza. Connectors and tools under the Apache-2.0 licence, skills under MIT.",
+      "Version 1.0.0 is not out yet. What exists today is <code>1.0.0-SNAPSHOT</code>, to try.",
+      "tenavu is not a product of Salesforce or MuleSoft. Mule and MuleSoft are trademarks of Salesforce, Inc.",
+    ],
+    all: "All documentation",
+    docsOf: (name: string) => `${name} documentation`,
+    pagesOf: (name: string) => `All pages of ${name}`,
+    next: "Next",
+    before: "Before",
+    turn: "Next and previous page",
+    toc: "On this page",
+    copy: "Copy",
+    copied: "Copied",
+    selected: "Selected",
+    copyCode: "Copy this code",
+    copyFile: (path: string) => `Copy the code for ${path}`,
+    docsLead: "Choose what you use.",
+    docsSearch: "The documentation of tenavu, the open-source connectors for Mule 4.",
+  },
+  pt: {
+    html: "pt-BR",
+    main: "Principal",
+    docs: "Docs",
+    language: "PT: ler em português",
+    footer: [
+      "Código aberto, por Bruno Souza. Conectores e ferramentas com licença Apache-2.0, skills com MIT.",
+      "A versão 1.0.0 ainda não saiu. O que existe hoje é o <code>1.0.0-SNAPSHOT</code>, para testar.",
+      "O tenavu não é um produto da Salesforce nem da MuleSoft. Mule e MuleSoft são marcas da Salesforce, Inc.",
+    ],
+    all: "Todas as docs",
+    docsOf: (name: string) => `Docs de ${name}`,
+    pagesOf: (name: string) => `Todas as páginas de ${name}`,
+    next: "Próxima",
+    before: "Anterior",
+    turn: "Próxima página e anterior",
+    toc: "Nesta página",
+    copy: "Copiar",
+    copied: "Copiado",
+    selected: "Selecionado",
+    copyCode: "Copiar este código",
+    copyFile: (path: string) => `Copiar o código de ${path}`,
+    docsLead: "Escolha o que você usa.",
+    docsSearch: "A documentação do tenavu, os conectores de código aberto para o Mule 4.",
+  },
+} as const;

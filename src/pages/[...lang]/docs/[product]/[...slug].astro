@@ -1,0 +1,103 @@
+---
+import DocsMenu from "../../../../components/DocsMenu.astro";
+import { PRODUCTS, type Product, docPath } from "../../../../docs/products";
+import { render } from "../../../../docs/render";
+import { LANGS, type Lang, UI, url } from "../../../../i18n";
+import Page from "../../../../layouts/Page.astro";
+
+export const getStaticPaths = () =>
+  LANGS.flatMap((lang) =>
+    PRODUCTS.flatMap((product) => {
+      const pages = product.groups.flatMap((group) => group.pages);
+      return pages.map(({ slug, name }, i) => ({
+        params: { lang: lang === "en" ? undefined : lang, product: product.key, slug: slug === "index" ? undefined : slug },
+        props: { lang, product, slug, name: name[lang], before: pages[i - 1], next: pages[i + 1] },
+      }));
+    }),
+  );
+
+type Entry = Product["groups"][number]["pages"][number];
+interface Props {
+  lang: Lang;
+  product: Product;
+  slug: string;
+  name: string;
+  before?: Entry;
+  next?: Entry;
+}
+const { lang, product, slug, name, before, next } = Astro.props;
+const ui = UI[lang];
+const title = `tenavu-${product.key}: ${name}`;
+const { html, headings } = render(lang, product, slug);
+const turn = [
+  { label: ui.before, page: before },
+  { label: ui.next, page: next },
+];
+---
+
+<Page lang={lang} path={docPath(product.key, slug)} title={title} description={`${title}. ${product.what[lang]}`}>
+  <div class="in docs">
+    <details class="side-small">
+      <summary>{ui.pagesOf(`tenavu-${product.key}`)}</summary>
+      <DocsMenu lang={lang} product={product} slug={slug} />
+    </details>
+    <DocsMenu lang={lang} product={product} slug={slug} />
+    <article class="prose" data-copied={ui.copied} data-selected={ui.selected}>
+      <Fragment set:html={html} />
+      <p class="unseen" role="status"></p>
+      <nav class="turn" aria-label={ui.turn}>
+        {
+          turn.map(({ label, page }) =>
+            page ? (
+              <a href={url(lang, docPath(product.key, page.slug))}>
+                <small>{label}</small>
+                {page.name[lang]}
+              </a>
+            ) : (
+              <span />
+            ),
+          )
+        }
+      </nav>
+    </article>
+    {
+      headings.length > 1 && (
+        <nav class="toc" aria-label={ui.toc}>
+          <h2>{ui.toc}</h2>
+          <ul>
+            {headings.map(({ id, html }) => (
+              <li>
+                <a href={`#${id}`} set:html={html} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</Page>
+
+<script>
+  // The button shows only when JavaScript runs. Without the clipboard, it selects the code.
+  const words = document.querySelector<HTMLElement>(".prose")!.dataset;
+  const status = document.querySelector("[role=status]")!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
+    const label = button.textContent;
+    const code = button.parentElement!.querySelector("code")!;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        button.textContent = words.copied!;
+      } catch {
+        getSelection()?.selectAllChildren(code);
+        button.textContent = words.selected!;
+      }
+      status.textContent = button.textContent;
+      setTimeout(() => {
+        button.textContent = label;
+        status.textContent = "";
+      }, 1600);
+    });
+  }
+</script>

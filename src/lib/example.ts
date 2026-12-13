@@ -1,0 +1,50 @@
+// The code of the docs is read from the copy of tenavu-examples (scripts/sync-example.mjs): nothing is retyped.
+const FILES = import.meta.glob<string>(["/examples/tenavu-examples/pom.xml", "/examples/tenavu-examples/src/**/*"], {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const file = (path: string) => {
+  const text = FILES[`/examples/tenavu-examples/${path}`];
+  if (text === undefined) throw new Error(`${path} is not in examples/tenavu-examples`);
+  return text.trimEnd();
+};
+
+/** The lines from the one with `from` to the first one with `to`, without the indentation they share. */
+export const cut = (path: string, from: string, to = from) => {
+  const lines = file(path).split("\n");
+  const start = lines.findIndex((line) => line.includes(from));
+  const end = lines.findIndex((line, i) => i >= start && line.includes(to));
+  if (start < 0 || end < 0) throw new Error(`${path} has no lines from ${from} to ${to}`);
+  const part = lines.slice(start, end + 1);
+  const edge = Math.min(...part.filter((line) => line.trim()).map((line) => line.search(/\S/)));
+  const code = part.map((line) => line.slice(edge)).join("\n");
+  if (path.endsWith(".xml") && !code.endsWith(">"))
+    throw new Error(`${path}: the code from ${from} stops inside an element`);
+  return code;
+};
+
+/** Without `doc:name`, which Studio writes by itself. */
+export const plain = (code: string) => code.replace(/\s+doc:name="[^"]*"/g, "");
+
+/** One attribute in each line, for a narrow column. */
+export const tall = (code: string) => plain(code).replace(/\s+([\w-]+)="/g, '\n  $1="');
+
+/** The first `<tag>` that holds `text`, without its indentation. */
+export const element = (path: string, tag: string, text: string) => {
+  const all = file(path).match(new RegExp(`^ *<${tag}>[\\s\\S]*?</${tag}>`, "gm")) ?? [];
+  const found = all.find((one) => one.includes(text));
+  if (!found) throw new Error(`${path} has no <${tag}> with ${text}`);
+  const edge = found.search(/\S/);
+  return found
+    .split("\n")
+    .map((line) => line.slice(edge))
+    .join("\n");
+};
+
+/** `replace` that fails when the example changed and there is nothing to replace. */
+export const swap = (code: string, pattern: RegExp, by: string) => {
+  if (code.search(pattern) < 0) throw new Error(`Nothing in the example matches ${pattern}`);
+  return code.replace(pattern, by);
+};

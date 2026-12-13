@@ -1,0 +1,13 @@
+# CloudHub or another shared runtime: deploy with the property mule.env=dev.
+# Copy this file for each environment you have (config-test.yaml, config-prod.yaml).
+
+tenavu:
+  environment.name: "dev"
+  payload.enabled: "false"
+
+# Whether the audit names the user. Personal data: your company decides.
+audit:
+  user.released: "false"
+
+reconciliations:
+  dir: "/tmp"
