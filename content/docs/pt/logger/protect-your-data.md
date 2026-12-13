@@ -8,6 +8,8 @@ Crie este arquivo. O caminho precisa ser exatamente este:
 
 {{policy}}
 
+Tire a linha `extends` se você não tem [uma política da empresa](#uma-politica-para-a-empresa-toda). Quando falta o arquivo que ela nomeia, a aplicação não sobe.
+
 | Ação | O que o log tem | Use para |
 |---|---|---|
 | `redact`, quando você não escreve nenhuma | `[REDACTED]` | a maioria dos campos |

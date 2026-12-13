@@ -32,6 +32,7 @@ const logCall = uncommented(
   plain(block(PAYMENTS, '<tenavu-logger:log-request eventName="payments.card_authorisation"')),
 );
 having(logCall.slice(0, logCall.indexOf("<http:request")), 'peer="', 'target="');
+having(block(SETTLEMENTS, '<try doc:name="The file is a copy"'), "<file:write", "<on-error-continue");
 const automatic = having(
   cut(PROPERTIES, "trace.flows.enabled:", "trace.peers."),
   'trace.flows.enabled: "true"',

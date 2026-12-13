@@ -20,7 +20,7 @@ The key does not travel by itself. Add one header to the call:
 
 This line is in the call of [the example](outbound-calls.md). If the other application has the connector, it takes the key when it logs the start of the request: with a `server.start` step, or with the [automatic events](automatic-events.md). From there, its events have the same key.
 
-For a message on JMS, use `TenavuLogger::businessProperties(…)` in the properties of the message. The other application takes it at `consumer.start`, or with the automatic events.
+For a message on JMS, use `TenavuLogger::businessProperties(…)` in the properties of the message. The other application takes it at `consumer.start`, or with the automatic events. A VM queue cannot carry the key: give it again at the `consumer.start`.
 
 ## Who can send you a key
 

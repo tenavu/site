@@ -8,6 +8,8 @@ Create this file. The path has to be exactly this one:
 
 {{policy}}
 
+Leave out the `extends` line if you do not have [a policy of the company](#one-policy-for-the-whole-company). When the file that it names is missing, the application does not deploy.
+
 | Action | The log has | Use it for |
 |---|---|---|
 | `redact`, when you write none | `[REDACTED]` | most fields |

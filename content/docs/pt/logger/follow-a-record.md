@@ -20,7 +20,7 @@ A chave não viaja sozinha. Adicione um cabeçalho à chamada:
 
 Esta linha está na chamada do [exemplo](outbound-calls.md). Se a outra aplicação tem o conector, ela pega a chave quando registra o começo da chamada: com um passo `server.start`, ou com os [eventos automáticos](automatic-events.md). Dali em diante, os eventos dela têm a mesma chave.
 
-Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem. A outra aplicação pega a chave no `consumer.start`, ou com os eventos automáticos.
+Para uma mensagem em JMS, use `TenavuLogger::businessProperties(…)` nas propriedades da mensagem. A outra aplicação pega a chave no `consumer.start`, ou com os eventos automáticos. Uma fila VM não leva a chave: informe de novo no `consumer.start`.
 
 ## Quem pode enviar uma chave
 
