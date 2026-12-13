@@ -1,6 +1,6 @@
 # Use your own rules
 
-Every rule in the skills has an ID, such as `MERR-3` or `MUNIT-5`. With the ID, you change a rule without copying or editing the skill. When the skill is updated, your rules still apply.
+Most skills have a file with their rules, the `rules.md`, and each rule there has an ID, such as `MERR-3` or `MUNIT-5`. With the ID, you change a rule without copying or editing the skill. When the skill is updated, your rules still apply.
 
 ## Who wins
 
@@ -73,6 +73,7 @@ rules:
 ```bash
 git submodule add https://github.com/your-company/acme-mule-rules.git engineering/packs/acme-mule
 git -C engineering/packs/acme-mule checkout v1.0.0
+git add .gitmodules engineering/packs/acme-mule
 ```
 
 3. Point to it in `engineering/profile.yaml`:
@@ -85,7 +86,7 @@ extends:
   - engineering/packs/acme-mule
 ```
 
-Whoever clones the project also needs the pack: `git submodule update --init`. Each project moves to a new version when it wants to. The complete format is in the [README of the skills](https://github.com/tenavu/tenavu-skills#your-own-layer-rules-agents-and-process).
+Commit the profile and the pack together: the project now records the version of the rules. Whoever clones the project also needs the pack: `git submodule update --init`. Each project moves to a new version when it wants to. The complete format is in the [README of the skills](https://github.com/tenavu/tenavu-skills#your-own-layer-rules-agents-and-process).
 
 ## What nobody turns off
 
@@ -100,4 +101,6 @@ If a rule of yours tries to, the agent refuses, says so in the report, and goes 
 
 ## Where to find the ID of a rule
 
-Ask the agent: "which rules apply in this project?". Or read the `rules.md` file of each skill, in the [repository](https://github.com/tenavu/tenavu-skills/tree/main/plugins).
+Ask the agent: "which rules apply in this project?". Or read the `rules.md` files in the [repository](https://github.com/tenavu/tenavu-skills/tree/main/plugins).
+
+The two pattern plugins have no `rules.md`. Each pattern there says when to use it and when not to.

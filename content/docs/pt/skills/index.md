@@ -8,7 +8,7 @@ Não há comando para aprender. Você descreve o trabalho, e as skills entram qu
 
 | Plugin | O que faz |
 |---|---|
-| `api-first` | Numera os requisitos antes do código, chama os outros plugins e confere todos no fim |
+| `api-first` | Numera os requisitos antes do código, chama os outros plugins e confere cada requisito no fim |
 | `api-contracts` | Faz cada endpoint começar pelo contrato, em OpenAPI ou RAML |
 | `integration-patterns` | Acha onde uma mensagem repetida causa dano, e aplica o Idempotent Receiver |
 | `resilience-patterns` | Acha onde um sistema lento derruba a aplicação: Circuit Breaker, nova tentativa, sessão que expira e muitas chamadas em paralelo |

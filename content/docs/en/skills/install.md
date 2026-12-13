@@ -13,10 +13,12 @@ Use Maven 3.9. Maven 3.10 breaks Mule's Maven plugins.
 
 ```bash
 claude plugin marketplace add tenavu/tenavu-skills
-for p in api-first api-contracts integration-patterns \
-  resilience-patterns engineering-profile mule-engineering; do
-  claude plugin install "$p@tenavu" --scope user
-done
+claude plugin install api-first@tenavu --scope user
+claude plugin install api-contracts@tenavu --scope user
+claude plugin install integration-patterns@tenavu --scope user
+claude plugin install resilience-patterns@tenavu --scope user
+claude plugin install engineering-profile@tenavu --scope user
+claude plugin install mule-engineering@tenavu --scope user
 ```
 
 The `--scope` says where the plugins work:
@@ -31,7 +33,7 @@ Then open Claude Code again, or run `/reload-plugins` inside it.
 
 ## Inside Claude Code
 
-The same steps, without leaving the conversation. Each install opens a screen where you choose the scope and confirm.
+The same steps, without leaving the conversation. Since version 2.1.339, Claude Code installs with the `user` scope and does not ask. An older version opens a screen where you choose the scope. For another scope, use the commands [in the terminal](#in-the-terminal).
 
 ```text
 /plugin marketplace add tenavu/tenavu-skills
@@ -45,11 +47,11 @@ The same steps, without leaving the conversation. Each install opens a screen wh
 
 ## In the Claude app, the Code tab
 
-1. Add the marketplace once, from the terminal: `claude plugin marketplace add tenavu/tenavu-skills`.
-2. Click **+** next to the text box, then **Add plugins**. Choose a tenavu plugin and the scope.
+1. Add the marketplace once, from the terminal: `claude plugin marketplace add tenavu/tenavu-skills`. If the terminal does not find `claude`, [install Claude Code](https://code.claude.com/docs/en/setup) first.
+2. Click **+** next to the text box, then **Add plugins** (or **Plugins > Browse plugins**). Choose a tenavu plugin and the scope.
 3. To turn on, turn off or remove, use **Plugins > Manage plugins**.
 
-The cloud sessions of the app do not get these plugins.
+A plugin installed with the `user` or `local` scope does not reach the cloud sessions of the app.
 
 ## In VS Code
 

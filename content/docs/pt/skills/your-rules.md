@@ -1,6 +1,6 @@
 # Usar as suas regras
 
-Cada regra das skills tem um ID, como `MERR-3` ou `MUNIT-5`. Com o ID, você muda uma regra sem copiar nem editar a skill. Quando a skill é atualizada, as suas regras continuam valendo.
+A maioria das skills tem um arquivo com as suas regras, o `rules.md`, e cada regra dele tem um ID, como `MERR-3` ou `MUNIT-5`. Com o ID, você muda uma regra sem copiar nem editar a skill. Quando a skill é atualizada, as suas regras continuam valendo.
 
 ## Quem vence
 
@@ -73,6 +73,7 @@ rules:
 ```bash
 git submodule add https://github.com/sua-empresa/acme-mule-rules.git engineering/packs/acme-mule
 git -C engineering/packs/acme-mule checkout v1.0.0
+git add .gitmodules engineering/packs/acme-mule
 ```
 
 3. Aponte para ele no `engineering/profile.yaml`:
@@ -85,7 +86,7 @@ extends:
   - engineering/packs/acme-mule
 ```
 
-Quem clonar o projeto também precisa do pacote: `git submodule update --init`. Cada projeto muda de versão quando quiser. O formato completo está no [README das skills](https://github.com/tenavu/tenavu-skills#your-own-layer-rules-agents-and-process).
+Faça o commit do profile e do pacote juntos: o projeto passa a guardar a versão das regras. Quem clonar o projeto também precisa do pacote: `git submodule update --init`. Cada projeto muda de versão quando quiser. O formato completo está no [README das skills](https://github.com/tenavu/tenavu-skills#your-own-layer-rules-agents-and-process).
 
 ## O que ninguém desliga
 
@@ -100,4 +101,6 @@ Se uma regra sua tentar, o agente recusa, avisa no relatório e segue com o rest
 
 ## Onde achar o ID de uma regra
 
-Pergunte ao agente: "quais regras valem neste projeto?". Ou leia o arquivo `rules.md` de cada skill, no [repositório](https://github.com/tenavu/tenavu-skills/tree/main/plugins).
+Pergunte ao agente: "quais regras valem neste projeto?". Ou leia os arquivos `rules.md`, no [repositório](https://github.com/tenavu/tenavu-skills/tree/main/plugins).
+
+Os dois plugins de padrões não têm `rules.md`. Cada padrão diz quando usar e quando não usar.
