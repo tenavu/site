@@ -48,7 +48,7 @@ The build fails when the code that a page shows is no longer there. [`recordings
 
 ## Publish
 
-Every pull request runs the checks on GitHub Actions. A merge into `main` publishes: Cloudflare runs the same checks, builds the site and serves the files. How it is set up, and how to go back, is in [`docs/deploy.md`](docs/deploy.md).
+Every pull request runs the checks on GitHub Actions. After the first setup of [`docs/deploy.md`](docs/deploy.md), a merge into `main` publishes: Cloudflare runs the same checks, builds the site and serves the files. The same file says how to go back.
 
 ## Licence
 
