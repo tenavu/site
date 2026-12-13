@@ -1,0 +1,22 @@
+---
+import Page from "../layouts/Page.astro";
+
+// One page for both languages: Cloudflare serves it for every address that does not exist.
+---
+
+<Page lang="en" path="/" title="tenavu: page not found" description="This page does not exist." missing>
+  <section class="in hero">
+    <h1>This page does not exist.</h1>
+    <p class="actions">
+      <a class="button" href="/">Go to the start</a>
+      <a class="button plain" href="/docs/">See the docs</a>
+    </p>
+  </section>
+  <section class="in band" lang="pt-BR">
+    <h2>Esta página não existe.</h2>
+    <p class="actions">
+      <a class="button" href="/pt/">Ir para o início</a>
+      <a class="button plain" href="/pt/docs/">Ver as docs</a>
+    </p>
+  </section>
+</Page>

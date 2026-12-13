@@ -14,8 +14,10 @@ interface Props {
   path: string;
   title: string;
   description: string;
+  /** The page for an address that does not exist: it has no address of its own. */
+  missing?: boolean;
 }
-const { lang, path, title, description } = Astro.props;
+const { lang, path, title, description, missing = false } = Astro.props;
 const ui = UI[lang];
 const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
 ---
@@ -27,9 +29,20 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(lang)} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={UI[l].html} href={absolute(l)} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute("en")} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      missing ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={absolute(lang)} />
+          {LANGS.map((l) => (
+            <link rel="alternate" hreflang={UI[l].html} href={absolute(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute("en")} />
+        </>
+      )
+    }
   </head>
   <body>
     <header class="top">
