@@ -5,7 +5,7 @@ import { inFile, prose, shown } from "../../docs/code";
 import { docPath } from "../../docs/products";
 import { TEMPLATE } from "../../docs/snippets/skills";
 import { rules } from "../../drawings/board";
-import { LANGS, type Lang, UI, url } from "../../i18n";
+import { LANGS, type Lang, url } from "../../i18n";
 import Page from "../../layouts/Page.astro";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));

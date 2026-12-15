@@ -72,7 +72,7 @@ const en = {
   count: `${story.length} of the ${hits.tenavu} lines.`,
   note: "The ID is on both sides, because CloudHub keeps the correlation ID of every line. What is missing with Mule only is the order number, to get to the ID, and the reason the carrier gave. Each API has its own log on CloudHub. To search all of them at once, send the events to one place.",
   once: "Only the Experience API gives the number, once. It stays on the next lines, and goes to the other APIs in a header that you add to each call.",
-  follow: "Follow an order",
+  follow: "Find a call or an order",
   step: "You write one step",
   stepLead: "You write what happened and the order number. The connector fills in who called, when and from where.",
   event: "The event in the log, shortened",
@@ -113,7 +113,7 @@ const pt: typeof en = {
   count: `${story.length} das ${hits.tenavu} linhas.`,
   note: "O ID está nos dois lados, porque o CloudHub guarda o correlation ID de cada linha. O que falta só com o Mule é o número do pedido, para chegar ao ID, e o motivo que a transportadora respondeu. No CloudHub, cada API tem o seu log. Para buscar em todos de uma vez, leve os eventos a um lugar só.",
   once: "Só a API Experience informa o número, uma vez. Ele segue nas linhas seguintes e vai para as outras APIs em um cabeçalho que você coloca em cada chamada.",
-  follow: "Seguir um pedido",
+  follow: "Achar uma chamada ou um pedido",
   step: "Você escreve um passo",
   stepLead: "Você escreve o que aconteceu e o número do pedido. O conector preenche quem chamou, quando e de onde.",
   event: "O evento no log, encurtado",
@@ -161,7 +161,7 @@ const left = plain.lines.map(({ app, level, message }) => {
         <Log on title={t.withLogger} count={`${hits.tenavu} ${t.of} ${tenavu.events.length} ${t.hits}`} rows={story} cut={t.count} />
       </div>
       <p class="fine">{t.note}</p>
-      <p class="fine">{t.once} <a href={docs("follow-a-record")}>{t.follow}</a></p>
+      <p class="fine">{t.once} <a href={docs("find-a-call")}>{t.follow}</a></p>
     </div>
   </section>
   <section class="w sec">

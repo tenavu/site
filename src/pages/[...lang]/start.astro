@@ -48,7 +48,7 @@ const en = {
   studioText:
     "Use <em>File &gt; Import &gt; Anypoint Studio &gt; Anypoint Studio project from File System</em>, pick the folder, and run it as a Mule application.",
   about: "The ZIP, and what its tests check",
-  cloudhub: "Or deploy it to CloudHub",
+  cloudhub: "Or deploy it to CloudHub 2.0, at MuleSoft",
   send: "Send a payment with an ID of yours",
   sendText: "The client gets a 201. On CloudHub, change the address to your application's. To send it again, change the <code>orderId</code>.",
   find: "Search for <code>my-first-id</code>",
@@ -92,7 +92,7 @@ const pt: typeof en = {
   studioText:
     "Use <em>File &gt; Import &gt; Anypoint Studio &gt; Anypoint Studio project from File System</em>, escolha a pasta e rode como aplicação Mule.",
   about: "O ZIP, e o que os testes dele conferem",
-  cloudhub: "Ou publique no CloudHub",
+  cloudhub: "Ou publique no CloudHub 2.0, na MuleSoft",
   send: "Envie um pagamento com um ID seu",
   sendText: "O cliente recebe 201. No CloudHub, troque o endereço pelo da sua aplicação. Para enviar de novo, mude o <code>orderId</code>.",
   find: "Procure <code>my-first-id</code>",
@@ -157,7 +157,7 @@ const title = (id: string) => t.tiles.find(([one]) => one === id)![1];
           <div>
             <h3>{t.studio}</h3>
             <p set:html={t.studioText} />
-            <p><a href={url(lang, "/example/")}>{t.about}</a> · <a href={docs("errors", "cloudhub")}>{t.cloudhub}</a></p>
+            <p><a href={url(lang, "/example/")}>{t.about}</a> · <a href={`${MULESOFT}cloudhub-2/ch2-deploy-shared-space`}>{t.cloudhub}</a></p>
           </div>
         </li>
         <li>

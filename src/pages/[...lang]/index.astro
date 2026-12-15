@@ -1,0 +1,503 @@
+---
+import answers from "../../../recordings/errors-answers.json";
+import Copy from "../../components/Copy.astro";
+import { shown } from "../../docs/code";
+import { declined, only } from "../../docs/declined";
+import { call, found, LAYERS } from "../../docs/orders";
+import { docPath } from "../../docs/products";
+import { etch, hero, missing, one, rules, story, toolsBoard } from "../../drawings/board";
+import { LANGS, type Lang, UI, url } from "../../i18n";
+import { CONNECTORS } from "../../items";
+import { ARTICLES } from "../../items/blog";
+import Page from "../../layouts/Page.astro";
+import { cut, entry, file, swap, tall } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const ui = UI[lang];
+const json = (value: object) => JSON.stringify(value, null, 2);
+const SITE = lang === "en" ? "https://brunosouzas.com/" : "https://brunosouzas.com/pt/";
+
+// The three connectors, each with what you write and what comes out: the code of the example and of the test APIs.
+const API = "src/main/mule/payments-api.xml";
+const TABLE = "src/main/resources/tenavu/errors.yaml";
+const FLOW = "orders-prc-api/src/main/mule/orders.xml";
+const start = declined("Payment received");
+const row = swap(entry(TABLE, "PAYMENT:OVER_LIMIT"), /(\n {2}code: .*)[\s\S]*/, "$1").replace(/^/gm, "  ");
+const audited = file(`tenavu-tests:layers/${FLOW}`).match(/<tenavu-audit:audit [^>]*action="cancel"[^>]*outcome="failure"[\s\S]*?\/>/);
+if (!audited) throw new Error(`${FLOW} has no audit of a refused cancellation`);
+const line = found("cancel", { "tenavu.audit.action": "cancel" });
+
+// The order of the case: the payment went through, and the delivery failed after the answer.
+const ORDER = "ORD-SHIPFAIL1";
+const after = call("after201");
+const hits = {
+  plain: after.plain.lines.filter(({ message }) => message.includes(ORDER)).length,
+  tenavu: after.tenavu.events.filter((event) => JSON.stringify(event).includes(ORDER)).length,
+};
+if (hits.tenavu !== after.tenavu.events.length) throw new Error("The home says that the order number is on every line");
+const step = (app: string, body: string, fields = {}) => found("after201", { app, body, ...fields });
+const failed = step("sys", "Request failed");
+const trail = [
+  { event: step("exp", "Order received") },
+  { event: step("sys", "Card authorised"), state: "ok" },
+  { event: step("prc", "Message sent") },
+  { event: step("exp", "Flow finished", { "http.response.status_code": 201 }), more: "201" },
+  { event: step("sys", "Shipment requested") },
+  { event: failed, more: `${failed["http.response.status_code"]}, ${failed["code.file.path"]}:${failed["code.line.number"]}`, state: "bad" },
+];
+
+const PLUGINS = ["api-first", "api-contracts", "integration-patterns", "resilience-patterns", "engineering-profile", "mule-engineering"] as const;
+const RULE = 'rules:\n  add:\n    - id: ACME-IDEM-1\n      text: "An Idempotency-Key is\n        remembered for 48 hours."';
+const RESULT = "![8q5e1+jy0cND2iV2WPThahmz6XsDwB6Z]";
+
+const en = {
+  page: "tenavu: open-source connectors for Mule 4",
+  title: "Ready-made pieces for people who work with Mule",
+  description: "Open-source connectors for Mule 4, skills for Claude Code, tools and articles. You use only what you need.",
+  lead: "Connectors, skills for Claude Code, tools and articles. All open source, and you use only what you need.",
+  see: "See the pieces",
+  start: "Where to start",
+  hero: "A circuit board with a processor in the middle, joined by traces to the connectors, the skills, the tools and the blog.",
+  connectors: "Each one works on its own. Go through them and see what you write and what comes out the other side.",
+  all: "All connectors",
+  parts: {
+    logger: ["One log line for each event, with the ID of the call and the order number.", "You write what happened. The connector fills in who called, when and from where."],
+    errors: ["The right error answer for the client, always in the same format.", "The client gets a code and the ID to ask for help. The reason stays in your log."],
+    audit: ["One line with who asked, what they asked for, on which record and how it ended.", "You find who tried to cancel the order, and that it did not work."],
+  },
+  write: "You write",
+  inLog: "In the log, shortened",
+  client: "The client gets, shortened",
+  meet: (name: string) => `Meet ${name}`,
+  skills: "Skills that follow your rules",
+  skillsText: "Six plugins for Claude Code. They start from the requirements, write the contract before the code and test each endpoint. And you add, change or turn off rules, without touching the skill.",
+  install: "Install the skills",
+  yourRules: "Use your own rules",
+  yourRule: "your rule",
+  rulesDrawing: "A laptop with Claude Code and, beside it, a card with your rule plugging into the socket.",
+  ruleFile: "You write: engineering/profile.yaml, shortened",
+  howLong: "How long to remember a repeated key?",
+  oneLine: ["24 h", "One-line request", "The agent chose on its own."],
+  withRule: ["48 h", "Request with your rule", "It became requirement R13, with a test."],
+  session: `From the <a href="https://github.com/tenavu/site/blob/main/recordings/skills-report.md">session recorded on 13 December</a>: 15 requirements, 18 tests and 7 decisions handed back to us.`,
+  does: {
+    "api-first": "numbers the requirements and checks each one at the end",
+    "api-contracts": "starts from the contract, in OpenAPI or RAML",
+    "integration-patterns": "finds where a repeated message does harm",
+    "resilience-patterns": "finds where a slow system brings the application down",
+    "engineering-profile": "applies your project's rules",
+    "mule-engineering": "writes flows, DataWeave and MUnit tests",
+  },
+  tools: "Tools",
+  toolsText: "Small programs that run on your computer.",
+  secure: "Encrypts the value of a property. The key and the value never leave your machine.",
+  typed: "You type",
+  typedText: "Value      some value to encrypt\nAlgorithm  Blowfish, CBC",
+  ready: "Ready to paste",
+  useSecure: "Use Secure Properties",
+  case: "The payment went through. The delivery did not.",
+  caseText: "The client got “order received”. After the answer, the carrier refused the delivery request. The client calls with the order number, and one search for that number shows where it stopped.",
+  follow: "Follow the order",
+  search: "Search in the log:",
+  count: `With Mule only, ${hits.plain} of ${after.plain.lines.length} lines had that number. With the connectors, ${hits.tenavu} of ${after.tenavu.events.length}.`,
+  storyWords: {
+    aria: "The order goes up the board: it leaves the phone, which shows order received, goes through Experience, Process, the queue and System. The card is approved. After the answer, the carrier refuses the delivery request.",
+    card: "card",
+    queue: "queue",
+    carrier: "carrier",
+    phone: "Order received",
+  },
+  blog: "Patterns, tests and delivery in Mule, with code. The articles live on brunosouzas.com.",
+  allArticles: "All articles",
+  paths: [
+    ["example", "I want to see it working", "A payments API with the three connectors, to open in Anypoint Studio.", "Run the example"],
+    ["application", "I already have an application", "Pick a connector and follow its guide, from the dependency to the first test.", "Pick a connector"],
+    ["claude", "I use Claude Code", "Install the plugins and make your first request.", "Install the skills"],
+    ["password", "I need to encrypt a password", "Run Secure Properties on your computer.", "Open the tool"],
+  ],
+  help: "Missing a piece? Help make it.",
+  helpText: "The code is open, and every change is reviewed before it goes in. You do not need to code to help: telling us what went wrong is enough. To change the code, open an issue, make a fork and send the pull request.",
+  issue: "Open an issue",
+  contribute: "How to contribute",
+};
+const pt: typeof en = {
+  page: "tenavu: conectores de código aberto para o Mule 4",
+  title: "Peças prontas para quem trabalha com Mule",
+  description: "Conectores de código aberto para o Mule 4, skills para o Claude Code, ferramentas e artigos. Você usa só o que precisa.",
+  lead: "Conectores, skills para o Claude Code, ferramentas e artigos. Tudo em código aberto, e você usa só o que precisa.",
+  see: "Ver as peças",
+  start: "Por onde começar",
+  hero: "Uma placa de circuito com um processador no centro, ligado por trilhas aos conectores, às skills, às ferramentas e ao blog.",
+  connectors: "Cada um funciona sozinho. Passe por eles e veja o que você escreve e o que sai do outro lado.",
+  all: "Todos os conectores",
+  parts: {
+    logger: ["Uma linha de log para cada evento, com o ID da chamada e o número do pedido.", "Você escreve o que aconteceu. O conector completa quem chamou, quando e de onde."],
+    errors: ["Uma resposta de erro certa para o cliente, sempre no mesmo formato.", "O cliente recebe um código e o ID para pedir ajuda. O motivo fica no seu log."],
+    audit: ["Uma linha com quem pediu, o que pediu, em qual registro e como terminou.", "Você acha quem tentou cancelar o pedido, e que não deu certo."],
+  },
+  write: "Você escreve",
+  inLog: "No log, encurtado",
+  client: "O cliente recebe, encurtado",
+  meet: (name: string) => `Conhecer o ${name}`,
+  skills: "Skills que seguem as suas regras",
+  skillsText: "Seis plugins para o Claude Code. Eles começam pelos requisitos, escrevem o contrato antes do código e testam cada endpoint. E você acrescenta, troca ou desliga regras, sem mexer na skill.",
+  install: "Instalar as skills",
+  yourRules: "Usar as suas regras",
+  yourRule: "sua regra",
+  rulesDrawing: "Um notebook com o Claude Code e, ao lado, um cartão com a sua regra encaixando no soquete.",
+  ruleFile: "Você escreve: engineering/profile.yaml, encurtado",
+  howLong: "Por quanto tempo lembrar uma chave repetida?",
+  oneLine: ["24 h", "Pedido de uma linha", "O agente escolheu sozinho."],
+  withRule: ["48 h", "Pedido com a sua regra", "Virou o requisito R13, com teste."],
+  session: `Da <a href="https://github.com/tenavu/site/blob/main/recordings/skills-report.md">sessão gravada em 13 de dezembro</a>: 15 requisitos, 18 testes e 7 decisões devolvidas para nós.`,
+  does: {
+    "api-first": "numera os requisitos e confere cada um no fim",
+    "api-contracts": "começa pelo contrato, em OpenAPI ou RAML",
+    "integration-patterns": "acha onde uma mensagem repetida causa dano",
+    "resilience-patterns": "acha onde um sistema lento derruba a aplicação",
+    "engineering-profile": "aplica as regras do seu projeto",
+    "mule-engineering": "escreve flows, DataWeave e testes MUnit",
+  },
+  tools: "Ferramentas",
+  toolsText: "Programas pequenos que rodam no seu computador.",
+  secure: "Criptografa o valor de uma propriedade. A chave e o valor não saem da sua máquina.",
+  typed: "Você digita",
+  typedText: "Valor      some value to encrypt\nAlgoritmo  Blowfish, CBC",
+  ready: "Pronto para colar",
+  useSecure: "Usar o Secure Properties",
+  case: "O pagamento passou. A entrega não saiu.",
+  caseText: "O cliente recebeu “pedido recebido”. Depois da resposta, a transportadora recusou o pedido de entrega. Ele liga com o número do pedido, e uma busca por esse número mostra onde parou.",
+  follow: "Seguir o pedido",
+  search: "Busca no log:",
+  count: `Só com o Mule, ${hits.plain} de ${after.plain.lines.length} linhas tinham esse número. Com os conectores, ${hits.tenavu} de ${after.tenavu.events.length}.`,
+  storyWords: {
+    aria: "O pedido sobe pela placa: sai do celular, que mostra pedido recebido, passa pela Experience, pela Process, pela fila e pela System. O cartão é aprovado. Depois da resposta, a transportadora recusa o pedido de entrega.",
+    card: "cartão",
+    queue: "fila",
+    carrier: "transportadora",
+    phone: "Pedido recebido",
+  },
+  blog: "Padrões, testes e entrega no Mule, com código. Os artigos ficam em brunosouzas.com.",
+  allArticles: "Todos os artigos",
+  paths: [
+    ["example", "Quero ver funcionando", "Uma API de pagamentos com os três conectores, para abrir no Anypoint Studio.", "Rodar o exemplo"],
+    ["application", "Já tenho uma aplicação", "Escolha um conector e siga o guia dele, da dependência ao primeiro teste.", "Escolher um conector"],
+    ["claude", "Uso o Claude Code", "Instale os plugins e faça o primeiro pedido.", "Instalar as skills"],
+    ["password", "Preciso criptografar uma senha", "Rode o Secure Properties no seu computador.", "Abrir a ferramenta"],
+  ],
+  help: "Falta uma peça? Ajude a fazer.",
+  helpText: "O código é aberto, e toda mudança passa por revisão antes de entrar. Você não precisa programar para ajudar: contar o que deu errado já serve. Para mudar o código, abra uma issue, faça um fork e envie o pull request.",
+  issue: "Abrir uma issue",
+  contribute: "Como contribuir",
+};
+const t = { en, pt }[lang];
+
+const panels = {
+  logger: [
+    shown(lang, `${t.write}: ${API}`, tall(cut(API, 'message="Payment received"', "/>")), { lit: ["Payment received", "payload.orderId"] }),
+    shown(lang, t.inLog, json(only(start, "body", "tenavu.business.key", "tenavu.correlation_id", "http.request.method", "tenavu.client.id")), {
+      lit: ["Payment received", `"${start["tenavu.business.key"]}"`],
+    }),
+  ],
+  errors: [
+    shown(lang, `${t.write}: ${TABLE}`, `rows:\n${row}`, { lit: ["PAYMENT:OVER_LIMIT"] }),
+    shown(lang, t.client, json(only(answers["over the limit"], "title", "status", "code", "correlationId"))),
+  ],
+  audit: [
+    shown(lang, `${t.write}: ${FLOW.split("/").pop()}`, tall(audited[0]), { lit: ['action="cancel"', 'outcome="failure"'] }),
+    shown(
+      lang,
+      t.inLog,
+      json(only(line, "tenavu.audit.client.id", "tenavu.audit.action", "tenavu.audit.resource.type", "tenavu.audit.resource.id", "tenavu.outcome")),
+      { lit: ['"cancel"', '"failure"'] },
+    ),
+  ],
+};
+const pages = {
+  logger: url(lang, "/logger/"),
+  errors: url(lang, "/errors/"),
+  audit: url(lang, "/audit/"),
+  skills: url(lang, "/skills/"),
+  tools: url(lang, "/tools/"),
+  blog: url(lang, "/blog/"),
+};
+/** Four articles, one of each kind: patterns, resilience, design and delivery. */
+const LATEST = ["integration-patterns-in-mulesoft", "circuit-breaker-in-mulesoft", "solid-in-mulesoft", "mulesoft-cloudhub-deploy-approvals"];
+const latest = LATEST.map((slug) => ARTICLES.find((one) => one.slug === slug)!);
+const date = (day: string) =>
+  new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(day));
+const short = (name: string) => name.replace("tenavu-", "").replace(/^./, (c) => c.toUpperCase());
+---
+
+<Page lang={lang} path="/" title={t.page} description={t.description}>
+  <div class="hero">
+    <div class="in w">
+      <div class="say">
+        <h1>{t.title}</h1>
+        <p>{t.lead}</p>
+        <div class="go">
+          <a class="btn on" href="#connectors">{t.see}</a>
+          <a class="btn" href={url(lang, "/start/")}>{t.start}</a>
+        </div>
+      </div>
+      <Fragment
+        set:html={hero({
+          aria: t.hero,
+          pages,
+          tools: t.tools,
+          lines: [{ text: "> POST /orders" }, { text: "R1 R2 R3", accent: true }, { text: "18 tests" }, { text: "BUILD SUCCESS" }],
+        })}
+      />
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+  <section class="pcb" id="connectors">
+    <Fragment set:html={etch()} />
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{ui.connectors}</h2>
+          <p>{t.connectors}</p>
+        </div>
+        <a class="more" href={url(lang, "/connectors/")}>{t.all}</a>
+      </div>
+      <div class="slots">
+        <div role="tablist" aria-label={ui.connectors}>
+          {
+            CONNECTORS.map((item, i) => (
+              <button
+                role="tab"
+                data-href={url(lang, item.page)}
+                id={`tab-${item.key}`}
+                aria-controls={`p-${item.key}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                <b>{short(item.name)}</b>
+                <span>{t.parts[item.product!][0]}</span>
+                <Fragment set:html={one(item.product!)} />
+              </button>
+            ))
+          }
+        </div>
+        <div class="free" aria-hidden="true" set:html={one(null)} />
+      </div>
+      <svg class="wire" aria-hidden="true"><path class="k"></path><path class="c"></path></svg>
+      <div class="panels">
+        {
+          CONNECTORS.map((item, i) => (
+            <div role="tabpanel" id={`p-${item.key}`} aria-labelledby={`tab-${item.key}`} hidden={i !== 0}>
+              <div class="pair">
+                <Fragment set:html={panels[item.product!][0]} />
+                <span class="join" aria-hidden="true" />
+                <Fragment set:html={panels[item.product!][1]} />
+              </div>
+              <p class="so">
+                {t.parts[item.product!][1]} <a href={url(lang, item.page)}>{t.meet(short(item.name))}</a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="fine" set:html={`${ui.versionToTry(CONNECTORS[0]!.version)} Mule 4.9+, Java 17.`} />
+    </div>
+  </section>
+  <section class="sk" id="skills">
+    <div class="w sec">
+      <div class="half">
+        <div>
+          <h2>{t.skills}</h2>
+          <p>{t.skillsText}</p>
+          <div class="go">
+            <a class="btn on" href={`${url(lang, "/skills/")}#install`}>{t.install}</a>
+            <a class="btn" href={url(lang, docPath("skills", "your-rules"))}>{t.yourRules}</a>
+          </div>
+        </div>
+        <Fragment
+          set:html={rules(t.yourRule, t.rulesDrawing, [
+            { text: "> POST /orders" },
+            { text: "R1 R2 R3 ... R15", accent: true },
+            { text: "R13: ACME-IDEM-1", accent: true },
+            { text: "18 tests" },
+            { text: "BUILD SUCCESS" },
+          ])}
+        />
+      </div>
+      <div class="pair">
+        <Fragment set:html={shown(lang, t.ruleFile, RULE, { lit: ["ACME-IDEM-1", "48 hours"] })} />
+        <span class="join" aria-hidden="true"></span>
+        <div class="cmp">
+          <p>{t.howLong}</p>
+          <dl>
+            <div>
+              <dt>{t.oneLine[0]}</dt>
+              <dd><b>{t.oneLine[1]}</b>{t.oneLine[2]}</dd>
+            </div>
+            <div class="on">
+              <dt>{t.withRule[0]}</dt>
+              <dd><b>{t.withRule[1]}</b>{t.withRule[2]}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <p class="src" set:html={t.session} />
+      <ul>{PLUGINS.map((name) => <li><code>{name}</code> {t.does[name]}</li>)}</ul>
+    </div>
+  </section>
+  <section class="tl" id="tools">
+    <div class="w sec half">
+      <Fragment set:html={toolsBoard()} />
+      <div>
+        <h2>{t.tools}</h2>
+        <p>{t.toolsText}</p>
+        <h3>Secure Properties</h3>
+        <p>{t.secure}</p>
+        <div class="turn">
+          <Fragment set:html={shown(lang, t.typed, t.typedText)} />
+          <span class="join" aria-hidden="true"></span>
+          <Fragment set:html={shown(lang, t.ready, `db.password=${RESULT}`, { lit: [RESULT] })} />
+        </div>
+        <a class="more" href={url(lang, "/tools/secure-properties/")}>{t.useSecure}</a>
+      </div>
+    </div>
+  </section>
+  <section class="case" id="case">
+    <div class="w">
+      <div class="tell">
+        <h2>{t.case}</h2>
+        <p>{t.caseText}</p>
+        <a class="more" href={url(lang, "/logger/")}>{t.follow}</a>
+      </div>
+      <Fragment set:html={story(t.storyWords)} />
+      <div class="find">
+        <p>{t.search} <code>{ORDER}</code></p>
+        <ol>
+          {
+            trail.map(({ event, more, state }) => (
+              <li class={state}>
+                <b>{LAYERS[String(event.app)]}</b>
+                {String(event.body)}
+                {more ? `, ${more}` : ""}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="count">{t.count}</p>
+      </div>
+    </div>
+  </section>
+  <section class="w sec" id="blog">
+    <div class="top">
+      <div>
+        <h2>Blog</h2>
+        <p>{t.blog}</p>
+      </div>
+      <a class="more" href={url(lang, "/blog/")}>{t.allArticles}</a>
+    </div>
+    <div class="arts">
+      {
+        latest.map((article) => (
+          <a href={`${SITE}blog/${article.slug}/`}>
+            <img src={`/blog/${article.cover}`} alt="" width="800" height="420" loading="lazy" />
+            <h3>{article.title[lang]}</h3>
+            <p>{date(article.date)}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <section class="w sec" id="start">
+    <div class="top"><h2>{t.start}</h2></div>
+    <div class="paths">
+      {
+        t.paths.map(([id, name, what, go]) => (
+          <a href={`${url(lang, "/start/")}#${id}`}>
+            <b>{name}</b>
+            <span>{what}</span>
+            <em>{go}</em>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <section class="help" id="contribute">
+    <div class="w sec">
+      <div>
+        <h2>{t.help}</h2>
+        <p>{t.helpText}</p>
+        <div class="go">
+          <a class="btn on" href="https://github.com/tenavu/.github/issues/new">{t.issue}</a>
+          <a class="btn" href={url(lang, docPath("contribute", "index"))}>{t.contribute}</a>
+        </div>
+      </div>
+      <Fragment set:html={missing()} />
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>
+
+<script>
+  // The connectors are tabs: a click picks one, a second click opens its page. A wire runs from the module to its code.
+  const tabs = [...document.querySelectorAll<HTMLElement>("[role=tab]")];
+  const box = document.querySelector<SVGSVGElement>(".wire")!;
+  const [k, c] = [...box.querySelectorAll<SVGPathElement>("path")];
+  let shown: HTMLElement | null = null;
+  const draw = (tab: HTMLElement, grow: boolean) => {
+    const o = box.getBoundingClientRect();
+    const m = tab.querySelector(".one")!.getBoundingClientRect();
+    const p = document.getElementById(tab.getAttribute("aria-controls")!)!.querySelector(".code")!.getBoundingClientRect();
+    const x = m.left + m.width * 0.46 - o.left;
+    const y = m.bottom - 14 - o.top;
+    const end = p.top - o.top - 2;
+    const tx = Math.min(Math.max(x, p.left - o.left + 48), p.right - o.left - 56);
+    const mid = end - 34;
+    const s = Math.sign(tx - x);
+    const d = Math.abs(tx - x) < 2 ? `M${x} ${y} V${end}` : `M${x} ${y} V${mid - 14} Q${x} ${mid} ${x + s * 14} ${mid} H${tx - s * 14} Q${tx} ${mid} ${tx} ${mid + 14} V${end}`;
+    for (const path of [k!, c!]) {
+      path.setAttribute("d", d);
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = String(length);
+      if (grow) {
+        path.style.transition = "none";
+        path.style.strokeDashoffset = String(length);
+        path.getBoundingClientRect();
+        path.style.transition = "";
+      }
+      path.style.strokeDashoffset = "0";
+    }
+    shown = tab;
+  };
+  const pick = (tab: HTMLElement, focus = false) => {
+    const again = shown === tab;
+    for (const other of tabs) {
+      const on = other === tab;
+      other.setAttribute("aria-selected", String(on));
+      other.tabIndex = on ? 0 : -1;
+      document.getElementById(other.getAttribute("aria-controls")!)!.hidden = !on;
+    }
+    if (focus) tab.focus();
+    requestAnimationFrame(() => draw(tab, !again));
+  };
+  let wait: number | undefined;
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      if (tab.getAttribute("aria-selected") === "true" && tab.dataset.href) location.href = tab.dataset.href;
+      else pick(tab);
+    });
+    tab.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(wait);
+      wait = window.setTimeout(() => pick(tab), 90);
+    });
+    tab.addEventListener("pointerleave", () => clearTimeout(wait));
+    tab.addEventListener("keydown", (event) => {
+      const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[event.key];
+      if (!step) return;
+      event.preventDefault();
+      pick(tabs[(i + step + tabs.length) % tabs.length]!, true);
+    });
+  });
+  addEventListener("resize", () => shown && draw(shown, false));
+  if (tabs[0]) requestAnimationFrame(() => draw(tabs[0]!, true));
+</script>

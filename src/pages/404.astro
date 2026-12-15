@@ -5,18 +5,21 @@ import Page from "../layouts/Page.astro";
 ---
 
 <Page lang="en" path="/" title="tenavu: page not found" description="This page does not exist." missing>
-  <section class="in hero">
-    <h1>This page does not exist.</h1>
-    <p class="actions">
-      <a class="button" href="/">Go to the start</a>
-      <a class="button plain" href="/docs/">See the docs</a>
-    </p>
+  <section class="dhome">
+    <div class="w simple">
+      <h1>This page does not exist.</h1>
+      <div class="go">
+        <a class="btn on" href="/">Go to the start</a>
+        <a class="btn" href="/docs/">See the docs</a>
+      </div>
+    </div>
   </section>
-  <section class="in band" lang="pt-BR">
+  <div class="edge thin" aria-hidden="true"></div>
+  <section class="w sec" lang="pt-BR">
     <h2>Esta página não existe.</h2>
-    <p class="actions">
-      <a class="button" href="/pt/">Ir para o início</a>
-      <a class="button plain" href="/pt/docs/">Ver as docs</a>
-    </p>
+    <div class="go">
+      <a class="btn on" href="/pt/">Ir para o início</a>
+      <a class="btn" href="/pt/docs/">Ver as docs</a>
+    </div>
   </section>
 </Page>

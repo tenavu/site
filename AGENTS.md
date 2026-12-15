@@ -27,7 +27,8 @@ Article: none
 - Never invent. A page says only what the connector's repository, tenavu-examples, tenavu-tests or a recorded run shows. What was not tested is listed as not tested.
 - The code in a page comes from a file in `examples/` or a recording, through a snippet. A short fragment that is in neither may be written by hand, and then the page does not say that it is in the example.
 - When a page names a setting of Anypoint Platform, it links to MuleSoft's own documentation and says only how the connector fits.
-- CloudHub 2.0 comes first. Mule Community Edition is a note.
+- The connectors are made for CloudHub 2.0, so the docs are not split by platform and never name Mule Community Edition. Deploying an application is MuleSoft's: link its documentation and say only what the connector asks for.
+- The look comes from signwright: the board scenes are drawn with `@brunosouzas/signwright/iso` in `src/drawings/board.ts`, and the colours of the products are its `iso` tokens. Each item of the family (name, role, version, links) has one file in `src/items/`, which the home, the catalogues, its page and the docs menu read.
 - Pages are short, with one goal each, in plain words.
 - A pull request runs with no secret and deploys nothing. The Cloudflare token is in the environment `production`, which accepts only `main`: it can change every Worker of the account. The job that has it runs no code of this repository and takes only `dist` from the build.
 - The site is never connected to Cloudflare by its Git integration (Workers Builds): the deploy is in the CI.
