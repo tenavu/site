@@ -89,6 +89,18 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
         <a href={url(lang, CONTRIBUTE)}>{ui.contributeMenu}</a>
         <a href="https://github.com/tenavu">GitHub</a>
       </nav>
+      <a class="to-top" href="#top" aria-label={ui.toTop} title={ui.toTop}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
     </footer>
+    <script>
+      // A link to another site opens in a new tab, so the reader keeps this one.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href^='http']")) {
+        if (link.host !== location.host) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+      }
+    </script>
   </body>
 </html>

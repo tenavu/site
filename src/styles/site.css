@@ -70,7 +70,7 @@ pre{margin:0;padding:14px 16px;font-size:13px;line-height:1.65;overflow-x:auto}m
 /* contribute */
 .help{background:#A9DCD6;color:var(--k);border-top:3px solid var(--k);overflow:hidden}.help>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}.help p{margin-top:14px;max-width:32em}
 .help ol{margin:0;padding:0;list-style:none}.help li{padding:16px 0;border-top:1px solid #12121244;display:grid;grid-template-columns:9em 1fr;gap:16px}.help li:last-child{border-bottom:1px solid #12121244}
-footer{padding-block:44px;font-size:15px;color:var(--mute)}footer p+p{margin-top:6px}footer nav{margin:20px 0 0;flex-wrap:wrap;gap:8px 24px;justify-content:flex-start}footer nav a{font-size:15px;font-weight:400;text-decoration:underline}
+footer{position:relative;padding-block:44px;font-size:15px;color:var(--mute)}footer p+p{margin-top:6px}footer nav{margin:20px 0 0;flex-wrap:wrap;gap:8px 24px;justify-content:flex-start}footer nav a{font-size:15px;font-weight:400;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.pulse{opacity:1;stroke-dasharray:5 95;animation:run 3.2s calc(var(--i)*.45s) infinite linear}.drop{animation:drop 2.8s infinite ease-in-out}.join::after{content:"";position:absolute;inset:0;width:22px;background:#fff;animation:go 1.6s infinite linear}
 @keyframes run{from{stroke-dashoffset:5}to{stroke-dashoffset:-95}}@keyframes drop{0%,100%{transform:none}50%{transform:translateY(34px)}}@keyframes go{from{transform:translateX(-30px)}to{transform:translateX(70px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -182,3 +182,6 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px
 .checks{list-style:none;margin:12px 0 0;padding:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}.checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:10px 16px;border-top:1px solid var(--line)}.checks li:first-child{border:0}.checks a{font:13px var(--ds-font-mono);overflow-wrap:anywhere}
 @media(max-width:700px){.checks li{grid-template-columns:minmax(0,1fr)}}
 .simple{padding-block:56px 40px}.simple h1{max-width:18em}.simple .lead{max-width:34em}
+
+/* Back to the top, at the end of every page. */
+.to-top{position:absolute;right:var(--g);bottom:44px;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--k);border-radius:50%;background:#fff;color:var(--k)}.to-top:hover{background:#F6E6C4}
