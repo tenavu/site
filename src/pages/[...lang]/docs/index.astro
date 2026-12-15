@@ -8,6 +8,8 @@ import { CONNECTORS as ITEMS, type Product as Piece } from "../../../items";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
 const { lang } = Astro.props as { lang: Lang };
 const ui = UI[lang];
+/** The order of the whole site: the three connectors, then the skills. */
+const ORDER = ["logger", "errors", "audit", "skills"];
 const CONTRIBUTE = url(lang, docPath("contribute", "index"));
 const CONTRACT = url(lang, docPath("contribute", "contract"));
 const t = {
@@ -51,7 +53,7 @@ const t = {
   <section class="w sec">
     <div class="dcards">
       {
-        PRODUCTS.map((product) => {
+        [...PRODUCTS].sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key)).map((product) => {
           const piece = ITEMS.find((item) => item.key === product.key)?.product as Piece | undefined;
           const first = url(lang, docPath(product.key, "index"));
           return (
