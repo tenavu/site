@@ -1,8 +1,9 @@
 ---
-import Copy from "../../components/Copy.astro";
-import { inFile, shown } from "../../docs/code";
-import { LANGS, type Lang } from "../../i18n";
-import Page from "../../layouts/Page.astro";
+import Copy from "../../../components/Copy.astro";
+import { inFile, shown } from "../../../docs/code";
+import { safeBoard } from "../../../drawings/board";
+import { LANGS, type Lang, url } from "../../../i18n";
+import Page from "../../../layouts/Page.astro";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
 const { lang } = Astro.props as { lang: Lang };
@@ -56,6 +57,8 @@ const en = {
   appText: "The key does not go in the file. MuleSoft explains how the application gets it.",
   secure: "Secure Configuration Properties, at MuleSoft",
   protect: "Protect properties on CloudHub 2.0, at MuleSoft",
+  doneWhen: "Done when",
+  done: "the value shows as <code>![…]</code>, ready to paste into your properties file.",
 };
 const pt: typeof en = {
   title: "Criptografe uma senha sem colar ela em um site",
@@ -101,58 +104,74 @@ const pt: typeof en = {
   appText: "A chave não vai no arquivo. A MuleSoft explica como a aplicação a recebe.",
   secure: "Secure Configuration Properties, na MuleSoft",
   protect: "Proteger propriedades no CloudHub 2.0, na MuleSoft",
+  doneWhen: "Pronto quando",
+  done: "o valor aparece como <code>![…]</code>, pronto para colar no seu arquivo de propriedades.",
 };
 const t = { en, pt }[lang];
 ---
 
-<Page lang={lang} path="/tools/" title={`tenavu: ${t.name}`} description={t.description}>
-  <section class="in hero">
-    <h1>{t.title}</h1>
-    <p class="lead">{t.lead}</p>
-    <p class="actions">
-      <a class="button" href="#use">{t.use}</a>
-      <a class="button plain" href="https://github.com/tenavu/tenavu-tools">GitHub</a>
-    </p>
-  </section>
-  <section class="in band first">
-    <h2>{t.example}</h2>
-    <div class="split even">
-      <Fragment set:html={shown(lang, t.typed, t.fields)} />
-      <Fragment set:html={shown(lang, t.result, `db.password=${RESULT}`, { lit: [RESULT] })} />
-    </div>
-    <p class="note">{t.exampleNote}</p>
-  </section>
-  <section class="rule">
-    <div class="in band">
-      <h2>{t.why}</h2>
-      <p class="lead">{t.whyLead}</p>
-      <div class="split even">
-        <div>
-          <h3>{t.website}</h3>
-          <ul class="plain-list">{t.risks.map((text) => <li>{text}</li>)}</ul>
-        </div>
-        <div>
-          <h3>{t.machine}</h3>
-          <ul class="plain-list">{t.gains.map((text) => <li>{text}</li>)}</ul>
+<Page lang={lang} path="/tools/secure-properties/" title="tenavu: Secure Properties" description={t.description}>
+  <div class="ph tl">
+    <div class="w in">
+      <div class="say">
+        <p class="kick"><a href={url(lang, "/tools/")}>{t.name}</a> / Secure Properties</p>
+        <h1>{t.title}</h1>
+        <p class="lead">{t.lead}</p>
+        <div class="go">
+          <a class="btn on" href="#use">{t.use}</a>
+          <a class="btn" href="https://github.com/tenavu/tenavu-tools">GitHub</a>
         </div>
       </div>
-      <p class="note">{t.official} <a class="go" href={SECURE}>{t.read}</a></p>
-      <div class="notice">
+      <div class="art" set:html={safeBoard()} />
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+  <section class="w sec">
+    <div class="top"><div><h2>{t.example}</h2></div></div>
+    <div class="pair">
+      <Fragment set:html={shown(lang, t.typed, t.fields)} />
+      <span class="join" aria-hidden="true"></span>
+      <Fragment set:html={shown(lang, t.result, `db.password=${RESULT}`, { lit: [RESULT] })} />
+    </div>
+    <p class="src">{t.exampleNote}</p>
+  </section>
+  <section class="band paper">
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{t.why}</h2>
+          <p>{t.whyLead}</p>
+        </div>
+      </div>
+      <div class="sides">
+        <div class="side-bad">
+          <h3>{t.website}</h3>
+          <ul>{t.risks.map((text) => <li>{text}</li>)}</ul>
+        </div>
+        <div class="side-ok">
+          <h3>{t.machine}</h3>
+          <ul>{t.gains.map((text) => <li>{text}</li>)}</ul>
+        </div>
+      </div>
+      <p class="src">{t.official} <a href={SECURE}>{t.read}</a></p>
+      <div class="note">
         <h3>{t.used}</h3>
         <p>{t.usedText}</p>
       </div>
     </div>
   </section>
-  <section class="rule" id="use">
-    <div class="in band">
-      <h2>{t.use}</h2>
-      <p class="lead">{t.need}</p>
-      <ol class="steps">
-        <li>
-          <div>
-            <h3>{t.start}</h3>
-            <p>{t.startText}</p>
-          </div>
+  <section class="w sec" id="use">
+    <div class="top">
+      <div>
+        <h2>{t.use}</h2>
+        <p>{t.need}</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>{t.start}</h3>
+          <p>{t.startText}</p>
           <Fragment
             set:html={inFile(
               lang,
@@ -160,26 +179,25 @@ const t = { en, pt }[lang];
               "git clone https://github.com/tenavu/tenavu-tools.git\ncd tenavu-tools/secure-properties\npython3 server.py",
             )}
           />
-        </li>
-        <li>
-          <div>
-            <h3>{t.open}</h3>
-            <p>{t.openText}</p>
-          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>{t.open}</h3>
+          <p>{t.openText}</p>
           <Fragment set:html={inFile(lang, t.address, "http://127.0.0.1:8765")} />
-        </li>
-        <li>
-          <div>
-            <h3>{t.app}</h3>
-            <p>{t.appText}</p>
-          </div>
-          <div>
-            <p><a class="go" href={SECURE}>{t.secure}</a></p>
-            <p><a class="go" href={`${MULESOFT}cloudhub-2/ch2-protect-app-props`}>{t.protect}</a></p>
-          </div>
-        </li>
-      </ol>
-    </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>{t.app}</h3>
+          <p>
+            {t.appText} <a href={SECURE}>{t.secure}</a> · <a href={`${MULESOFT}cloudhub-2/ch2-protect-app-props`}>{t.protect}</a>
+          </p>
+        </div>
+      </li>
+    </ol>
+    <p class="done"><b>{t.doneWhen}</b><span set:html={t.done} /></p>
   </section>
   <Copy lang={lang} />
 </Page>

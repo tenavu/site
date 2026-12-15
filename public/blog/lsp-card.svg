@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="lsp-title lsp-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="lsp-title">Two adapters with identical plugs, swappable behind one contract</title>
+  <desc id="lsp-desc">Illustration. A box labelled contract has a socket on each side. Two identical plugs, one on the left and one on the right, point at the sockets.</desc>
+  <style>@font-face{font-family:'IBM Plex Mono';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="lsp-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#EED7A8"/>
+  <g clip-path="url(#lsp-frame)">
+    <g fill="none" stroke="#D8BF8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <g transform="translate(142 210) rotate(0)">
+      <path d="M-10000 0H-93.97" fill="none" stroke="#121212" stroke-width="36"/>
+      <path d="M-10000 0H-93.97" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+      <rect x="-93.97" y="-71" width="116.94" height="142" rx="20.88" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="22.97" y="-45.94" width="71" height="91.88" rx="6.26" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="41.76" y="-27.15" width="20.88" height="16.71" fill="#121212" stroke="none"/>
+      <rect x="41.76" y="10.44" width="20.88" height="16.71" fill="#121212" stroke="none"/>
+    </g>
+    <g transform="translate(658 210) rotate(180)">
+      <path d="M-10000 0H-93.97" fill="none" stroke="#121212" stroke-width="36"/>
+      <path d="M-10000 0H-93.97" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+      <rect x="-93.97" y="-71" width="116.94" height="142" rx="20.88" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="22.97" y="-45.94" width="71" height="91.88" rx="6.26" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="41.76" y="-27.15" width="20.88" height="16.71" fill="#121212" stroke="none"/>
+      <rect x="41.76" y="10.44" width="20.88" height="16.71" fill="#121212" stroke="none"/>
+    </g>
+    <rect x="292" y="44" width="216" height="320" rx="20" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="318" cy="70" r="8" fill="#121212" stroke="none"/>
+    <rect x="292" y="158" width="44" height="104" rx="8" fill="#D7D1C5" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="464" y="158" width="44" height="104" rx="8" fill="#D7D1C5" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="400" y="123" font-size="33" font-weight="700" font-family="IBM Plex Mono" text-anchor="middle" fill="#121212" stroke="none">contract</text>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle"/>
+</svg>

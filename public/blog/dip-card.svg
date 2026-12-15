@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="dip-title dip-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="dip-title">Adapters shaped to the port the business flow defines</title>
+  <desc id="dip-desc">Illustration. A large chip labelled business has two sockets on its lower edge. Below, two plugs of the same shape point at them.</desc>
+  <style>@font-face{font-family:'IBM Plex Sans';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="dip-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#dip-frame)">
+    <g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M700 -74h17M700 -24.4h17M700 25.2h17M700 74.8h17M700 124.4h17M700 174h17M100 -74h-17M100 -24.4h-17M100 25.2h-17M100 74.8h-17M100 124.4h-17M100 174h-17" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="100" y="-108" width="600" height="316" rx="20" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="126" cy="-82" r="8" fill="#121212" stroke="none"/>
+    <rect x="197" y="163" width="106" height="54" rx="8" fill="#D7D1C5" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(250 346) rotate(270)">
+      <path d="M-10000 0H-86.03" fill="none" stroke="#121212" stroke-width="36"/>
+      <path d="M-10000 0H-86.03" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+      <rect x="-86.03" y="-65" width="107.06" height="130" rx="19.12" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="21.03" y="-42.06" width="65" height="84.12" rx="5.74" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="38.24" y="-24.85" width="19.12" height="15.29" fill="#121212" stroke="none"/>
+      <rect x="38.24" y="9.56" width="19.12" height="15.29" fill="#121212" stroke="none"/>
+    </g>
+    <rect x="497" y="163" width="106" height="54" rx="8" fill="#D7D1C5" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(550 346) rotate(270)">
+      <path d="M-10000 0H-86.03" fill="none" stroke="#121212" stroke-width="36"/>
+      <path d="M-10000 0H-86.03" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+      <rect x="-86.03" y="-65" width="107.06" height="130" rx="19.12" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="21.03" y="-42.06" width="65" height="84.12" rx="5.74" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="38.24" y="-24.85" width="19.12" height="15.29" fill="#121212" stroke="none"/>
+      <rect x="38.24" y="9.56" width="19.12" height="15.29" fill="#121212" stroke="none"/>
+    </g>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="400" y="69.17" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">business</text>
+  </g>
+</svg>

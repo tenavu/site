@@ -18,7 +18,7 @@ const item = CONNECTORS.find((one) => one.key === key)!;
 const ui = UI[lang];
 /** The guide that puts it in an application that already exists. */
 const GUIDE = { logger: "install", audit: "install", errors: "existing-application" } as const;
-const add = url(lang, `/start/?with=${key}#application`);
+const add = url(lang, "/start/#application");
 ---
 
 <Page lang={lang} path={item.page} title={`${item.name}: ${item.role[lang].replace(/^./, (c) => c.toLowerCase()).replace(/\.$/, "")}`} description={text.description}>

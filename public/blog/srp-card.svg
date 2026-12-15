@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="srp-title srp-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="srp-title">One flow orchestrates three sub-flows, each with its own owner</title>
+  <desc id="srp-desc">Illustration. A thick line with three stops. Under each stop hangs a chip with one job: a shield with a check mark, a dollar sign and a server.</desc>
+  <style>@font-face{font-family:'IBM Plex Sans';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,AAEAAAANAIAAAwBQR1BPU0R0THUAAAD8AAAAHkdTVUKTDYICAAABgAAAADRPUy8yam6KqQAAAiAAAABgY21hcAAMAHcAAAG0AAAANGdhc3AAGAAjAAAA7AAAABBnbHlmhfR3wQAAAoAAAACWaGVhZDQjI+gAAAHoAAAANmhoZWELQQZRAAABXAAAACRobXR4BDEAQAAAAOQAAAAIbG9jYQBLAAAAAADcAAAABm1heHAAEwC8AAABHAAAACBuYW1lGRgz9QAAAxgAAAFqcG9zdP/BAGQAAAE8AAAAIAAAAAAASwAAAdgAIAJZACAAAQADAAgACgAQAAf//wAPAAEAAAAKABwAHAABREZMVAAIAAQAAAAA//8AAAAAAAAAAQAAAAIAVAAHAGYABQABAAAAAAAAAAAAAAAAAAQAAQADAAAAAAAA/74AZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAQB/u0AAAiU/s3+zQhwAAEAAAAAAAAAAAAAAAAAAAACAAEAAAAKADIAMgAEREZMVAAeY3lybAAaZ3JlawAabGF0bgAaAAAAAAAEAAAAAP//AAAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAAJP//AAAAJP///90AAQAAAAAAAQAAAAMBiWXmGxZfDzz1AAkD6AAAAADm4v0VAAAAAObi4Pn+zf7tCHAEfgABAAkAAgAAAAAAAAAEAm4CvAAFAAACigJYAAAASwKKAlgAAAFeAGQBOwgBAgsIAwUCAwACAwAAAAEAAAAAAAAAAAAAAABJQk0gASAAJAAkAwz/JAEsBAEBEyAAAZ8AAAAAAg0CugAAACAAAgADACD/rgIvAwwAIQAoAC8AABc1LgEnNx4BFzUuATU0Njc1MxUeARcHLgEnFR4BFRQGBxUDFBYXNQ4BEzQmJxU+AfpMaCZaHUYqcWJlYXI8WiFbEjIkamVfZK4jJiYj5xorIyJSXAc4KlIeJwa0F2JJT2QLXl4HLSZSFCAIphhaTUpwEWACRh0gC5QIJ/69FikNngorAAAAAAAABwBaAAMAAQQJAAAAWgC2AAMAAQQJAAEAGgCcAAMAAQQJAAIACACUAAMAAQQJAAMANgBeAAMAAQQJAAQAJAA6AAMAAQQJAAUAGgAgAAMAAQQJAAYAIAAAAEkAQgBNAFAAbABlAHgAUwBhAG4AcwAtAEIAbwBsAGQAVgBlAHIAcwBpAG8AbgAgADMALgAwADAANgBJAEIATQAgAFAAbABlAHgAIABTAGEAbgBzACAAQgBvAGwAZAAzAC4AMAAwADYAOwBJAEIATQAgADsASQBCAE0AUABsAGUAeABTAGEAbgBzAC0AQgBvAGwAZABCAG8AbABkAEkAQgBNACAAUABsAGUAeAAgAFMAYQBuAHMAQwBvAHAAeQByAGkAZwBoAHQAIAAyADAAMQA4ACAASQBCAE0AIABDAG8AcgBwAC4AIABBAGwAbAAgAHIAaQBnAGgAdABzACAAcgBlAHMAZQByAHYAZQBkAC4AAA==) format('truetype')}</style>
+  <defs>
+    <clipPath id="srp-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#srp-frame)">
+    <g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M-20 62L820 62" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 62L140 140" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="140" cy="62" r="26" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M400 62L400 140" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="400" cy="62" r="26" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M660 62L660 140" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="660" cy="62" r="26" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 154v-17M140 154v-17M200 154v-17M80 342v17M140 342v17M200 342v17" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="46" y="154" width="188" height="188" rx="20" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="180" r="8" fill="#121212" stroke="none"/>
+    <g transform="translate(140 248) scale(0.78)" stroke="#121212" stroke-width="12.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -74L62 -54V-2C62 38 32 60 0 74C-32 60 -62 38 -62 -2V-54ZM-27 -2L-7 18L29 -22" fill="none"/>
+    </g>
+    <path d="M340 154v-17M400 154v-17M460 154v-17M340 342v17M400 342v17M460 342v17" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="306" y="154" width="188" height="188" rx="20" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="332" cy="180" r="8" fill="#121212" stroke="none"/>
+    <path d="M600 154v-17M660 154v-17M720 154v-17M600 342v17M660 342v17M720 342v17" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="566" y="154" width="188" height="188" rx="20" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="592" cy="180" r="8" fill="#121212" stroke="none"/>
+    <g transform="translate(660 248) scale(0.73)" stroke="#121212" stroke-width="13.79" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-64 -54H64V-8H-64ZM-64 8H64V54H-64ZM38 -31H39M38 31H39" fill="none"/>
+    </g>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="400" y="282.08" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">$</text>
+  </g>
+</svg>

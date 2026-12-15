@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="gf-title gf-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="gf-title">GitFlow branches whose names tell the pipeline what to do</title>
+  <desc id="gf-desc">Illustration. Two thick lines, main above and develop below. A branch leaves develop and joins main, and the next stop on main is green with a check mark.</desc>
+  <style>@font-face{font-family:'IBM Plex Mono';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="gf-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#D3DFA8"/>
+  <g clip-path="url(#gf-frame)">
+    <g fill="none" stroke="#B9C78A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M-20 117L820 117" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-20 300L820 300" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M283 300L466 117" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="283" cy="300" r="36" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="466" cy="117" r="36" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="658" cy="117" r="36" fill="#3DDC84" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(658 117) scale(2.77)" stroke="none">
+      <path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <text x="34" y="84" font-size="34" font-weight="700" font-family="IBM Plex Mono" text-anchor="start" fill="#121212" stroke="none">main</text>
+      <text x="34" y="360" font-size="34" font-weight="700" font-family="IBM Plex Mono" text-anchor="start" fill="#121212" stroke="none">develop</text>
+    </g>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle"/>
+</svg>

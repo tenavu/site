@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="pt-title pt-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="pt-title">One versioned template stamps the same pipeline into every application</title>
+  <desc id="pt-desc">Illustration. A large stop labelled v1.1.0 feeds three lines, each with the same three stops.</desc>
+  <style>@font-face{font-family:'IBM Plex Sans';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,AAEAAAAOAIAAAwBgR0RFRgAPAAIAAAEIAAAAFEdQT1MHDu5lAAACpAAAALxHU1VCkw2CAgAAAZQAAAA0T1MvMmp4ivsAAAJEAAAAYGNtYXAARgEOAAACAAAAAERnYXNwABgAIwAAAPgAAAAQZ2x5Zh6U0tUAAANgAAAA1mhlYWQ0IyPoAAAByAAAADZoaGVhC0EGVAAAAXAAAAAkaG10eAnYAK4AAAEcAAAAFGxvY2EAaACoAAAA7AAAAAxtYXhwABYAvAAAATAAAAAgbmFtZRkYM/UAAAQ4AAABanBvc3T/wQBkAAABUAAAACAAAAAAABUAPQBTAGsAAQADAAgACgAQAAf//wAPAAEAAAAMAAAAAAAAAAEAAQABAAEB2AAgAhoACQJYAB8CWAAjATYAQwABAAAABQBUAAcAZgAFAAEAAAAAAAAAAAAAAAAABAABAAMAAAAAAAD/vgBkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAABAH+7QAACJT+zf7NCHAAAQAAAAAAAAAAAAAAAAAAAAUAAQAAAAoAMgAyAARERkxUAB5jeXJsABpncmVrABpsYXRuABoAAAAAAAQAAAAA//8AAAAAAAEAAAADAYlb9tD4Xw889QAJA+gAAAAA5uL9FQAAAADm4uD5/s3+7QhwBH4AAQAJAAIAAAAAAAAAAAACAAAAAwAAABQAAwABAAAAFAAEADAAAAAIAAgAAgAAAC4AMQB2//8AAAAuADAAdv///9b/0v+LAAEAAAAAAAAAAAAEAm4CvAAFAAACigJYAAAASwKKAlgAAAFeAGQBOwgBAgsIAwUCAwACAwAAAAEAAAAAAAAAAAAAAABJQk0gASAALgB2Awz/JAEsBAEBEyAAAZ8AAAAAAg0CugAAACAAAgABAAAACgAwAEIABERGTFQAGmN5cmwAGmdyZWsAGmxhdG4AGgAEAAAAAP//AAEAAAABa2VybgAIAAAAAwAAAAEAAgADAFAAUAAIAAIACAACAC4ACgACAFYABAAAAGQAFgABAAMAAP/QAAAAAQABAAQAAQAAAAAAAgACABQABAAAAEAAOAABAAIAAP/QAAEAAQABAAIACAABAAgAAgAQAAAAAAAeABYAAQACAAEAAQAEAAEABAABAAEAAgAAAAEACQAAAhECDQAJAAAzAzMfATM/ATMDtaySQTEIMT+MrAIN1L6+1P3zAAIAH//0AjkCxgALABkAAAUiJjU0NjMyFhUUBicyNj0BNCYjIgYdARQWASyJhISJiYSEiTwuLjw8Li4Mvqurvr6rq75/WFCEUFhYUIRQWAAAAQAjAAACRAK6AAsAADM1MxEjByc3MxEzFV68CY5gp+aUeQHUukvc/b95AAABAEP/9QDzAKkADQAAFyImPQE0NjMyFh0BFAabLSsrLS0rKwstIxQjLS0jFCMtAAAAAAAABwBaAAMAAQQJAAAAWgC2AAMAAQQJAAEAGgCcAAMAAQQJAAIACACUAAMAAQQJAAMANgBeAAMAAQQJAAQAJAA6AAMAAQQJAAUAGgAgAAMAAQQJAAYAIAAAAEkAQgBNAFAAbABlAHgAUwBhAG4AcwAtAEIAbwBsAGQAVgBlAHIAcwBpAG8AbgAgADMALgAwADAANgBJAEIATQAgAFAAbABlAHgAIABTAGEAbgBzACAAQgBvAGwAZAAzAC4AMAAwADYAOwBJAEIATQAgADsASQBCAE0AUABsAGUAeABTAGEAbgBzAC0AQgBvAGwAZABCAG8AbABkAEkAQgBNACAAUABsAGUAeAAgAFMAYQBuAHMAQwBvAHAAeQByAGkAZwBoAHQAIAAyADAAMQA4ACAASQBCAE0AIABDAG8AcgBwAC4AIABBAGwAbAAgAHIAaQBnAGgAdABzACAAcgBlAHMAZQByAHYAZQBkAC4AAA==) format('truetype')}</style>
+  <defs>
+    <clipPath id="pt-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#A9DCD6"/>
+  <g clip-path="url(#pt-frame)">
+    <g fill="none" stroke="#88C4BD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M-20 210L820 210" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192 210L309 93L820 93" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192 210L309 327L820 327" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="167" cy="210" r="70" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="392" cy="93" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="525" cy="93" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="658" cy="93" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="392" cy="210" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="525" cy="210" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="658" cy="210" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="392" cy="327" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="525" cy="327" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="658" cy="327" r="28" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="167" y="219.94" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">v1.1.0</text>
+  </g>
+</svg>

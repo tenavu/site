@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="cd-title cd-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="cd-title">The same artifact climbs from test to uat to prod, past an approval and a health check</title>
+  <desc id="cd-desc">Illustration. A thick line climbs in three steps through the stops test, uat and prod. Before prod it goes through an open door, and the prod stop is green with a check mark.</desc>
+  <style>@font-face{font-family:'IBM Plex Mono';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="cd-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#B9DEC3"/>
+  <g clip-path="url(#cd-frame)">
+    <g fill="none" stroke="#98C6A5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M-20 333L208 333L283 258L417 258L508 167L820 167" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="142" cy="333" r="36" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="358" cy="258" r="36" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M566 49V109M566 225V285" fill="none" stroke="#121212" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="690" cy="167" r="44" fill="#3DDC84" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(690 167) scale(3.38)" stroke="none">
+      <path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <text x="142" y="276" font-size="34" font-weight="700" font-family="IBM Plex Mono" text-anchor="middle" fill="#121212" stroke="none">test</text>
+      <text x="358" y="200" font-size="34" font-weight="700" font-family="IBM Plex Mono" text-anchor="middle" fill="#121212" stroke="none">uat</text>
+      <text x="690" y="96" font-size="34" font-weight="700" font-family="IBM Plex Mono" text-anchor="middle" fill="#121212" stroke="none">prod</text>
+    </g>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="ocp-title ocp-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="ocp-title">A new payment method arrives as a new line, the router stays locked</title>
+  <desc id="ocp-desc">Illustration. A large chip with a closed padlock feeds three lines. Two have a plain stop and the third, the new one, ends in a card labelled pix.</desc>
+  <style>@font-face{font-family:'IBM Plex Mono';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,AAEAAAAOAIAAAwBgR0RFRgARAAQAAAEUAAAAFkdQT1NEdEx1AAABLAAAAB5HU1VCI3YkggAAAbAAAAAuT1MvMmqlyu0AAAJcAAAAYGNtYXAAhAFLAAACGAAAAERnYXNwABgAIwAAAQQAAAAQZ2x5ZhTRWhcAAAK8AAAA+mhlYWQsg7mKAAAB4AAAADZoaGVhBU4AFAAAAYwAAAAkaG10eALNAFsAAADsAAAACmxvY2EApABdAAAA+AAAAAptYXhwADgCYgAAAUwAAAAgbmFtZRkONAoAAAO4AAABanBvc3T/nwBlAAABbAAAACACWAAgAF4AOwAXAAAAAAAAACcAXQB9AAAAAQADAAgACgAQAAf//wAPAAEAAAAMAAAAAAAAAAIAAQABAAMAAQAAAAEAAAAKABwAHAABREZMVAAIAAQAAAAA//8AAAAAAAAAAQAAAAQB+AAqAGgABgABAAAAAAAAAAAAAAAAAAMAAQADAAAAAAAA/5wAZAAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAQB/u0AAAJY/s3+zQJ9AAEAAAAAAAAAAAAAAAAAAAABAAEAAAAKACwALAADREZMVAAYY3lybAAUbGF0bgAUAAAAAAAEAAAAAP//AAAAAAAAAAEAAAACAUf73iJsXw889QAJA+gAAAAA5g1ILQAAAADmDSwQ/s3+ogJ9BH4AAQAJAAIAAAAAAAAAAAACAAAAAwAAABQAAwABAAAAFAAEADAAAAAIAAgAAgAAAGkAcAB4//8AAABpAHAAeP///5j/kv+LAAEAAAAAAAAAAAAEAlgCvAAFAAACigJYAAAASwKKAlgAAAFeAGQBNQgJAgsICQUCAwACAwAAAAEAAAAAAAAAAAAAAABJQk0gASAAaQB4Awz/JAEsBAEBE2AAAZcAAAAAAgQCugAAACAAAwACAF4AAAIuAu8ADQAXAAABIiY9ATQ2MzIWHQEUBgEzESM1IREzFSEBTDInJzIyJyf+4KSkATiY/jACRikdHR4oKB4dHSn+LQEec/5vcwACADv/OAIxAhAAFgAkAAATMxUzPgEzMh4CFRQOAiMiJicjESMTMjY9ATQmIyIGHQEUFjuUBxNIPitHMx0dM0crPkgTB5T0MjY2Mic5OQIEXi48IEJmRkZmQiA7L/7aAS89NlA2PSYpmCkmAAABABcAAAJBAgQAEQAAMxMnMx8BMz8BMwcTIy8BIw8BF8G0qTcqCCs4m7TBqkEtCCxCAQb+U0NDU/b+8mFFRWEAAAAAAAcAWgADAAEECQAAAFoAtgADAAEECQABABoAnAADAAEECQACAAgAlAADAAEECQADADYAXgADAAEECQAEACQAOgADAAEECQAFABoAIAADAAEECQAGACAAAABJAEIATQBQAGwAZQB4AE0AbwBuAG8ALQBCAG8AbABkAFYAZQByAHMAaQBvAG4AIAAyAC4AMAAwADUASQBCAE0AIABQAGwAZQB4ACAATQBvAG4AbwAgAEIAbwBsAGQAMgAuADAAMAA1ADsASQBCAE0AIAA7AEkAQgBNAFAAbABlAHgATQBvAG4AbwAtAEIAbwBsAGQAQgBvAGwAZABJAEIATQAgAFAAbABlAHgAIABNAG8AbgBvAEMAbwBwAHkAcgBpAGcAaAB0ACAAMgAwADEANwAgAEkAQgBNACAAQwBvAHIAcAAuACAAQQBsAGwAIAByAGkAZwBoAHQAcwAgAHIAZQBzAGUAcgB2AGUAZAAuAAA=) format('truetype')}</style>
+  <defs>
+    <clipPath id="ocp-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#E9CDBE"/>
+  <g clip-path="url(#ocp-frame)">
+    <g fill="none" stroke="#D3B3A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M283 93L820 93" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M283 210L820 210" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M283 327L533 327" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-17 30v-17M35.8 30v-17M88.6 30v-17M141.4 30v-17M194.2 30v-17M247 30v-17M-17 390v17M35.8 390v17M88.6 390v17M141.4 390v17M194.2 390v17M247 390v17" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-51" y="30" width="332" height="360" rx="20" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-25" cy="56" r="8" fill="#121212" stroke="none"/>
+    <g transform="translate(115 210) scale(1.06)" stroke="#121212" stroke-width="9.41" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-32 -12V-40A32 32 0 0 1 32 -40V-12M-56 -12H56V72H-56ZM0 22V40" fill="none"/>
+    </g>
+    <circle cx="617" cy="93" r="30" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="617" cy="210" r="30" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="535.14" y="273" width="163.73" height="108" rx="19.44" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="617" y="350.77" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="66.96" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">pix</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="isp-title isp-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="isp-title">Only the lines a consumer needs go through the wall</title>
+  <desc id="isp-desc">Illustration. Five lines reach a wall with three openings. Three black lines go through; two orange ones stop before it, each with a pause sign.</desc>
+  <defs>
+    <clipPath id="isp-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#E9CDBE"/>
+  <g clip-path="url(#isp-frame)">
+    <g fill="none" stroke="#D3B3A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M-20 77L820 77" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-20 210L820 210" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-20 343L820 343" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-20 143L334 143" fill="none" stroke="#FF8A3D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-20 277L334 277" fill="none" stroke="#FF8A3D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M433 -41V19M433 135V152M433 268V285M433 401V461" fill="none" stroke="#121212" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="337" cy="143" r="32" fill="#FF8A3D" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(337 143) scale(2.46)" stroke="none">
+      <path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="337" cy="277" r="32" fill="#FF8A3D" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(337 277) scale(2.46)" stroke="none">
+      <path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle"/>
+</svg>
