@@ -343,3 +343,50 @@ export const story = (w: StoryWords) => {
 
 /** The point of a board coordinate in a scene, for a page that places something over it. */
 export const at = project;
+
+export interface RefusalWords {
+  aria: string;
+  processor: string;
+  log: string;
+  /** The four statuses, from the card processor's to the client's. */
+  codes: readonly number[];
+}
+
+/** The refused credential: the card processor says 401, System answers 500, the other two 502, and System's log keeps why. */
+export const refusal = (w: RefusalWords) => {
+  const W = 250;
+  const D = 800;
+  let s = `<g opacity=".8">${bundles([[[[-60, 900], [-60, 560], [-120, 500], [-120, 240]], 4]], "sand", 5, 16)}</g>`;
+  s += board({ width: W, depth: D });
+  s += bundles(
+    [
+      [[[30, 40], [30, 200], [50, 220], [50, 330]], 3],
+      [[[222, 240], [222, 330], [200, 352], [200, 420]], 4],
+      [[[30, 500], [30, 620], [50, 640], [50, 700]], 3],
+      [[[34, 790], [34, 760], [50, 744], [50, 730]], 2],
+    ],
+    "teal",
+    3.2,
+    9,
+  );
+  s += screws(W, D);
+  s += trace([[125, 800], [125, 150]], { lit: true });
+  s += stateWire([[125, 150], [125, -70]], "failure");
+  s += outsideSystem({ x: 70, y: -170, width: 110, depth: 96, height: 74, state: "failure" });
+  s += label(w.processor, 125, -196, 22, 74, INK);
+  // System keeps the reason in its log, beside the board.
+  s += stateWire([[192, 130], [300, 130]], "healthy");
+  s += papers({ x: 300, y: 70, width: 120, depth: 100 }) + label(w.log, 360, 200, 22, 0, INK);
+  const api = (y: number, name: string) =>
+    socket({ x: 82, y: y - 64, width: 88, depth: 24 }) +
+    connectorModule({ product: "errors", x: 84, y: y - 58, z: 6, scale: 2.65, depth: 11 }) +
+    apiChip({ x: 58, y, width: 134, depth: 96, height: 26, name });
+  s += api(130, "System") + api(420, "Process") + api(700, "Experience");
+  // Each status sits beside the wire it travels on, on the free side of the board.
+  const status = (text: string, y: number) => label(text, 222, y, 28, 0, INK);
+  const [card, system, process, client] = w.codes.map(String);
+  s += label(card!, 20, -20, 28, 0, INK) + status(system!, 300) + status(process!, 590) + label(client!, 20, 850, 28, 0, INK);
+  s += trace([[125, 800], [125, 868]]);
+  s += phone({ x: 60, y: 868, text: client!, state: "failure" });
+  return isoScene({ viewBox: "-880 -240 1380 880", label: w.aria, body: s });
+};

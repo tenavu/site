@@ -175,9 +175,6 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px
 .tree button{padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;font:700 14px var(--ds-font-mono);cursor:pointer}.tree button:hover{text-decoration:underline}.tree [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .table-wrap{overflow-x:auto;margin-top:14px}.prose .table-wrap table{margin-top:0}.doc-table td:first-child code{white-space:nowrap}
 @media(max-width:700px){.doc-table:not(.bare) thead{display:none}.doc-table:not(.bare) :is(tr,td){display:block}.doc-table:not(.bare) tr{border-top:1px solid var(--line);padding:12px 0}.doc-table:not(.bare) td{border:0;padding:3px 0}.doc-table:not(.bare) td:not(:first-child)::before{content:attr(data-h);display:block;font-size:13px;color:var(--mute)}.doc-table td:empty{display:none!important}}
-/* a drawing that follows the scroll (signwright/scroll): one lying, one standing */
-.story-wide,.story-tall{border-block:3px solid var(--k);background:var(--ds-iso-board-paper-top)}.story-tall{display:none}
-@media(max-width:760px){.story-wide{display:none}.story-tall{display:block}.story-tall:not([data-live]) .ds-scroll-scene{aspect-ratio:450/740}.story-tall:not([data-live]) svg{width:171.43%!important;max-width:none;margin-left:-35.71%}}
 /* the example: what each test checks, and the test */
 .checks{list-style:none;margin:12px 0 0;padding:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}.checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:10px 16px;border-top:1px solid var(--line)}.checks li:first-child{border:0}.checks a{font:13px var(--ds-font-mono);overflow-wrap:anywhere}
 @media(max-width:700px){.checks li{grid-template-columns:minmax(0,1fr)}}
@@ -185,3 +182,6 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px
 
 /* Back to the top, at the end of every page. */
 .to-top{position:absolute;right:var(--g);bottom:44px;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--k);border-radius:50%;background:#fff;color:var(--k)}.to-top:hover{background:#F6E6C4}
+/* The layers page: the path of the 401 on the board, its steps beside it. */
+.path .w{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px 32px;align-items:center}.path .tell,.path .find{position:static}.path .tell{grid-column:1/-1}.path .scene{width:100%;margin:0}.path .find{width:100%}.path .find li{grid-template-columns:28px minmax(0,1fr)}
+@media(max-width:1000px){.path .w{grid-template-columns:minmax(0,1fr)}}

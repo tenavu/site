@@ -1,11 +1,11 @@
 ---
 import Copy from "../../components/Copy.astro";
 import Grid from "../../components/Grid.astro";
-import Story from "../../components/Story.astro";
 import { inFile } from "../../docs/code";
 import { call } from "../../docs/orders";
 import { docPath } from "../../docs/products";
-import { hops, refused, refusedCredential } from "../../drawings/orders";
+import { refusal } from "../../drawings/board";
+import { hops, refused } from "../../drawings/orders";
 import { LANGS, type Lang, url } from "../../i18n";
 import Page from "../../layouts/Page.astro";
 import { cut } from "../../lib/example";
@@ -25,6 +25,9 @@ const en = {
   description: "Why, with tenavu-errors, a 401 becomes a 500 and then a 502 across three Mule APIs, and where the log keeps the reason.",
   lead: "Because, with tenavu-errors, each API answers for itself. The 401 does not travel up, but the ID takes you to it.",
   story: "The path of the 401",
+  storyLead: "Four systems, one call, and a status at each step.",
+  processor: "card processor",
+  log: "System log",
   told: `The client calls the Experience API, which calls Process, which calls System, which calls the card processor. The processor answers 401. System answers 500, Process 502 and Experience 502. The reason stays in the System log, at ${at}, with the ID ${id}.`,
   steps: [
     "An order goes through the three APIs and reaches the card processor.",
@@ -65,6 +68,9 @@ const pt: typeof en = {
   description: "Por que, com o tenavu-errors, um 401 vira 500 e depois 502 em três APIs Mule, e onde o log guarda o motivo.",
   lead: "Porque, com o tenavu-errors, cada API responde por si. O 401 não sobe, mas o ID leva você até ele.",
   story: "O caminho do 401",
+  storyLead: "Quatro sistemas, uma chamada e um status em cada passo.",
+  processor: "processador do cartão",
+  log: "log da System",
   told: `O cliente chama a API Experience, que chama a Process, que chama a System, que chama o processador do cartão. O processador responde 401. A System responde 500, a Process 502 e a Experience 502. O motivo fica no log da System, em ${at}, com o ID ${id}.`,
   steps: [
     "Um pedido passa pelas três APIs e chega ao processador do cartão.",
@@ -110,7 +116,19 @@ const rows = ["System", "Process", "Experience"].map((name, i) => [name, String(
       <p class="lead">{t.lead}</p>
     </div>
   </section>
-  <Story lang={lang} label={t.story} told={t.told} drawing={refusedCredential(lang)} steps={t.steps} next="rule" />
+  <section class="case path" aria-label={t.story}>
+    <div class="w">
+      <div class="tell">
+        <h2>{t.story}</h2>
+        <p>{t.storyLead}</p>
+      </div>
+      <Fragment set:html={refusal({ aria: t.told, processor: t.processor, log: t.log, codes: [hops[0]!.got, ...hops.map(({ gave }) => gave)] })} />
+      <div class="find">
+        <p>{t.story}</p>
+        <ol>{t.steps.map((step, i) => <li class={i === 1 ? "bad" : i === 5 ? "ok" : undefined}><b>{i + 1}</b>{step}</li>)}</ol>
+      </div>
+    </div>
+  </section>
   <section class="w sec" id="rule">
     <div class="top">
       <div>
