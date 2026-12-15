@@ -1,6 +1,6 @@
 ---
 interface Props {
-  /** On a phone the table becomes a list, and each value says the column it is from. */
+  /** A narrow screen scrolls the table sideways. */
   head: string[];
   rows: string[][];
   mono?: boolean;
@@ -8,7 +8,8 @@ interface Props {
 const { head, rows, mono } = Astro.props;
 ---
 
-<table class="grid-table">
+<div class="tbl" tabindex="0">
+<table>
   <thead>
     <tr>{head.map((name) => <th scope="col">{name}</th>)}</tr>
   </thead>
@@ -27,3 +28,4 @@ const { head, rows, mono } = Astro.props;
     }
   </tbody>
 </table>
+</div>

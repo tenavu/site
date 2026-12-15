@@ -62,4 +62,4 @@ The folder [`bench`](https://github.com/tenavu/tenavu-tests/tree/main/bench) mea
 
 Nothing runs it for you, and it does not block a pull request. Run it before you send a change that affects how an application starts, or two connectors together, and say in the pull request what you ran.
 
-It runs on Mule Community Edition, on your machine. It does not show how your change behaves on CloudHub.
+It runs on Mule Community Edition. It does not show how your change behaves on CloudHub.

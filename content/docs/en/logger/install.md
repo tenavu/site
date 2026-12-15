@@ -38,6 +38,8 @@ Each event says its environment, so you can tell `dev` from `prod` in a tool tha
 
 > **Do not forget this one.** Without it the application does not deploy.
 
+On CloudHub, set it in the properties file of that environment or [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). The connector asks for nothing else: deploy the application as you do today, with MuleSoft's guide, [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) or [with Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2).
+
 ## 4. Write your first event
 
 At the start of the flow that receives the request. With APIkit, as in the example, it is the flow of the endpoint. Then turn on the [automatic events](automatic-events.md) too: without them, the main flow does not have the time, the summary or the key of this start.
@@ -48,7 +50,7 @@ At the start of the flow that receives the request. With APIkit, as in the examp
 |---|---|
 | `tracePoint` | `server.start` for a request that arrives. [The others](the-event.md#trace-points) |
 | `message` | What happened, in your words. The only field you must fill |
-| `businessKey` | The number of the order, payment or customer record. [What it is for](follow-a-record.md) |
+| `businessKey` | The number of the order, payment or customer record. [What it is for](find-a-call.md#give-the-key-once) |
 | `content` | What you want to see of the data. It is masked before it is written |
 
 Leave the fields of the *Advanced* tab alone: they read the message by themselves.

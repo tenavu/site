@@ -1,0 +1,69 @@
+---
+import { shown } from "../../../docs/code";
+import { miniSafe, toolsBoard } from "../../../drawings/board";
+import { LANGS, type Lang, url } from "../../../i18n";
+import Page from "../../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+/** The example of MuleSoft's documentation. A test of tenavu-tools checks that the tool gives the same result. */
+const RESULT = "![8q5e1+jy0cND2iV2WPThahmz6XsDwB6Z]";
+const FIELDS = "Algorithm  Blowfish\nMode       CBC\nKey        mulesoft\nValue      some value to encrypt";
+const PAGE = "/tools/secure-properties/";
+
+const en = {
+  title: "Tools",
+  lead: "Small programs that run on your computer.",
+  description: "The tools of tenavu: small programs that run on your computer.",
+  what: "Encrypts the value of a Mule property, with MuleSoft's tool. The key and the value never leave your machine.",
+  typed: "You type",
+  ready: "Ready to paste",
+  meet: "Meet it",
+  use: "Use it now",
+};
+const pt: typeof en = {
+  title: "Ferramentas",
+  lead: "Programas pequenos que rodam no seu computador.",
+  description: "As ferramentas do tenavu: programas pequenos que rodam no seu computador.",
+  what: "Criptografa o valor de uma propriedade do Mule, com a ferramenta da MuleSoft. A chave e o valor não saem da sua máquina.",
+  typed: "Você digita",
+  ready: "Pronto para colar",
+  meet: "Conhecer",
+  use: "Usar agora",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/tools/" title={`tenavu: ${t.title.toLowerCase()}`} description={t.description}>
+  <div class="ph tl">
+    <div class="w in">
+      <div class="say">
+        <h1>{t.title}</h1>
+        <p class="lead">{t.lead}</p>
+      </div>
+      <div class="art" set:html={toolsBoard()} />
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+  <section class="w sec">
+    <div class="cards solo">
+      <article class="card wide">
+        <span class="pic" aria-hidden="true" set:html={miniSafe()} />
+        <div>
+          <h2 class="h3"><a href={url(lang, PAGE)}>Secure Properties</a></h2>
+          <p>{t.what}</p>
+          <div class="pair">
+            <Fragment set:html={shown(lang, t.typed, FIELDS)} />
+            <span class="join" aria-hidden="true"></span>
+            <Fragment set:html={shown(lang, t.ready, `db.password=${RESULT}`, { lit: [RESULT] })} />
+          </div>
+          <p class="links">
+            <a href={url(lang, PAGE)}>{t.meet}</a>
+            <a href={`${url(lang, PAGE)}#use`}>{t.use}</a>
+            <a href="https://github.com/tenavu/tenavu-tools">GitHub</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Page>

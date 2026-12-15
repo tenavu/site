@@ -1,0 +1,69 @@
+---
+import { blogBoard } from "../../drawings/board";
+import { LANGS, type Lang } from "../../i18n";
+import { ARTICLES } from "../../items/blog";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const SITE = lang === "en" ? "https://brunosouzas.com/" : "https://brunosouzas.com/pt/";
+
+const en = {
+  lead: "Patterns, tests and delivery in Mule, with code. The articles live on brunosouzas.com.",
+  description: "The Mule articles of brunosouzas.com: integration patterns, design, resilience and delivery to CloudHub 2.0.",
+  more: "See them on brunosouzas.com",
+  integration: ["Integration", "Patterns, design and resilience in Mule applications."],
+  delivery: ["Delivery", "From the branch to CloudHub 2.0, with Azure Pipelines."],
+  articles: "articles",
+};
+const pt: typeof en = {
+  lead: "Padrões, testes e entrega no Mule, com código. Os artigos ficam em brunosouzas.com.",
+  description: "Os artigos de Mule de brunosouzas.com: padrões de integração, design, resiliência e entrega no CloudHub 2.0.",
+  more: "Ver em brunosouzas.com",
+  integration: ["Integração", "Padrões, design e resiliência em aplicações Mule."],
+  delivery: ["Entrega", "Do branch ao CloudHub 2.0, com o Azure Pipelines."],
+  articles: "artigos",
+};
+const t = { en, pt }[lang];
+const date = (day: string) =>
+  new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(day));
+const groups = (["integration", "delivery"] as const).map((group) => ({ group, list: ARTICLES.filter((one) => one.group === group) }));
+---
+
+<Page lang={lang} path="/blog/" title="tenavu: blog" description={t.description}>
+  <div class="ph bl">
+    <div class="w in">
+      <div class="say">
+        <h1>Blog</h1>
+        <p class="lead">{t.lead}</p>
+        <div class="go"><a class="btn" href={`${SITE}tags/mulesoft/`}>{t.more}</a></div>
+      </div>
+      <div class="art" set:html={blogBoard()} />
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+  {
+    groups.map(({ group, list }) => (
+      <section class="w sec">
+        <div class="top">
+          <div>
+            <h2>{t[group][0]}</h2>
+            <p>{t[group][1]}</p>
+          </div>
+          <span class="count">
+            {list.length} {t.articles}
+          </span>
+        </div>
+        <div class:list={["arts", { even: group === "delivery" }]}>
+          {list.map((article) => (
+            <a href={`${SITE}blog/${article.slug}/`}>
+              <img src={`/blog/${article.cover}`} alt="" width="800" height="420" loading="lazy" />
+              <h3>{article.title[lang]}</h3>
+              <p>{date(article.date)}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Page>

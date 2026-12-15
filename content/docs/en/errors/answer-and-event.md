@@ -12,7 +12,7 @@
 | `detail` | almost | a sentence for the client. A problem passed up from another API can have none |
 | `correlationId` | yes | Mule's correlation id. The same one is in the log |
 | `code` | no | the code of the row |
-| `origin` | yes | the application that found the problem |
+| `origin` | yes | the application that found the problem: on CloudHub, the name that you gave it there, such as `tenavu-payments-app` |
 | `errors` | no | [the fields that are wrong](your-own-errors.md#say-which-field-is-wrong) |
 | `causes` | no | the failed routes of a `scatter-gather` or a `parallel-foreach`, at most 20 |
 | `causes_omitted` | no | how many more routes failed |
@@ -40,7 +40,7 @@ One line of JSON for each failure, on the log4j2 logger `tenavu.logger.error`. I
 | `timestamp` | yes | when, in UTC |
 | `severity_text`, `severity_number` | yes | `ERROR` and 17, or `WARN` and 13 |
 | `body` | yes | `Error handled` |
-| `service.name` | yes | the application |
+| `service.name` | yes | the application, by the same name as `origin` |
 | `service.version` | no | `tenavu.service.version` |
 | `deployment.environment.name` | yes | `tenavu.environment.name` |
 | `tenavu.api.layer` | no | `tenavu.api.layer` |

@@ -93,37 +93,41 @@ const t = { en, pt }[lang];
 ---
 
 <Connector lang={lang} product="errors" text={t}>
-  <section class="in band first">
-    <h2>{t.answers}</h2>
-    <p class="lead">{t.answersLead}</p>
-    <div class="split even">
+  <section class="w sec">
+    <div class="top">
       <div>
-        <h3>{t.muleOnly}</h3>
+        <h2>{t.answers}</h2>
+        <p>{t.answersLead}</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div>
+        <h3 class="sub">{t.muleOnly}</h3>
         <Fragment
           set:html={shown(lang, `${mule.answer.status}, ${mule.answer.type}`, mule.answer.body, {
             lit: [mule.answer.body.match(/https:[^']*/)![0]],
           })}
         />
-        <p>{t.muleNote}</p>
+        <p class="src">{t.muleNote}</p>
       </div>
       <div>
-        <h3>{t.withErrors}</h3>
+        <h3 class="sub">{t.withErrors}</h3>
         <Fragment
           set:html={shown(lang, `${tenavu.answer.status}, ${tenavu.answer.type}`, tenavu.answer.body, {
             lit: [`"correlationId": "${tenavu.id}"`],
           })}
         />
-        <p set:html={t.withNote} />
+        <p class="src" set:html={t.withNote} />
       </div>
     </div>
   </section>
-  <section class="rule">
-    <div class="in band split">
+  <section class="band paper">
+    <div class="w sec half2">
       <div>
         <h2>{t.reason}</h2>
-        <p class="lead" set:html={t.reasonLead} />
+        <p set:html={t.reasonLead} />
         <p set:html={t.reasonNote} />
-        <p><a class="go" href={url(lang, "/layers/")}>{t.why}</a></p>
+        <a class="more" href={url(lang, "/layers/")}>{t.why}</a>
       </div>
       <Fragment
         set:html={shown(
@@ -135,25 +139,32 @@ const t = { en, pt }[lang];
       />
     </div>
   </section>
-  <section class="rule">
-    <div class="in band">
-      <h2>{t.status}</h2>
-      <p class="lead">{t.statusLead}</p>
-      <Grid head={t.head} rows={t.rows} />
-      <p class="note"><a class="go" href={docs("error-table")}>{t.all}</a></p>
+  <section class="w sec">
+    <div class="top">
+      <div>
+        <h2>{t.status}</h2>
+        <p>{t.statusLead}</p>
+      </div>
     </div>
+    <Grid head={t.head} rows={t.rows} />
+    <a class="more" href={docs("error-table")}>{t.all}</a>
   </section>
-  <section class="rule">
-    <div class="in band">
-      <h2>{t.yours}</h2>
-      <p class="lead">{t.yoursLead}</p>
-      <div class="split even">
+  <section class="band paper">
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{t.yours}</h2>
+          <p>{t.yoursLead}</p>
+        </div>
+      </div>
+      <div class="pair">
         <div>
           <Fragment set:html={shown(lang, RISK, raised, { lit: ["PAYMENT:OVER_LIMIT"], copy: true })} />
           <Fragment
             set:html={shown(lang, `${TABLE}, ${t.shortened}`, `rows:\n${row}`, { lit: ["PAYMENT:OVER_LIMIT"], copy: true })}
           />
         </div>
+        <span class="join" aria-hidden="true"></span>
         <Fragment
           set:html={shown(
             lang,
@@ -162,11 +173,15 @@ const t = { en, pt }[lang];
           )}
         />
       </div>
-      <p class="note"><Fragment set:html={t.code} /> <a class="go" href={docs("your-own-errors")}>{t.define}</a></p>
+      <p class="src"><Fragment set:html={t.code} /> <a href={docs("your-own-errors")}>{t.define}</a></p>
     </div>
   </section>
-  <Fragment slot="end">
-    <h2>{t.not}</h2>
-    <p class="lead">{t.notLead}</p>
-  </Fragment>
+  <section class="w sec">
+    <div class="top">
+      <div>
+        <h2>{t.not}</h2>
+        <p>{t.notLead}</p>
+      </div>
+    </div>
+  </section>
 </Connector>

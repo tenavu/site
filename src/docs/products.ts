@@ -25,7 +25,6 @@ const SNAPSHOT: Text = { en: "1.0.0-SNAPSHOT", pt: "1.0.0-SNAPSHOT" };
 const START: Text = { en: "Start", pt: "Começar" };
 const HOW_TO: Text = { en: "How to", pt: "Como fazer" };
 const REFERENCE: Text = { en: "Reference", pt: "Referência" };
-const EXPLANATION: Text = { en: "Explanation", pt: "Entender" };
 const page = (slug: string, en: string, pt: string) => ({ slug, name: { en, pt } });
 
 /** The menu of each product. A page is in content/docs/<language>/<product>/<slug>.md, in both languages. */
@@ -41,13 +40,12 @@ export const PRODUCTS: Product[] = [
         pages: [
           page("index", "Overview", "Visão geral"),
           page("first-application", "Your first handled failure", "O primeiro erro tratado"),
-          page("cloudhub", "Deploy to CloudHub 2.0", "Publicar no CloudHub 2.0"),
+          page("existing-application", "Add it to your application", "Colocar na sua aplicação"),
         ],
       },
       {
         name: HOW_TO,
         pages: [
-          page("existing-application", "Add it to an existing application", "Em uma aplicação que já existe"),
           page("your-own-errors", "Define your own errors", "Criar os seus erros"),
           page("another-api", "Pass up another API's error", "Repassar o erro de outra API"),
           page("with-logger", "Use it with tenavu-logger", "Usar com o tenavu-logger"),
@@ -60,13 +58,13 @@ export const PRODUCTS: Product[] = [
         name: REFERENCE,
         pages: [
           page("configuration", "Configuration", "Configuração"),
-          page("error-table", "The error table", "A tabela de erros"),
           page("operations", "Operations", "Operações"),
+          page("error-table", "The error table", "A tabela de erros"),
           page("answer-and-event", "The answer and the event", "A resposta e o evento"),
+          page("how-it-decides", "How a failure is decided", "Como a resposta é escolhida"),
           page("limits", "Limits", "Limites"),
         ],
       },
-      { name: EXPLANATION, pages: [page("how-it-decides", "How a failure is decided", "Como a resposta é escolhida")] },
     ],
     snippets: ERRORS,
   },
@@ -82,18 +80,18 @@ export const PRODUCTS: Product[] = [
           page("index", "Overview", "Visão geral"),
           page("first-events", "Your first events", "Os primeiros eventos"),
           page("install", "Add it to your application", "Colocar na sua aplicação"),
-          page("cloudhub", "Read it on CloudHub", "Ler no CloudHub"),
         ],
       },
       {
         name: HOW_TO,
         pages: [
-          page("send-the-events", "Send the events somewhere else", "Levar os eventos a outra ferramenta"),
-          page("outbound-calls", "Log a call to another system", "Registrar a chamada a outro sistema"),
+          page("find-a-call", "Find a call or an order", "Achar uma chamada ou um pedido"),
           page("automatic-events", "Log without changing your flows", "Registrar sem mudar os flows"),
+          page("outbound-calls", "Log a call to another system", "Registrar a chamada a outro sistema"),
           page("protect-your-data", "Hide your own fields", "Esconder os seus campos"),
-          page("follow-a-record", "Follow one order", "Seguir um pedido"),
+          page("change-a-level", "Change the level of one kind of event", "Mudar o nível de um tipo de evento"),
           page("debug-one-request", "See more of one request", "Ver mais de uma chamada"),
+          page("send-the-events", "Send the events somewhere else", "Levar os eventos a outra ferramenta"),
         ],
       },
       {
@@ -120,12 +118,12 @@ export const PRODUCTS: Product[] = [
           page("index", "Overview", "Visão geral"),
           page("first-line", "Your first audit line", "A primeira linha de auditoria"),
           page("install", "Add it to your application", "Colocar na sua aplicação"),
-          page("cloudhub", "Read it on CloudHub", "Ler no CloudHub"),
         ],
       },
       {
         name: HOW_TO,
         pages: [
+          page("find-a-line", "Find who did something", "Achar quem fez alguma coisa"),
           page("three-outcomes", "Record the three outcomes", "Registrar os três resultados"),
           page("who-did-it", "Say who did it", "Dizer quem fez"),
           page("keep-the-lines", "Keep the lines", "Guardar as linhas"),

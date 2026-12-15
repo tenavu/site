@@ -59,7 +59,7 @@ What each class does is in the repository of each one: [tenavu-logger](https://g
 
 ## Test it
 
-You need Java 17 and Maven 3.9. No licence and no password: the build runs on Mule Community Edition. In the folder of the connector:
+You need Java 17 and Maven 3.9. The build needs no licence and no password. In the folder of the connector:
 
 ```bash
 mvn clean verify

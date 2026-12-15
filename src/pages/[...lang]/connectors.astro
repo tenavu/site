@@ -1,0 +1,98 @@
+---
+import { catalogue, etch, one } from "../../drawings/board";
+import { LANGS, type Lang, UI, url } from "../../i18n";
+import { CONNECTORS } from "../../items";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const ui = UI[lang];
+const version = CONNECTORS[0]!.version;
+
+const en = {
+  title: "Connectors",
+  lead: "Each one works on its own. Together, the three write the same ID, from one API to the next.",
+  fine: `For Mule 4.9 or newer and Java 17. The three are at <code>${version}</code>, to try.`,
+  aria: "A board with five sockets: Logger, Errors and Audit plugged in, and two free sockets.",
+  meet: "Meet it",
+  missing: "Missing a connector?",
+  missingText: "Tell us what you need in an issue. A new connector goes into a free socket.",
+  issue: "Open an issue",
+  together: "The three together",
+  togetherText: "An order goes through three APIs. The payment went through, and the delivery failed after the answer. One search for the order number shows where it stopped.",
+  example: "See the example",
+  layers: "See the three APIs",
+};
+const pt: typeof en = {
+  title: "Conectores",
+  lead: "Cada um funciona sozinho. Juntos, os três escrevem o mesmo ID, de uma API para a outra.",
+  fine: `Para Mule 4.9 ou mais novo e Java 17. Os três estão em <code>${version}</code>, para testar.`,
+  aria: "Uma placa com cinco soquetes: Logger, Errors e Audit encaixados, e dois soquetes livres.",
+  meet: "Conhecer",
+  missing: "Falta um conector?",
+  missingText: "Conte o que você precisa em uma issue. Um conector novo entra em um soquete livre.",
+  issue: "Abrir uma issue",
+  together: "Os três juntos",
+  togetherText: "Um pedido passa por três APIs. O pagamento passou, e a entrega falhou depois da resposta. Uma busca pelo número do pedido mostra onde parou.",
+  example: "Ver o exemplo",
+  layers: "Ver as três APIs",
+};
+const t = { en, pt }[lang];
+const pages = Object.fromEntries(CONNECTORS.map((item) => [item.product, url(lang, item.page)])) as Record<"logger" | "errors" | "audit", string>;
+---
+
+<Page lang={lang} path="/connectors/" title={`tenavu: ${t.title.toLowerCase()}`} description={t.lead}>
+  <section class="pcb cat">
+    <Fragment set:html={etch()} />
+    <div class="w in">
+      <div class="say">
+        <h1>{t.title}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="fine" set:html={t.fine} />
+      </div>
+      <Fragment set:html={catalogue(pages, t.aria)} />
+    </div>
+  </section>
+  <div class="edge" aria-hidden="true"></div>
+  <section class="w sec">
+    <div class="cards">
+      {
+        CONNECTORS.map((item) => (
+          <article class="card">
+            <a class="pic" href={url(lang, item.page)} aria-hidden="true" tabindex="-1" set:html={one(item.product!)} />
+            <div>
+              <h2 class="h3"><a href={url(lang, item.page)}>{item.name}</a></h2>
+              <p>{item.role[lang]}</p>
+              <p class="ver" set:html={ui.versionToTry(item.version)} />
+              <p class="links">
+                <a href={url(lang, item.page)}>{t.meet}</a>
+                <a href={url(lang, item.docs)}>{ui.docs}</a>
+                <a href={item.repo}>GitHub</a>
+              </p>
+            </div>
+          </article>
+        ))
+      }
+      <article class="card free">
+        <span class="pic" aria-hidden="true" set:html={one(null)} />
+        <div>
+          <h2 class="h3">{t.missing}</h2>
+          <p>{t.missingText}</p>
+          <p class="links"><a href="https://github.com/tenavu/.github/issues/new">{t.issue}</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="band teal">
+    <div class="w sec half2">
+      <div>
+        <h2>{t.together}</h2>
+        <p>{t.togetherText}</p>
+      </div>
+      <div class="go">
+        <a class="btn on" href={url(lang, "/example/")}>{t.example}</a>
+        <a class="btn" href={url(lang, "/layers/")}>{t.layers}</a>
+      </div>
+    </div>
+  </section>
+</Page>

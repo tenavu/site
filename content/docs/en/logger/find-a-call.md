@@ -1,6 +1,30 @@
-# Follow one order
+# Find a call or an order
 
 A correlation id finds one request. A business key finds everything about one order: the request that created it, the message that settled it the next day, and the two failures in between.
+
+## Find one request
+
+1. Open the logs of the application in Runtime Manager: [Viewing Log Data for Deployed Apps](https://docs.mulesoft.com/cloudhub-2/ch2-view-logs).
+2. Search for the correlation id. With [tenavu-errors](../errors/index.md), every error answer has it, in `correlationId`. Mule also accepts the one that the client sends in `X-Correlation-ID`.
+
+This is a declined payment there, shortened:
+
+{{event-error}}
+
+| To find | Search for |
+|---|---|
+| one request | its `tenavu.correlation_id` |
+| everything about one order | its [business key](#give-the-key-once) |
+| the failures | the message of your error event, such as `"Error handled"` in the example |
+| one type of failure | the type, such as `"HTTP:TIMEOUT"` |
+
+Keep the quotes: in [the search of Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-log-search-syntax), a colon has a meaning of its own.
+
+Each application has its own log. CloudHub keeps 100 MB or 30 days of it, the first that comes. To search many at once, use the [log search of Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs), which needs an Advanced or Titanium subscription, or [send the events to a tool of your own](send-the-events.md).
+
+You do not need traces to follow a request: use the correlation id. [What a trace is, and where it is](send-the-events.md#and-the-traces).
+
+Is the log empty? [When something is missing](../connectors/index.md#the-events-are-gone) says what to check.
 
 ## Give the key once
 
@@ -34,6 +58,6 @@ A key with a comma or an accent, or one that looks like a card number or an e-ma
 
 An application accepts the key that comes in the request, unless its layer is `experience`: the callers of that one are outside your company. Change it with `tenavu.business_key.adopt`. A `businessKey` that you give always wins. A header that comes twice is not accepted.
 
-## Search for it
+## Search for the key
 
-On CloudHub, search the log of each application for the key. To see all of them in one search, [send the events to one place](send-the-events.md).
+Search the log of each application for the key. To see all of them in one search, [send the events to one place](send-the-events.md).

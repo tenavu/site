@@ -77,52 +77,58 @@ const t = { en, pt }[lang];
 ---
 
 <Page lang={lang} path="/about/" title={`tenavu: ${t.name}`} description={t.description}>
-  <section class="in hero small">
-    <h1>{t.title}</h1>
-    <p class="lead">{t.lead}</p>
-  </section>
-  <section class="rule">
-    <div class="in band">
-      <div class="split even">
-        <div>
-          <h2>{t.what}</h2>
-          {t.whatText.map((text) => <p>{text}</p>)}
-          <p><a class="go" href={url(lang, "/#connectors")}>{t.connectors}</a></p>
-        </div>
-        <div>
-          <h2>{t.who}</h2>
-          <p>{t.whoText}</p>
-          <p><a class="go" href={author("/about/")}>{t.whoLink}</a></p>
-          <h3 class="after">{t.word}</h3>
-          <p>{t.wordText}</p>
-        </div>
-      </div>
+  <section class="dhome">
+    <div class="w simple">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
     </div>
   </section>
-  <section class="rule">
-    <div class="in band">
-      <h2>{t.read}</h2>
-      <p class="lead">{t.readLead}</p>
-      <ul class="plain-list">
+  <div class="edge thin" aria-hidden="true"></div>
+  <section class="w sec sides2">
+    <div>
+      <h2>{t.what}</h2>
+      {t.whatText.map((text) => <p>{text}</p>)}
+      <p><a class="more" href={url(lang, "/connectors/")}>{t.connectors}</a></p>
+    </div>
+    <div>
+      <h2>{t.who}</h2>
+      <p>{t.whoText}</p>
+      <p><a class="more" href={author("/about/")}>{t.whoLink}</a></p>
+      <h3 class="sub">{t.word}</h3>
+      <p>{t.wordText}</p>
+    </div>
+  </section>
+  <section class="band paper">
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{t.read}</h2>
+          <p>{t.readLead}</p>
+        </div>
+        <a class="more" href={author("/tags/mulesoft/")}>{t.all}</a>
+      </div>
+      <ul class="tasks">
         {
           t.articles.map(({ path, name, text }) => (
             <li>
-              <a href={author(path)}><strong>{name}</strong></a>
-              <br />
-              {text}
+              <a href={author(path)}>{name}</a>
+              <p>{text}</p>
             </li>
           ))
         }
       </ul>
-      <p><a class="go" href={author("/tags/mulesoft/")}>{t.all}</a></p>
     </div>
   </section>
-  <section class="rule">
-    <div class="in band">
-      <h2>{t.kept}</h2>
-      {t.keptText.map((text) => <p>{text}</p>)}
-      <p><a class="go" href={`${GITHUB}/.github/blob/main/SUPPORT.md`}>{t.support}</a></p>
-      <p><a class="go" href={url(lang, "/docs/contribute/")}>{t.change}</a></p>
+  <section class="w sec">
+    <div class="top">
+      <div>
+        <h2>{t.kept}</h2>
+        {t.keptText.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+    <div class="go">
+      <a class="btn on" href={`${GITHUB}/.github/blob/main/SUPPORT.md`}>{t.support}</a>
+      <a class="btn" href={url(lang, "/docs/contribute/")}>{t.change}</a>
     </div>
   </section>
 </Page>

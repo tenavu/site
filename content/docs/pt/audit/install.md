@@ -34,6 +34,8 @@ O tenavu-logger e o tenavu-errors leem a mesma propriedade, então você define 
 
 > **Não esqueça este passo.** Sem ele a aplicação não sobe.
 
+No CloudHub, defina no arquivo de propriedades desse ambiente ou [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). O conector não pede mais nada: publique a aplicação como você já faz, com o guia da MuleSoft, [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) ou [com o Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2).
+
 ## 4. Guarde quem pediu
 
 No começo do flow, logo depois do listener:

@@ -9,12 +9,12 @@ Uma linha de JSON. Os nomes vêm do [OpenTelemetry](https://opentelemetry.io/doc
 | `timestamp`, `severity_text`, `body` | quando, a gravidade e a sua mensagem |
 | `service.name`, `service.version`, `deployment.environment.name` | a aplicação, a versão e o ambiente dela |
 | `tenavu.correlation_id` | o ID da chamada |
-| `tenavu.business.key` | o [pedido ou registro](follow-a-record.md), quando você informou um |
+| `tenavu.business.key` | o [pedido ou registro](find-a-call.md#informe-a-chave-uma-vez), quando você informou um |
 | `tenavu.flow.name` | o flow |
 | `trace_id`, `span_id` | o trace, quando o Mule entrega um ao passo. Nos nossos testes, isso foi com o Mule 4.11 e a exportação do OpenTelemetry ligada. [O que é um trace](send-the-events.md#e-os-traces) |
 | `tenavu.masked_fields` | o que foi escondido |
 
-Um campo sem valor fica de fora.
+O `service.name` é o nome da aplicação: no CloudHub, o nome que você deu a ela lá. Um campo sem valor fica de fora.
 
 ## Pontos do flow
 

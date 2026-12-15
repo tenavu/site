@@ -16,7 +16,7 @@ Use nas ações sobre as quais alguém pode perguntar meses depois: um pagamento
 |---|---|
 | ver funcionando em uma aplicação | [A primeira linha de auditoria](first-line.md) |
 | usar na minha aplicação | [Colocar na sua aplicação](install.md) |
-| achar quem fez algo, no CloudHub | [Ler no CloudHub](cloudhub.md) |
+| achar quem fez algo | [Achar quem fez alguma coisa](find-a-line.md) |
 | registrar também as falhas e as recusas | [Registrar os três resultados](three-outcomes.md) |
 | ter certeza de quem está na linha | [Dizer quem fez](who-did-it.md) |
 | guardar as linhas por mais tempo | [Guardar as linhas](keep-the-lines.md) |

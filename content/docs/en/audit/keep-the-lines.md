@@ -28,6 +28,4 @@ It hands the line to the log of Mule and goes on. It does not know if the line a
 
 If your company cannot lose any line, write the record in a database too, in the same flow.
 
-## What was tested
-
-On 13 December 2026, on CloudHub 2.0 with Mule 4.13.2, the lines of one call went to another application of ours, and the audit line was with them. No commercial log tool was tested.
+[Limits](limits.md#what-was-tested) says what was tested.

@@ -10,20 +10,27 @@ Some mistakes give you no error: the application starts, and something is not th
 | Always the same 500 | A handler of yours is an `on-error-propagate` and [does not set the three variables](../errors/existing-application.md#4-go-through-the-handlers-you-have) |
 | The default answer, and not yours | `tenavu/errors.yaml` has [another name or is in another folder](../errors/your-own-errors.md) |
 | A 500 `Internal error` for an error of yours | [Its type has no row](../errors/your-own-errors.md#give-an-error-a-status-and-a-code) in `tenavu/errors.yaml` |
+| A 411 to a `POST` with no body | CloudHub answers a `POST` with no body and no `Content-Length` itself, before it reaches your application. It is not an answer of tenavu-errors |
 | One flow answers in another way | That flow has its own `<error-handler>`, so [it does not use the global one](../errors/existing-application.md#4-go-through-the-handlers-you-have) |
 
 ## The log does not have what you expect
 
 | What you see | Probable cause |
 |---|---|
-| No event on CloudHub | Your `log4j2.xml` has [`additivity="false"` on `tenavu.logger`](../logger/cloudhub.md#keep-the-events-in-the-cloudhub-log) |
+| No event in the log of the application | Your `log4j2.xml` has `additivity="false"` on `tenavu.logger`, or the log is off. [The events are gone](#the-events-are-gone) |
 | No event at all, and a warning of `com.tenavu.logger` | A field of the logger's global element [is wrong, or is different from its property](../logger/configuration.md#the-global-element) |
 | No start and no end of the flows | The automatic events are off. [How to check](../logger/automatic-events.md#check-that-it-is-on) |
 | No event for the error | `loggerWritesEvent` is `true`, and [the handler does not log the error](../errors/with-logger.md#2-log-the-error-in-your-handler) or the application does not have tenavu-logger |
 | `[REDACTED]` in the place of the content | It is XML or CSV, [it has more than 1 MiB](../logger/limits.md#sizes), or a rule hides it |
-| No order number | It looks like a card number or an e-mail, or [another rule of the key](../logger/follow-a-record.md#what-can-be-a-key) left it out |
-| The next application does not have the order number | [The header is not in the call](../logger/follow-a-record.md#send-it-to-the-next-application), or that application [does not accept it](../logger/follow-a-record.md#who-can-send-you-a-key) |
-| No audit line | Search for [`no audit event written`](../audit/three-outcomes.md#it-never-breaks-your-flow): the warning says why. With no warning, check that the logger `tenavu.audit` [is at `INFO`](../audit/cloudhub.md#do-not-turn-it-off-by-mistake) |
+| No order number | It looks like a card number or an e-mail, or [another rule of the key](../logger/find-a-call.md#what-can-be-a-key) left it out |
+| The next application does not have the order number | [The header is not in the call](../logger/find-a-call.md#send-it-to-the-next-application), or that application [does not accept it](../logger/find-a-call.md#who-can-send-you-a-key) |
+| No audit line | Search for [`no audit event written`](../audit/three-outcomes.md#it-never-breaks-your-flow): the warning says why. With no warning, check that the logger `tenavu.audit` [is at `INFO`](../audit/find-a-line.md#do-not-turn-it-off-by-mistake) |
+
+## The events are gone
+
+If you have your own `log4j2.xml`, never put `additivity="false"` on `tenavu.logger`, `tenavu.audit`, or a logger under them. In our test on CloudHub, an own console appender with that setting lost every event, with no error.
+
+Is the log empty? Check that the application still forwards its logs to Anypoint Platform: [Disable or Enable Logging](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#disable-or-enable-logging). It does by default.
 
 ## The application does not start
 

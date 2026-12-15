@@ -38,6 +38,8 @@ Cada evento diz o ambiente dele. Assim você separa `dev` de `prod` em uma ferra
 
 > **Não esqueça este passo.** Sem ele a aplicação não sobe.
 
+No CloudHub, defina no arquivo de propriedades desse ambiente ou [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). O conector não pede mais nada: publique a aplicação como você já faz, com o guia da MuleSoft, [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) ou [com o Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2).
+
 ## 4. Escreva o primeiro evento
 
 No começo do flow que recebe a chamada. Com APIkit, como no exemplo, é o flow do endpoint. Nesse caso, ligue também os [eventos automáticos](automatic-events.md): sem eles, o flow principal não tem o tempo, o resumo nem a chave deste começo.
@@ -48,7 +50,7 @@ No começo do flow que recebe a chamada. Com APIkit, como no exemplo, é o flow 
 |---|---|
 | `tracePoint` | `server.start` para uma chamada que chega. [Os outros](the-event.md#pontos-do-flow) |
 | `message` | O que aconteceu, com as suas palavras. É o único campo obrigatório |
-| `businessKey` | O número do pedido, do pagamento ou do cadastro. [Para que serve](follow-a-record.md) |
+| `businessKey` | O número do pedido, do pagamento ou do cadastro. [Para que serve](find-a-call.md#informe-a-chave-uma-vez) |
 | `content` | O que você quer ver dos dados. Ele é mascarado antes de ser escrito |
 
 Não mexa nos campos da aba *Advanced*: eles leem a mensagem sozinhos.

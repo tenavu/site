@@ -1,6 +1,6 @@
 # Os primeiros eventos
 
-Você vai rodar uma API de pagamentos, enviar um pagamento e ler o que ela escreveu. Aqui ela roda na sua máquina. [Ler no CloudHub](cloudhub.md) faz o mesmo lá.
+Você vai rodar uma API de pagamentos, enviar um pagamento e ler o que ela escreveu. Ela roda no Anypoint Studio.
 
 ## Rode
 
@@ -48,5 +48,5 @@ A última tem um resumo da chamada inteira, com a parte que falhou. [O evento](t
 ## Próximo passo
 
 - [Colocar na sua aplicação](install.md)
-- [Ler no CloudHub](cloudhub.md)
+- [Achar uma chamada ou um pedido](find-a-call.md)
 - [Levar os eventos a outra ferramenta](send-the-events.md)

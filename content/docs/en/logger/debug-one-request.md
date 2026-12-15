@@ -11,7 +11,7 @@ tenavu.debug.business_keys=O-1042
 tenavu.debug.until=2026-12-14T18:30:00Z
 ```
 
-The log also has to let these lines pass. In Runtime Manager, set the category `tenavu.logger.debug` to `DEBUG`. MuleSoft shows how: [Configure Log Levels and Categories](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#configure-log-levels-and-categories). CloudHub restarts the application. On your machine, the example has it in its `log4j2.xml`.
+The log also has to let these lines pass. In Runtime Manager, set the category `tenavu.logger.debug` to `DEBUG`. MuleSoft shows how: [Configure Log Levels and Categories](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#configure-log-levels-and-categories). CloudHub restarts the application. The example has it in its `log4j2.xml`.
 
 Each event of that order that has more to show now gets a second one, with `tenavu.debug_session` and more detail. It has the headers that you allow, the query string and the stack trace of an error. With `tenavu.payload.enabled=true`, it has the payload too. All of it is masked.
 
@@ -19,7 +19,7 @@ Each event of that order that has more to show now gets a second one, with `tena
 
 | Property | Follows |
 |---|---|
-| `tenavu.debug.business_keys` | a [business key](follow-a-record.md) |
+| `tenavu.debug.business_keys` | a [business key](find-a-call.md#give-the-key-once) |
 | `tenavu.debug.client_ids` | a client, by its header `client_id` |
 | `tenavu.debug.correlation_ids` | one request |
 

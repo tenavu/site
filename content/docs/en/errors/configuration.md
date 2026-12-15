@@ -2,7 +2,7 @@
 
 ## Properties
 
-Set them in a properties file that the application loads, or in the Properties tab [on CloudHub](cloudhub.md#2-deploy-it). The tab wins over the file. A system property works too.
+Set them in a properties file that the application loads, or in the Properties tab [on CloudHub](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). The tab wins over the file. A system property works too.
 
 | Property | Required | Default | What it does |
 |---|---|---|---|

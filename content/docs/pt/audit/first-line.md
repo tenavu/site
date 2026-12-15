@@ -1,6 +1,6 @@
 # A primeira linha de auditoria
 
-Você vai rodar uma API de pagamentos, enviar um cartão que será recusado e ler quem pediu. Aqui ela roda na sua máquina. [Ler no CloudHub](cloudhub.md) faz o mesmo lá.
+Você vai rodar uma API de pagamentos, enviar um cartão que será recusado e ler quem pediu. Ela roda no Anypoint Studio.
 
 ## Rode
 
@@ -51,5 +51,6 @@ Envie outro pagamento com um `orderId` novo e sem `simulate`. O cartão é aprov
 ## Próximo passo
 
 - [Colocar na sua aplicação](install.md)
+- [Achar quem fez alguma coisa](find-a-line.md)
 - [Registrar os três resultados](three-outcomes.md)
 - [Dizer quem fez](who-did-it.md)

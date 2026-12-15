@@ -1,6 +1,30 @@
-# Seguir um pedido
+# Achar uma chamada ou um pedido
 
 Um correlation ID acha uma chamada. Uma chave de negócio acha tudo sobre um pedido: a chamada que o criou, a mensagem que o liquidou no dia seguinte e as duas falhas no meio do caminho.
+
+## Ache uma chamada
+
+1. Abra os logs da aplicação no Runtime Manager: [Viewing Log Data for Deployed Apps](https://docs.mulesoft.com/cloudhub-2/ch2-view-logs).
+2. Procure o correlation ID. Com o [tenavu-errors](../errors/index.md), toda resposta de erro tem o ID, em `correlationId`. O Mule também aceita o que o cliente envia em `X-Correlation-ID`.
+
+Este é um pagamento recusado lá, encurtado:
+
+{{event-error}}
+
+| Para achar | Procure |
+|---|---|
+| uma chamada | o `tenavu.correlation_id` dela |
+| tudo sobre um pedido | a [chave de negócio](#informe-a-chave-uma-vez) dele |
+| as falhas | a mensagem do seu evento de erro, como `"Error handled"` no exemplo |
+| um tipo de falha | o tipo, como `"HTTP:TIMEOUT"` |
+
+Mantenha as aspas: na [busca do Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-log-search-syntax), os dois-pontos têm um significado próprio.
+
+Cada aplicação tem o seu log. O CloudHub guarda 100 MB ou 30 dias, o que vier primeiro. Para buscar em várias ao mesmo tempo, use a [busca de logs do Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs), que precisa do plano Advanced ou do Titanium, ou [leve os eventos a uma ferramenta sua](send-the-events.md).
+
+Você não precisa de traces para seguir uma chamada: use o correlation ID. [O que é um trace, e onde ele fica](send-the-events.md#e-os-traces).
+
+O log está vazio? [Quando falta alguma coisa](../connectors/index.md#os-eventos-sumiram) diz o que conferir.
 
 ## Informe a chave uma vez
 
@@ -34,6 +58,6 @@ Uma chave com vírgula ou acento, ou que parece um número de cartão ou um e-ma
 
 Uma aplicação aceita a chave que vem na chamada, a não ser que a camada dela seja `experience`: quem chama essa camada está fora da sua empresa. Mude com `tenavu.business_key.adopt`. Uma `businessKey` que você informa sempre vence. Um cabeçalho que vem duas vezes não é aceito.
 
-## Procure por ela
+## Procure a chave
 
-No CloudHub, procure a chave no log de cada aplicação. Para ver todas em uma busca só, [leve os eventos a um lugar só](send-the-events.md).
+Procure a chave no log de cada aplicação. Para ver todas em uma busca só, [leve os eventos a um lugar só](send-the-events.md).

@@ -1,6 +1,6 @@
 # Levar os eventos a outra ferramenta
 
-Comece pelo log do CloudHub. Os eventos já estão lá, sem nada para configurar, e para muitos times isso basta. [Ache uma chamada lá](cloudhub.md#ache-uma-chamada).
+Comece pelo log do CloudHub. Os eventos já estão lá, sem nada para configurar, e para muitos times isso basta. [Ache uma chamada lá](find-a-call.md#ache-uma-chamada).
 
 Você precisa desta página quando:
 
@@ -23,7 +23,7 @@ Todo evento é mascarado antes de sair do conector, então cada um destes caminh
 
 A [busca de logs do Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs) lê os logs de todas as suas aplicações. Assim, um só correlation ID pode achar os eventos de todas as aplicações por onde a chamada passou. [O que cada plano da MuleSoft inclui](https://docs.mulesoft.com/monitoring/).
 
-Ainda não testamos os eventos lá.
+Ainda não testamos os eventos lá: [Limites](limits.md#o-que-nao-foi-testado).
 
 ## Na sua ferramenta de log
 
@@ -36,7 +36,7 @@ Antes, saiba quatro coisas. As três primeiras são regras da MuleSoft:
 - **O suporte da MuleSoft não atende** uma configuração de log feita por você.
 - **Mantenha o evento como JSON puro.** O padrão do exemplo da MuleSoft coloca a data e o nível antes da mensagem. Use só `%m%n` se a sua ferramenta precisa ler os campos. O conector não coloca nada no thread context do Log4j, então a linha tem cada campo uma vez só.
 
-Não coloque `additivity="false"` em `tenavu.logger`. No nosso teste, isso tirou todos os eventos do Runtime Manager.
+Não coloque `additivity="false"` em `tenavu.logger`. No nosso teste, isso tirou todos os eventos do Runtime Manager. [Os eventos sumiram](../connectors/index.md#os-eventos-sumiram).
 
 ## Em um collector OpenTelemetry
 
@@ -53,6 +53,8 @@ O collector recebe cada evento como texto. Esta parte da configuração dele tra
 {{collector}}
 
 Coloque o seu exporter no lugar de `<yours>`. Isso precisa da distribuição `contrib` do collector, que tem o processor `transform`.
+
+Testamos esta configuração em um Mule 4.11.0 Community Edition local, com o collector `contrib` 0.140.0: ela transformou a linha em campos. Ainda não foi testada no CloudHub 2.0.
 
 ## A partir do seu flow
 
@@ -73,9 +75,3 @@ Sempre informe um `target`. Sem ele, o evento toma o lugar do seu payload.
 Um trace é outra coisa. É o desenho de uma chamada, com o tempo de cada passo, e o Mule faz isso sem nenhum conector. No CloudHub 2.0 você liga no Runtime Manager, com [Enable Trace Data Collection](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space#enable-trace-data-collection), e vê no Anypoint Monitoring, em [Traces](https://docs.mulesoft.com/monitoring/traces).
 
 A MuleSoft oferece isso nos planos Advanced e Titanium, nas nuvens dos Estados Unidos e da Europa, e guarda 10% das chamadas de uma aplicação Mule. Os eventos não dependem disso: toda chamada tem o seu correlation ID, em qualquer plano.
-
-## O que foi testado
-
-- **No CloudHub 2.0, com Mule 4.13.2, em 13 de dezembro de 2026.** A exportação por OpenTelemetry e um appender HTTP enviaram os eventos de uma chamada que falhou para outra aplicação nossa. Os eventos também estavam no log do CloudHub.
-- **Em um Mule 4.11.0 Community Edition local**, com o collector `contrib` 0.140.0: a configuração acima transformou a linha em campos.
-- **Não testado:** o Splunk ou outra ferramenta comercial, o Anypoint Monitoring, o volume de uma aplicação real e os traces.

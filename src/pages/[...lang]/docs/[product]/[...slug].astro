@@ -37,16 +37,22 @@ const turn = [
 ---
 
 <Page lang={lang} path={docPath(product.key, slug)} title={title} description={`${title}. ${product.what[lang]}`}>
-  <div class="in docs">
-    <details class="side-small">
-      <summary>{ui.pagesOf(nameOf(product, lang))}</summary>
-      <DocsMenu lang={lang} product={product} slug={slug} />
-    </details>
+  <div class={`dh ${product.key}`}>
+    <div class="w">
+      <p class="crumbs">
+        <a href={url(lang, "/docs/")}>{ui.docs}</a> /
+        {slug === "index" ? nameOf(product, lang) : <a href={url(lang, docPath(product.key, "index"))}>{nameOf(product, lang)}</a>}
+        {slug !== "index" && <> / {name}</>}
+      </p>
+    </div>
+  </div>
+  <div class="edge thin" aria-hidden="true"></div>
+  <div class="w docs">
     <DocsMenu lang={lang} product={product} slug={slug} />
     <article class="prose">
       <Fragment set:html={html} />
       <Copy lang={lang} />
-      <nav class="turn" aria-label={ui.turn}>
+      <nav class="pn" aria-label={ui.turn}>
         {
           turn.map(({ label, page }) =>
             page ? (

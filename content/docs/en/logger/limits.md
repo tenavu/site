@@ -3,7 +3,7 @@
 ## What it does not do
 
 - It does not keep, send or draw anything. It writes to the log of your application, and [your log configuration](send-the-events.md) decides where that goes.
-- It does not change a call: the [business key](follow-a-record.md) goes to the next application only if you add the header.
+- It does not change a call: the [business key](find-a-call.md#give-the-key-once) goes to the next application only if you add the header.
 - It does not mask the normal `logger` of Mule, or the log of other connectors.
 
 ## What masking can miss
@@ -35,9 +35,18 @@ It can also hide too much: a date after a `+` can look like a phone number.
 
 The connector remembers up to 10,000 requests at a time, for their time and their business key. Above that, the ones not used for the longest time lose those two fields.
 
+## What was tested
+
+- **On CloudHub 2.0, with Mule 4.9.17, 4.9.24 and 4.13.2**, all with Java 17: the example and its events, read from the log of the application.
+- **The level of a logger** changed in Runtime Manager, with 4.9.24 and two replicas.
+- **On CloudHub 2.0, with Mule 4.13.2, on 13 December 2026:** the OpenTelemetry export and an HTTP appender sent the events of a failed call to another application of ours. The events were in the CloudHub log too.
+
 ## What was not tested
 
-- A commercial log tool at the end of [the path](send-the-events.md#what-was-tested).
+- A commercial log tool, such as Splunk, at the end of [the path](send-the-events.md).
+- The [log search of Anypoint Monitoring](send-the-events.md#in-anypoint-monitoring), and the traces.
+- The searches of [Find a call or an order](find-a-call.md) on the screen of Runtime Manager. We read the log through its API.
+- The volume of a real application.
 - Anypoint MQ, Kafka, AMQP, IBM MQ and batch with a business key.
 - The automatic events of calls to Anypoint MQ and SFTP.
 - A debug session outside Mule 4.9.0 and, on CloudHub, 4.9.24.

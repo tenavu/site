@@ -57,7 +57,7 @@ Now the client of the experience API gets the real reason:
 
 The `origin` says which application found the problem.
 
-With three APIs in a line, each one that calls another needs the property. On CloudHub it can be in the properties file, or in [the Properties tab](cloudhub.md#2-deploy-it).
+With three APIs in a line, each one that calls another needs the property. On CloudHub it can be in the properties file, or in [the Properties tab](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
 
 ## Use a start of your own
 

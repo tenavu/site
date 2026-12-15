@@ -62,4 +62,4 @@ A pasta [`bench`](https://github.com/tenavu/tenavu-tests/tree/main/bench) mede o
 
 Nada roda isto por você, e ele não bloqueia um pull request. Rode antes de enviar uma mudança que afeta como uma aplicação sobe, ou dois conectores juntos, e diga no pull request o que você rodou.
 
-Ele roda no Mule Community Edition, na sua máquina. Ele não mostra como a sua mudança se comporta no CloudHub.
+Ele roda no Mule Community Edition. Ele não mostra como a sua mudança se comporta no CloudHub.

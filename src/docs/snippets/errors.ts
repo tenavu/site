@@ -12,7 +12,6 @@ const RISK = "src/main/mule/impl/risk.xml";
 const TABLE = "src/main/resources/tenavu/errors.yaml";
 const COMPANY = "src/main/resources/tenavu/errors/acme-errors.yaml";
 const PROPERTIES = "src/main/resources/properties/config.yaml";
-const DEV = "src/main/resources/properties/config-dev.yaml";
 const LOCAL = "src/main/resources/properties/config-local.yaml";
 const SUITE = "src/test/munit/payments-test-suite.xml";
 const SHIPPED = "tenavu-errors:src/main/resources/tenavu/errors.xml";
@@ -27,7 +26,6 @@ export const handlerWithLogger = plain(
 export const LOGGER_STEP = /\n *<!-- 3\. One error event[\s\S]*?<\/choice>/;
 const handlerAlone = swap(handlerWithLogger, LOGGER_STEP, "");
 
-const environment = ["<global-property", 'file="properties/config.yaml"', 'file="properties/config-$'];
 /** The call to the card processor, with only its error mapping. */
 const mapping = swap(
   uncommented(plain(block(PAYMENTS, 'path="/processor/authorise"'))),
@@ -89,8 +87,6 @@ export const ERRORS: Snippets = {
   company: (l) => inFile(l, COMPANY, file(COMPANY)),
   "over-limit": (l) => inFile(l, RISK, plain(cut(RISK, "<set-variable", "<raise-error"))),
   "over-limit-row": (l) => inFile(l, short(l, TABLE), row),
-  env: (l) => inFile(l, GLOBAL, plain(environment.map((line) => cut(GLOBAL, line)).join("\n"))),
-  "env-dev": (l) => inFile(l, DEV, file(DEV)),
   trust: (l) =>
     inFile(
       l,

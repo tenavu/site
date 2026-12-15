@@ -26,7 +26,7 @@ Every field is optional when its property is set. If you fill both with differen
 | `tenavu.service.version` | Not written | The version of your application |
 | `tenavu.api.layer` | Not written | `experience`, `process` or `system` |
 | `tenavu.summary.enabled` | `true` | The end of a flow has [a summary](the-event.md#the-summary) |
-| `tenavu.business_key.adopt` | `true`, and `false` in the `experience` layer | Accepts the [business key](follow-a-record.md) that comes in a request |
+| `tenavu.business_key.adopt` | `true`, and `false` in the `experience` layer | Accepts the [business key](find-a-call.md#give-the-key-once) that comes in a request |
 
 ## Automatic events
 

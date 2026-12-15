@@ -17,14 +17,16 @@
 - A message of more than 500 characters is cut, with `...` at the end.
 - A line of more than 7168 bytes is written whole, with `tenavu.truncated`.
 
-## Where it was tested
+## What was tested
 
-- **CloudHub 2.0:** [what ran there](cloudhub.md#what-was-tested-there).
+- **On CloudHub 2.0, with Mule 4.9.17 and Java 17, on 13 December 2026:** the example, with a declined card, and the three test APIs. The process and the system ones recorded audit lines, with the three outcomes: an order created, a cancellation that came too late, and a credential that was not accepted.
+- **On CloudHub 2.0, with Mule 4.13.2, on 13 December 2026:** the lines of one call went to another application of ours, and the audit line was with them.
 - **Mule 4.9.0 Community Edition:** the connector's own tests, and the example.
 
 ## What was not tested
 
 - A commercial log tool at the end of the path.
+- The searches of [Find who did something](find-a-line.md) on the screen of Runtime Manager. We read the log through its API.
 - The volume of a real application.
 
 ## The same for the three connectors

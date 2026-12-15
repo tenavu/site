@@ -57,7 +57,7 @@ Agora o cliente da API Experience recebe o motivo verdadeiro:
 
 O `origin` diz qual aplicação achou o problema.
 
-Com três APIs em sequência, cada uma que chama outra precisa da propriedade. No CloudHub ela pode ficar no arquivo de propriedades ou na [aba Properties](cloudhub.md#2-publique).
+Com três APIs em sequência, cada uma que chama outra precisa da propriedade. No CloudHub ela pode ficar no arquivo de propriedades ou na [aba Properties](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props).
 
 ## Use um começo só seu
 

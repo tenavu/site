@@ -37,7 +37,7 @@ In the tables below, "errors" is tenavu-errors when it writes its own line. [Wit
 | Field | What it means | Written by |
 |---|---|---|
 | `tenavu.correlation_id` | the id that Mule gives to the request | all three |
-| `tenavu.business.key` | the order or the record. [Follow one order](../logger/follow-a-record.md) | logger, audit |
+| `tenavu.business.key` | the order or the record. [Find a call or an order](../logger/find-a-call.md#give-the-key-once) | logger, audit |
 | `tenavu.client.id` | the application that called, at the start of the request | logger |
 | `user.id` | the person. Always hidden in the log; in the audit, until [you allow it](../audit/who-did-it.md#the-person) | logger, audit |
 | `trace_id`, `span_id` | the trace, when Mule gives one to the step | logger |

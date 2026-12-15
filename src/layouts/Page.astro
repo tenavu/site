@@ -3,6 +3,7 @@ import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-700.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-700.css";
+import "@fontsource/ibm-plex-serif/latin-700.css";
 import "@brunosouzas/signwright/tokens.css";
 import "../styles/site.css";
 import { LANGS, type Lang, UI, url } from "../i18n";
@@ -20,8 +21,17 @@ interface Props {
 const { lang, path, title, description, missing = false } = Astro.props;
 const ui = UI[lang];
 const CONTRIBUTE = "/docs/contribute/";
-const contributing = path.startsWith(CONTRIBUTE);
-const here = (section: string, active: boolean) => (path === section ? "page" : active ? "true" : undefined);
+/** The menu (SW-441): the section a page belongs to is underlined, and named "page" when it is that page. */
+const MENU = [
+  { href: "/connectors/", label: ui.connectors, holds: ["/connectors/", "/logger/", "/errors/", "/audit/"] },
+  { href: "/skills/", label: ui.skills, holds: ["/skills/"] },
+  { href: "/tools/", label: ui.tools, holds: ["/tools/"] },
+  { href: "/blog/", label: ui.blog, holds: ["/blog/"] },
+  { href: "/docs/", label: ui.docs, holds: ["/docs/"] },
+];
+const current = (href: string, holds: string[]) =>
+  path === href ? "page" : holds.some((h) => path.startsWith(h)) ? "true" : undefined;
+const other = LANGS.find((l) => l !== lang)!;
 const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
 ---
 
@@ -59,48 +69,38 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
     }
   </head>
   <body id="top">
-    <header class="top">
-      <a class="name" href={url(lang, "/")}><Fragment set:html={mark(30)} /><span>tenavu</span></a>
-      <nav class="menu" aria-label={ui.main}>
-        <a href={url(lang, "/start/")} aria-current={path === "/start/" ? "page" : undefined}>{ui.start}</a>
-        <a href={url(lang, "/#connectors")}>{ui.connectors}</a>
-        {
-          (["skills", "tools"] as const).map((key) => (
-            <a href={url(lang, `/${key}/`)} aria-current={path === `/${key}/` ? "page" : undefined}>
-              {ui[key]}
-            </a>
-          ))
-        }
-        <a href={url(lang, "/docs/")} aria-current={here("/docs/", path.startsWith("/docs/") && !contributing)}>{ui.docs}</a>
-        <a href={url(lang, CONTRIBUTE)} aria-current={here(CONTRIBUTE, contributing)}>{ui.contributeMenu}</a>
-      </nav>
-      <nav class="lang" aria-label={ui.languages}>
-        {
-          LANGS.map((l) =>
-            l === lang ? (
-              <strong aria-current="true">{l.toUpperCase()}</strong>
-            ) : (
-              <a href={url(l, path)} lang={UI[l].html} hreflang={UI[l].html} aria-label={UI[l].language}>
-                {l.toUpperCase()}
-              </a>
-            ),
-          )
-        }
-      </nav>
+    <header class="w">
+      <div>
+        <a class="brand" href={url(lang, "/")}><Fragment set:html={mark(30)} />tenavu</a>
+        <nav aria-label={ui.main}>
+          {MENU.map(({ href, label, holds }) => <a href={url(lang, href)} aria-current={current(href, holds)}>{label}</a>)}
+        </nav>
+        <a class="lang" href={url(other, path)} lang={UI[other].html} hreflang={UI[other].html} aria-label={UI[other].language}>
+          {other.toUpperCase()}
+        </a>
+      </div>
     </header>
     <main><slot /></main>
-    <footer>
-      <div class="in">
-        <div class="ends">
-          <p class="name"><Fragment set:html={mark(30)} /><span>tenavu</span></p>
-          <a class="button plain up" href="#top">{ui.top}</a>
-        </div>
-        {ui.footer.map((text) => <p set:html={text} />)}
-        <p class="more">
-          <a href={url(lang, "/about/")}>{ui.about}</a>
-          <a href={url(lang, CONTRIBUTE)}>{ui.contribute}</a>
-        </p>
-      </div>
+    <footer class="w">
+      {ui.footer.map((text) => <p set:html={text} />)}
+      <nav aria-label={ui.footerMenu}>
+        <a href={url(lang, "/start/")}>{ui.start}</a>
+        <a href={url(lang, "/about/")}>{ui.about}</a>
+        <a href={url(lang, CONTRIBUTE)}>{ui.contributeMenu}</a>
+        <a href="https://github.com/tenavu">GitHub</a>
+      </nav>
+      <a class="to-top" href="#top" aria-label={ui.toTop} title={ui.toTop}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
     </footer>
+    <script>
+      // A link to another site opens in a new tab, so the reader keeps this one.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href^='http']")) {
+        if (link.host !== location.host) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+      }
+    </script>
   </body>
 </html>

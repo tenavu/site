@@ -1,6 +1,6 @@
 # Your first audit line
 
-You will run a payments API, send a card that is declined, and read who asked for it. Here it runs on your machine. [Read it on CloudHub](cloudhub.md) does the same there.
+You will run a payments API, send a card that is declined, and read who asked for it. It runs in Anypoint Studio.
 
 ## Run it
 
@@ -51,5 +51,6 @@ Send another payment with a new `orderId` and without `simulate`. The card is ap
 ## Next
 
 - [Add it to your application](install.md)
+- [Find who did something](find-a-line.md)
 - [Record the three outcomes](three-outcomes.md)
 - [Say who did it](who-did-it.md)
