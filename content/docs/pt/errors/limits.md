@@ -20,11 +20,11 @@
 - **O exemplo, no CloudHub 2.0, com Mule 4.9.17 e Java 17, em 13 de dezembro de 2026.** Publicado com o Maven, em uma réplica de 0.1 vCore. O cartão recusado, o tempo esgotado, a falha do processador e o valor acima do limite deram as respostas de [O primeiro erro tratado](first-application.md#tente-outras-falhas). O log não tinha nenhum número de cartão.
 - **As três aplicações** do [tenavu-tests](https://github.com/tenavu/tenavu-tests/tree/main/layers), no CloudHub 2.0, com Mule 4.9.17 e Java 17, em 10 de dezembro de 2026: os 12 cenários delas. Cada API chamou a seguinte pelo endereço público, com `HTTPS` e a porta 443.
 - **Mule 4.13.2, no CloudHub 2.0:** uma aplicação e uma falha, um 401 do sistema de baixo. Ela recebeu o 500 da [tabela](error-table.md).
-- **Mule 4.9.0:** os testes do próprio conector e o exemplo.
+- **Mule 4.9.0 Community Edition:** os testes do próprio conector e o exemplo.
 
 ## O que não foi testado
 
-- Qualquer outro runtime depois do 4.9.
+- Runtimes fora do 4.9 e do 4.13.2. A maior parte dos testes rodou no 4.9; no 4.13.2, só um caso, no CloudHub 2.0.
 - Uma execução no Anypoint Studio ou no Anypoint Code Builder: nenhuma está registrada.
 - Flows que começam em um tópico, e erros levantados por um source.
 - `read-composite` com uma organização real do Salesforce.

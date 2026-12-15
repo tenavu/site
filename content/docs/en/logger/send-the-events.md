@@ -54,6 +54,8 @@ The collector receives each event as text. This part of its configuration turns 
 
 Put your own exporter in place of `<yours>`. It needs the `contrib` distribution of the collector, which has the `transform` processor.
 
+We tested this configuration on a local Mule 4.11.0 Community Edition, with the collector `contrib` 0.140.0: it turned the line into fields. It has not been tested on CloudHub 2.0 yet.
+
 ## From your flow
 
 `log-json` writes the event and also puts its JSON in a variable. The example uses it when a payment is settled:

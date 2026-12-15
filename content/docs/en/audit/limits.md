@@ -21,7 +21,7 @@
 
 - **On CloudHub 2.0, with Mule 4.9.17 and Java 17, on 13 December 2026:** the example, with a declined card, and the three test APIs. The process and the system ones recorded audit lines, with the three outcomes: an order created, a cancellation that came too late, and a credential that was not accepted.
 - **On CloudHub 2.0, with Mule 4.13.2, on 13 December 2026:** the lines of one call went to another application of ours, and the audit line was with them.
-- **Mule 4.9.0:** the connector's own tests, and the example.
+- **Mule 4.9.0 Community Edition:** the connector's own tests, and the example.
 
 ## What was not tested
 

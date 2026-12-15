@@ -54,6 +54,8 @@ O collector recebe cada evento como texto. Esta parte da configuração dele tra
 
 Coloque o seu exporter no lugar de `<yours>`. Isso precisa da distribuição `contrib` do collector, que tem o processor `transform`.
 
+Testamos esta configuração em um Mule 4.11.0 Community Edition local, com o collector `contrib` 0.140.0: ela transformou a linha em campos. Ainda não foi testada no CloudHub 2.0.
+
 ## A partir do seu flow
 
 O `log-json` escreve o evento e também coloca o JSON dele em uma variável. O exemplo usa quando um pagamento é liquidado:

@@ -21,7 +21,7 @@
 
 - **No CloudHub 2.0, com Mule 4.9.17 e Java 17, em 13 de dezembro de 2026:** o exemplo, com um cartão recusado, e as três APIs de teste. A de processo e a de sistema gravaram auditoria, com os três resultados: um pedido criado, um cancelamento que chegou tarde e uma credencial que não foi aceita.
 - **No CloudHub 2.0, com Mule 4.13.2, em 13 de dezembro de 2026:** as linhas de uma chamada foram para outra aplicação nossa, e a linha de auditoria estava entre elas.
-- **Mule 4.9.0:** os testes do próprio conector e o exemplo.
+- **Mule 4.9.0 Community Edition:** os testes do próprio conector e o exemplo.
 
 ## O que não foi testado
 
