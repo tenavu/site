@@ -1,41 +1,67 @@
 ---
-import { PRODUCTS, docPath } from "../docs/products";
+import { docPath } from "../docs/products";
+import { heroModule, one } from "../drawings/board";
 import { type Lang, UI, url } from "../i18n";
+import { CONNECTORS } from "../items";
 import Page from "../layouts/Page.astro";
-import { mark } from "../lib/mark";
 import Copy from "./Copy.astro";
 
-/** The page of a connector: its question, its sections and the two ways on from it. */
+/** The page of a connector, one model for the three (SW-441): its question on its colour, the module in its socket,
+ * the sections of the page, and the way into the application with the other two connectors. */
 interface Props {
   lang: Lang;
   product: "errors" | "logger" | "audit";
   text: { title: string; lead: string; description: string };
 }
 const { lang, product: key, text } = Astro.props;
-const product = PRODUCTS.find((one) => one.key === key)!;
+const item = CONNECTORS.find((one) => one.key === key)!;
 const ui = UI[lang];
-const name = `tenavu-${key}`;
+/** The guide that puts it in an application that already exists. */
+const GUIDE = { logger: "install", audit: "install", errors: "existing-application" } as const;
 const add = url(lang, `/start/?with=${key}#application`);
 ---
 
-<Page lang={lang} path={`/${key}/`} title={`${name}: ${product.what[lang]}`} description={text.description}>
-  <section class="in hero">
-    <p class="q"><Fragment set:html={mark(48, product.sign)} /><span>{name}</span></p>
-    <h1>{text.title}</h1>
-    <p class="lead">{text.lead}</p>
-    <p class="actions">
-      <a class="button" href={add}>{ui.add}</a>
-      <a class="button plain" href={url(lang, docPath(key, "index"))}>{ui.docs}</a>
-    </p>
-  </section>
+<Page lang={lang} path={item.page} title={`${item.name}: ${item.role[lang].replace(/^./, (c) => c.toLowerCase()).replace(/\.$/, "")}`} description={text.description}>
+  <div class={`ph ${key}`}>
+    <div class="w in">
+      <div class="say">
+        <p class="kick"><a href={url(lang, "/connectors/")}>{ui.connectors}</a> / {item.name}</p>
+        <h1>{text.title}</h1>
+        <p class="lead">{text.lead}</p>
+        <div class="go">
+          <a class="btn on" href={add}>{ui.add}</a>
+          <a class="btn" href={url(lang, item.docs)}>{ui.docs}</a>
+        </div>
+        <p class="fine" set:html={ui.versionToTry(item.version)} />
+      </div>
+      <div class="art" set:html={heroModule(key)} />
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
   <slot />
-  <section class="rule">
-    <div class="in band end">
-      <slot name="end" />
-      <p class="actions">
-        <a class="button" href={add}>{ui.add}</a>
-        <a class="button plain" href={`https://github.com/tenavu/${name}`}>GitHub</a>
-      </p>
+  <section class={`ph-end ${key}`}>
+    <div class="w sec half2">
+      <div>
+        <h2>{ui.addTitle}</h2>
+        <p>{ui.addLead}</p>
+        <div class="go">
+          <a class="btn on" href={url(lang, docPath(key, GUIDE[key]))}>{ui.guide}</a>
+          <a class="btn" href={item.repo}>GitHub</a>
+        </div>
+      </div>
+      <div class="others">
+        <p>{ui.others}</p>
+        <div>
+          {
+            CONNECTORS.filter((other) => other.key !== key).map((other) => (
+              <a href={url(lang, other.page)}>
+                <Fragment set:html={one(other.product!)} />
+                <span>{other.name.replace("tenavu-", "").replace(/^./, (c) => c.toUpperCase())}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </section>
   <Copy lang={lang} />

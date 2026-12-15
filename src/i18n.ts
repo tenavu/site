@@ -17,6 +17,11 @@ export const UI = {
     footerMenu: "Footer",
     skip: "Skip the animation",
     add: "Add it to my application",
+    addTitle: "Add it to your application",
+    addLead: "The guide shows what to change, one step at a time.",
+    guide: "Follow the guide",
+    others: "The other connectors",
+    versionToTry: (version: string) => `Version <code>${version}</code>, to try.`,
     language: "EN: read in English",
     footer: [
       'Open source, by <a href="https://brunosouzas.com/">Bruno Souza</a>. Connectors and tools under the Apache-2.0 licence, skills under MIT.',
@@ -57,6 +62,11 @@ export const UI = {
     footerMenu: "Rodapé",
     skip: "Pular a animação",
     add: "Colocar na minha aplicação",
+    addTitle: "Colocar na sua aplicação",
+    addLead: "O guia mostra o que mudar, um passo de cada vez.",
+    guide: "Seguir o guia",
+    others: "Os outros conectores",
+    versionToTry: (version: string) => `Versão <code>${version}</code>, para testar.`,
     language: "PT: ler em português",
     footer: [
       'Código aberto, por <a href="https://brunosouzas.com/pt/">Bruno Souza</a>. Conectores e ferramentas com licença Apache-2.0, skills com MIT.',

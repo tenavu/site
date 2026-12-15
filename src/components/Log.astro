@@ -1,27 +1,31 @@
 ---
 import { LAYERS, type Row } from "../docs/orders";
 
+/** A log as the page shows it: a title, how many of its lines have what you search for, and the lines. */
 interface Props {
   rows: Row[];
+  title: string;
+  count: string;
+  on?: boolean;
+  cut?: string;
 }
-const { rows } = Astro.props;
+const { rows, title, count, on = false, cut } = Astro.props;
 ---
 
-<ol class="log">
-  {
-    rows.map(({ app, text, more, bad }) => (
-      <li class:list={{ bad }}>
-        <span>{LAYERS[app]}</span>
-        <span>
-          <strong>{text}</strong>
-          {more && (
-            <>
-              <br />
-              <span class="mono">{more}</span>
-            </>
-          )}
-        </span>
-      </li>
-    ))
-  }
-</ol>
+<div class:list={["log", { on }]}>
+  <p><b>{title}</b><span>{count}</span></p>
+  <ol>
+    {
+      rows.map(({ app, text, more, bad }) => (
+        <li class:list={{ bad }}>
+          <b>{LAYERS[app]}</b>
+          <span>
+            {text}
+            {more && <small>{more}</small>}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  {cut && <p class="cut">{cut}</p>}
+</div>

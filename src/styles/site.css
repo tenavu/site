@@ -162,3 +162,8 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px
 /* the mark: one drawing per theme */
 .on-dark{display:none}@media(prefers-color-scheme:dark){.on-light{display:none}.on-dark{display:inline-block}}
 .brand svg{height:30px;width:30px}
+/* the copy button of a code block, and text only a screen reader hears */
+.code .copy{position:absolute;top:7px;right:10px;font:700 13px/1 var(--ds-font-sans);background:#fff;color:var(--k);border:2px solid var(--k);border-radius:6px;padding:5px 10px;cursor:pointer}.code .copy:hover{background:#F6E6C4}
+.code .copy+pre,.code p+.copy+pre{margin-top:0}.code>p:first-child{padding-right:96px}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono{font-family:var(--ds-font-mono)}
