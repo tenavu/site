@@ -3,7 +3,7 @@
 ## O que ele não faz
 
 - Não guarda, envia nem desenha nada. Ele escreve no log da sua aplicação, e [a sua configuração de log](send-the-events.md) decide para onde isso vai.
-- Não muda uma chamada: a [chave de negócio](follow-a-record.md) só vai para a próxima aplicação se você adicionar o cabeçalho.
+- Não muda uma chamada: a [chave de negócio](find-a-call.md#informe-a-chave-uma-vez) só vai para a próxima aplicação se você adicionar o cabeçalho.
 - Não mascara o `logger` normal do Mule, nem o log de outros conectores.
 
 ## O que a máscara pode perder
@@ -35,9 +35,18 @@ Ela também pode esconder demais: uma data depois de um `+` pode parecer um tele
 
 O conector lembra de até 10.000 chamadas ao mesmo tempo, para o tempo e a chave de negócio delas. Acima disso, as que estão há mais tempo sem uso perdem esses dois campos.
 
+## O que foi testado
+
+- **No CloudHub 2.0, com Mule 4.9.17, 4.9.24 e 4.13.2**, todos com Java 17: o exemplo e os eventos dele, lidos no log da aplicação.
+- **O nível de um logger**, mudado no Runtime Manager, com 4.9.24 e duas réplicas.
+- **No CloudHub 2.0, com Mule 4.13.2, em 13 de dezembro de 2026:** a exportação por OpenTelemetry e um appender HTTP enviaram os eventos de uma chamada que falhou para outra aplicação nossa. Os eventos também estavam no log do CloudHub.
+
 ## O que não foi testado
 
-- Uma ferramenta comercial de log no fim [do caminho](send-the-events.md#o-que-foi-testado).
+- Uma ferramenta comercial de log, como o Splunk, no fim [do caminho](send-the-events.md).
+- A [busca de logs do Anypoint Monitoring](send-the-events.md#no-anypoint-monitoring), e os traces.
+- As buscas de [Achar uma chamada ou um pedido](find-a-call.md) na tela do Runtime Manager. Lemos o log pela API dele.
+- O volume de uma aplicação real.
 - Anypoint MQ, Kafka, AMQP, IBM MQ e batch com chave de negócio.
 - Os eventos automáticos das chamadas ao Anypoint MQ e ao SFTP.
 - Uma sessão de debug fora do Mule 4.9.0 e, no CloudHub, do 4.9.24.

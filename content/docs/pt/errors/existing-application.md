@@ -1,4 +1,4 @@
-# Em uma aplicação que já existe
+# Colocar na sua aplicação
 
 A maior parte do trabalho é remover: os handlers que definem um status e os logs de erro que se repetem.
 
@@ -23,6 +23,8 @@ http://tenavu.com/schema/mule/tenavu-errors http://tenavu.com/schema/mule/tenavu
 Defina `tenavu.environment.name` em um arquivo de propriedades que a aplicação carrega com `<configuration-properties>`. Depois configure o conector, junto dos seus outros elementos globais:
 
 {{config}}
+
+Sem `tenavu.environment.name` a aplicação não sobe, então defina em todos os ambientes. No CloudHub, defina no arquivo de propriedades desse ambiente ou [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). O conector não pede mais nada: publique a aplicação como você já faz, com o guia da MuleSoft, [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) ou [com o Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2).
 
 ## 2. Use o conector no seu error handler
 

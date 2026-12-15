@@ -37,7 +37,7 @@ Nas tabelas abaixo, "errors" é o tenavu-errors quando ele escreve a linha dele.
 | Campo | O que significa | Quem escreve |
 |---|---|---|
 | `tenavu.correlation_id` | o ID que o Mule dá à chamada | os três |
-| `tenavu.business.key` | o pedido ou o registro. [Seguir um pedido](../logger/follow-a-record.md) | logger, audit |
+| `tenavu.business.key` | o pedido ou o registro. [Achar uma chamada ou um pedido](../logger/find-a-call.md#informe-a-chave-uma-vez) | logger, audit |
 | `tenavu.client.id` | a aplicação que chamou, no começo da chamada | logger |
 | `user.id` | a pessoa. Sempre escondida no log; na auditoria, até [você permitir](../audit/who-did-it.md#a-pessoa) | logger, audit |
 | `trace_id`, `span_id` | o trace, quando o Mule dá um ao passo | logger |

@@ -20,7 +20,7 @@ Escreve um evento. A sua mensagem não muda. Este passo não está no exemplo:
 | `outcome` | [calculado no fim](#como-um-fim-e-decidido) | O que aconteceu, como `payment_declined`. Letras minúsculas, dígitos e `_`: ele não é convertido, e outro valor fica de fora |
 | `outcomeCategory` | [calculado no fim](#como-um-fim-e-decidido) | `business` ou `technical`. Só em um fim que não deu certo |
 | `loggerCategory` | o do ponto do flow | [Um logger só seu](#um-logger-so-seu) |
-| `businessKey` | a recebida | Só em `server.start` e `consumer.start`. [As regras de uma chave](follow-a-record.md#o-que-pode-ser-uma-chave) |
+| `businessKey` | a recebida | Só em `server.start` e `consumer.start`. [As regras de uma chave](find-a-call.md#o-que-pode-ser-uma-chave) |
 | `content` | nenhum | Uma expressão: escreva `#['note']`, e não `note`. [O que pode ser lido](#o-que-pode-ser-lido) |
 | `attributes` | nenhum | Campos seus, com pontos no nome. Um nome que já é do evento, ou que começa com `tenavu.` ou `otel.`, fica de fora. Um valor é um texto, um número, verdadeiro ou falso, ou uma lista deles |
 | `problem` | nenhum | Só em `error`: [a resposta que o cliente recebeu](#um-erro-com-a-resposta-dele) |
@@ -101,7 +101,7 @@ Informe a resposta em `problem`, e o evento diz o que o cliente recebeu. [O hand
 
 ## Um logger só seu
 
-Cada tipo de evento tem [o seu logger](cloudhub.md#mude-o-nivel-de-um-tipo-de-evento). Com `loggerCategory="orders.payment"`, o evento vai para `tenavu.logger.orders.payment`, e você pode mudar o nível só desses.
+Cada tipo de evento tem [o seu logger](change-a-level.md). Com `loggerCategory="orders.payment"`, o evento vai para `tenavu.logger.orders.payment`, e você pode mudar o nível só desses.
 
 - Use `a-z`, `0-9`, `_` e `-`, com pontos entre as palavras, até 64 caracteres.
 - Ele aceita um texto ou uma `${property}`. Com uma expressão, a aplicação não sobe.

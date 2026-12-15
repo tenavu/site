@@ -12,7 +12,7 @@
 | `detail` | quase | uma frase para o cliente. Uma resposta repassada de outra API pode não ter |
 | `correlationId` | sim | o correlation ID do Mule. O mesmo está no log |
 | `code` | não | o código da linha |
-| `origin` | sim | a aplicação que achou o problema |
+| `origin` | sim | a aplicação que achou o problema: no CloudHub, o nome que você deu a ela lá, como `tenavu-payments-app` |
 | `errors` | não | [os campos que estão errados](your-own-errors.md#diga-qual-campo-esta-errado) |
 | `causes` | não | as rotas que falharam em um `scatter-gather` ou `parallel-foreach`, no máximo 20 |
 | `causes_omitted` | não | quantas rotas a mais falharam |
@@ -40,7 +40,7 @@ Uma linha de JSON para cada falha, no logger log4j2 `tenavu.logger.error`. É `E
 | `timestamp` | sim | quando, em UTC |
 | `severity_text`, `severity_number` | sim | `ERROR` e 17, ou `WARN` e 13 |
 | `body` | sim | `Error handled` |
-| `service.name` | sim | a aplicação |
+| `service.name` | sim | a aplicação, com o mesmo nome do `origin` |
 | `service.version` | não | `tenavu.service.version` |
 | `deployment.environment.name` | sim | `tenavu.environment.name` |
 | `tenavu.api.layer` | não | `tenavu.api.layer` |

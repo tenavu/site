@@ -12,9 +12,9 @@ git clone https://github.com/tenavu/tenavu-examples.git
 
 **No Anypoint Code Builder:** *File > Open Folder*, escolha `tenavu-examples` e depois *Run and Debug*.
 
-**No CloudHub:** siga [Publicar no CloudHub 2.0](cloudhub.md) e use o endereço da sua aplicação nas chamadas abaixo.
-
 O processador do cartão é simulado dentro da aplicação, então não há mais nada para instalar.
+
+> **O exemplo não tem autenticação.** Se você publicar o exemplo, o endereço dele é público: envie só dados de teste e apague a aplicação quando terminar.
 
 ## Recuse um cartão
 
@@ -89,15 +89,6 @@ Estes são os arquivos do exemplo que participam de um erro.
 
 {{sample}}
 
-## Sem o Studio e sem conta na Anypoint
-
-O exemplo também roda no Mule Community Edition, com Docker. Você precisa do Maven 3.9:
-
-```bash
-mvn clean package
-docker compose -f .docker/compose.yaml up --build
-```
-
 ## Próximo passo
 
-Quer ver isso na nuvem? [Publique no CloudHub](cloudhub.md). Já tem uma API? [Coloque nela](existing-application.md). Para mudar a resposta de uma falha, [crie os seus erros](your-own-errors.md).
+Já tem uma API? [Coloque na sua aplicação](existing-application.md). Para mudar a resposta de uma falha, [crie os seus erros](your-own-errors.md).

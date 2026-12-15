@@ -52,7 +52,7 @@ Then there is one line for each group of tests, with `passed` or `failed` and th
 
 ## Three applications that call each other
 
-The folder [`layers`](https://github.com/tenavu/tenavu-tests/tree/main/layers) has three APIs and a queue. They show one ID and one error as they pass from one application to the next. They run in Docker, and can go to CloudHub 2.0 with a script.
+The folder [`layers`](https://github.com/tenavu/tenavu-tests/tree/main/layers) has three APIs and a queue. They show one ID and one error as they pass from one application to the next. They can go to CloudHub 2.0 with a script.
 
 The folder [`bench`](https://github.com/tenavu/tenavu-tests/tree/main/bench) measures the time that the connectors add.
 
@@ -62,4 +62,4 @@ The folder [`bench`](https://github.com/tenavu/tenavu-tests/tree/main/bench) mea
 
 Nothing runs it for you, and it does not block a pull request. Run it before you send a change that affects how an application starts, or two connectors together, and say in the pull request what you ran.
 
-It runs on Mule Community Edition, on your machine. It does not show how your change behaves on CloudHub.
+It does not show how your change behaves on CloudHub.

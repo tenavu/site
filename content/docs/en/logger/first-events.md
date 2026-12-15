@@ -1,6 +1,6 @@
 # Your first events
 
-You will run a payments API, send one payment, and read what it wrote. Here it runs on your machine. [Read it on CloudHub](cloudhub.md) does the same there.
+You will run a payments API, send one payment, and read what it wrote. It runs in Anypoint Studio.
 
 ## Run it
 
@@ -48,5 +48,5 @@ The last one has a summary of the whole request, with the call that failed. [The
 ## Next
 
 - [Add it to your application](install.md)
-- [Read it on CloudHub](cloudhub.md)
+- [Find a call or an order](find-a-call.md)
 - [Send the events somewhere else](send-the-events.md)

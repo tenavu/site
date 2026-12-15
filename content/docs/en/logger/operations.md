@@ -20,7 +20,7 @@ Writes one event. Your message does not change. This step is not in the example:
 | `outcome` | [computed at the end](#how-an-end-is-decided) | What happened, such as `payment_declined`. Lowercase letters, digits and `_`: it is not converted, and another value is left out |
 | `outcomeCategory` | [computed at the end](#how-an-end-is-decided) | `business` or `technical`. Only on an end that did not succeed |
 | `loggerCategory` | the trace point's | [A logger of your own](#a-logger-of-your-own) |
-| `businessKey` | the one received | Only on `server.start` and `consumer.start`. [The rules of a key](follow-a-record.md#what-can-be-a-key) |
+| `businessKey` | the one received | Only on `server.start` and `consumer.start`. [The rules of a key](find-a-call.md#what-can-be-a-key) |
 | `content` | none | An expression: write `#['note']`, and not `note`. [What can be read](#what-can-be-read) |
 | `attributes` | none | Fields of your own, with dots in the name. A name of the event itself, or one that starts with `tenavu.` or `otel.`, is left out. A value is a text, a number, true or false, or a list of them |
 | `problem` | none | Only on `error`: [the answer that the client got](#an-error-with-its-answer) |
@@ -101,7 +101,7 @@ Give the answer in `problem`, and the event says what the client got. [The handl
 
 ## A logger of your own
 
-Each kind of event has [its own logger](cloudhub.md#change-the-level-of-one-kind-of-event). With `loggerCategory="orders.payment"`, the event goes to `tenavu.logger.orders.payment`, and you can change the level of those alone.
+Each kind of event has [its own logger](change-a-level.md). With `loggerCategory="orders.payment"`, the event goes to `tenavu.logger.orders.payment`, and you can change the level of those alone.
 
 - Use `a-z`, `0-9`, `_` and `-`, with dots between the words, up to 64 characters.
 - It takes a text or a `${property}`. With an expression, the application does not deploy.

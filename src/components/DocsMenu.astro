@@ -1,8 +1,11 @@
 ---
-import { type Product, docPath, nameOf } from "../docs/products";
+import { CONNECTORS as SHARED, type Product, docPath, nameOf } from "../docs/products";
+import { one } from "../drawings/board";
 import { type Lang, UI, url } from "../i18n";
-import { mark } from "../lib/mark";
+import { CONNECTORS } from "../items";
 
+/** The side of a docs page (SW-441): the three connectors as pieces, then the pages of this product by group. A
+ * connector's "How to" ends with the page all three share, "When something is missing". */
 interface Props {
   lang: Lang;
   product: Product;
@@ -11,26 +14,56 @@ interface Props {
 const { lang, product, slug } = Astro.props;
 const ui = UI[lang];
 const name = nameOf(product, lang);
+const connector = CONNECTORS.some((item) => item.key === product.key);
+const missing = SHARED.groups[0]!.pages.find((page) => page.slug === "index")!;
+const groups = product.groups.map((group, i) => ({
+  name: group.name[lang],
+  pages: [
+    ...group.pages.map((page) => ({ href: url(lang, docPath(product.key, page.slug)), name: page.name[lang], here: page.slug === slug })),
+    ...(connector && i === 1 ? [{ href: url(lang, docPath(SHARED.key, "index")), name: missing.name[lang], here: false }] : []),
+  ],
+}));
 ---
 
-<nav class="side" aria-label={ui.docsOf(name)}>
-  <p class="all"><a href={url(lang, "/docs/")}>{ui.all}</a></p>
-  <p class="q"><Fragment set:html={mark(32, product.sign)} /><a href={url(lang, docPath(product.key, "index"))}>{name}</a></p>
-  <p class="version">{product.version[lang]}</p>
+<aside class="side">
+  <div class="prods">
+    {
+      CONNECTORS.map((item) => (
+        <a href={url(lang, item.docs)} aria-current={item.key === product.key ? "true" : undefined}>
+          <Fragment set:html={one(item.product!)} />
+          <span>{item.name.replace("tenavu-", "").replace(/^./, (c) => c.toUpperCase())}</span>
+        </a>
+      ))
+    }
+  </div>
   {
-    product.groups.map((group) => (
-      <>
-        <h2>{group.name[lang]}</h2>
-        <ul>
-          {group.pages.map((page) => (
-            <li>
-              <a href={url(lang, docPath(product.key, page.slug))} aria-current={page.slug === slug ? "page" : undefined}>
-                {page.name[lang]}
-              </a>
-            </li>
+    (["side-small", "side-big"] as const).map((kind) => {
+      const nav = (
+        <nav aria-label={ui.docsOf(name)}>
+          {groups.map((group) => (
+            <>
+              <h3>{group.name}</h3>
+              <ul>
+                {group.pages.map((page) => (
+                  <li>
+                    <a href={page.href} aria-current={page.here ? "page" : undefined}>
+                      {page.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
           ))}
-        </ul>
-      </>
-    ))
+        </nav>
+      );
+      return kind === "side-small" ? (
+        <details class="side-small">
+          <summary>{ui.pagesOf(name)}</summary>
+          {nav}
+        </details>
+      ) : (
+        <div class="side-big">{nav}</div>
+      );
+    })
   }
-</nav>
+</aside>

@@ -16,7 +16,7 @@ Use it for the actions that somebody may ask about months later: a payment, a ca
 |---|---|
 | see it work in an application | [Your first audit line](first-line.md) |
 | use it in my application | [Add it to your application](install.md) |
-| find who did something, on CloudHub | [Read it on CloudHub](cloudhub.md) |
+| find who did something | [Find who did something](find-a-line.md) |
 | record the failures and the refusals too | [Record the three outcomes](three-outcomes.md) |
 | be sure of who is in the line | [Say who did it](who-did-it.md) |
 | keep the lines for longer | [Keep the lines](keep-the-lines.md) |

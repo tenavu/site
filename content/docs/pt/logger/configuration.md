@@ -26,7 +26,7 @@ Cada campo é opcional quando a propriedade dele está definida. Se você preenc
 | `tenavu.service.version` | Não escrita | A versão da sua aplicação |
 | `tenavu.api.layer` | Não escrita | `experience`, `process` ou `system` |
 | `tenavu.summary.enabled` | `true` | O fim de um flow tem [um resumo](the-event.md#o-resumo) |
-| `tenavu.business_key.adopt` | `true`, e `false` na camada `experience` | Aceita a [chave de negócio](follow-a-record.md) que vem na chamada |
+| `tenavu.business_key.adopt` | `true`, e `false` na camada `experience` | Aceita a [chave de negócio](find-a-call.md#informe-a-chave-uma-vez) que vem na chamada |
 
 ## Eventos automáticos
 

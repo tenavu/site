@@ -1,6 +1,6 @@
 # Send the events somewhere else
 
-Start with the CloudHub log. The events are there with nothing to configure, and for many teams it is enough. [Find a request there](cloudhub.md#find-one-request).
+Start with the CloudHub log. The events are there with nothing to configure, and for many teams it is enough. [Find a request there](find-a-call.md#find-one-request).
 
 You need this page when:
 
@@ -23,7 +23,7 @@ Every event is masked before it leaves the connector, so each of these ways gets
 
 The [log search of Anypoint Monitoring](https://docs.mulesoft.com/monitoring/logs) reads the logs of all your applications. So one correlation id can find the events of every application that the request passed through. [What MuleSoft's plans include](https://docs.mulesoft.com/monitoring/).
 
-We have not tested the events there yet.
+We have not tested the events there yet: [Limits](limits.md#what-was-not-tested).
 
 ## In your own log tool
 
@@ -36,7 +36,7 @@ Know these four things first. The first three are MuleSoft's rules:
 - **MuleSoft Support does not help** with a logging configuration of your own.
 - **Keep the event as plain JSON.** The pattern in MuleSoft's example puts the date and the level before the message. Use `%m%n` alone if your tool has to read the fields. The connector puts nothing in the thread context of Log4j, so the line has every field once.
 
-Do not put `additivity="false"` on `tenavu.logger`. In our test, that took every event out of Runtime Manager.
+Do not put `additivity="false"` on `tenavu.logger`. In our test, that took every event out of Runtime Manager. [The events are gone](../connectors/index.md#the-events-are-gone).
 
 ## In an OpenTelemetry collector
 
@@ -73,9 +73,3 @@ Always give it a `target`. Without one, the event takes the place of your payloa
 A trace is another thing. It is the drawing of one request, with the time of each step, and Mule makes it without any connector. On CloudHub 2.0 you turn it on in Runtime Manager, with [Enable Trace Data Collection](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space#enable-trace-data-collection), and you see it in Anypoint Monitoring, under [Traces](https://docs.mulesoft.com/monitoring/traces).
 
 MuleSoft offers it in the Advanced and Titanium plans, on the US and EU clouds, and it keeps 10% of the requests of a Mule application. The events do not depend on it: every request has its correlation id, with any plan.
-
-## What was tested
-
-- **On CloudHub 2.0, with Mule 4.13.2, on 13 December 2026.** The OpenTelemetry export and an HTTP appender sent the events of a failed call to another application of ours. The events were in the CloudHub log too.
-- **On a local Mule 4.11.0 Community Edition**, with the collector `contrib` 0.140.0: the configuration above turned the line into fields.
-- **Not tested:** Splunk or another commercial tool, Anypoint Monitoring, the volume of a real application, and the traces.

@@ -34,6 +34,8 @@ tenavu-logger and tenavu-errors read the same property, so you set it only once.
 
 > **Do not forget this one.** Without it the application does not deploy.
 
+On CloudHub, set it in the properties file of that environment or [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). The connector asks for nothing else: deploy the application as you do today, with MuleSoft's guide, [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) or [with Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2).
+
 ## 4. Keep who asked
 
 At the start of the flow, right after the listener:

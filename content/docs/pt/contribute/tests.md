@@ -52,7 +52,7 @@ Depois há uma linha para cada grupo de testes, com `passed` ou `failed` e o arq
 
 ## Três aplicações que se chamam
 
-A pasta [`layers`](https://github.com/tenavu/tenavu-tests/tree/main/layers) tem três APIs e uma fila. Elas mostram um ID e um erro passando de uma aplicação para a outra. Elas rodam em Docker, e podem ir para o CloudHub 2.0 com um script.
+A pasta [`layers`](https://github.com/tenavu/tenavu-tests/tree/main/layers) tem três APIs e uma fila. Elas mostram um ID e um erro passando de uma aplicação para a outra. Elas podem ir para o CloudHub 2.0 com um script.
 
 A pasta [`bench`](https://github.com/tenavu/tenavu-tests/tree/main/bench) mede o tempo que os conectores acrescentam.
 
@@ -62,4 +62,4 @@ A pasta [`bench`](https://github.com/tenavu/tenavu-tests/tree/main/bench) mede o
 
 Nada roda isto por você, e ele não bloqueia um pull request. Rode antes de enviar uma mudança que afeta como uma aplicação sobe, ou dois conectores juntos, e diga no pull request o que você rodou.
 
-Ele roda no Mule Community Edition, na sua máquina. Ele não mostra como a sua mudança se comporta no CloudHub.
+Ele não mostra como a sua mudança se comporta no CloudHub.

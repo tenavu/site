@@ -1,4 +1,4 @@
-# Add it to an existing application
+# Add it to your application
 
 Most of the work is to remove things: the handlers that set a status, and the error logs that repeat each other.
 
@@ -23,6 +23,8 @@ http://tenavu.com/schema/mule/tenavu-errors http://tenavu.com/schema/mule/tenavu
 Set `tenavu.environment.name` in a properties file that the application loads with `<configuration-properties>`. Then configure the connector, with your other global elements:
 
 {{config}}
+
+Without `tenavu.environment.name` the application does not deploy, so set it in every environment. On CloudHub, set it in the properties file of that environment or [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). The connector asks for nothing else: deploy the application as you do today, with MuleSoft's guide, [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) or [with Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2).
 
 ## 2. Use the connector in your error handler
 

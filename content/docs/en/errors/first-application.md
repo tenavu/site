@@ -12,9 +12,9 @@ git clone https://github.com/tenavu/tenavu-examples.git
 
 **In Anypoint Code Builder:** *File > Open Folder*, choose `tenavu-examples`, then *Run and Debug*.
 
-**On CloudHub:** follow [Deploy to CloudHub 2.0](cloudhub.md), and use the URL of your application in the calls below.
-
 The card processor is simulated inside the application, so there is nothing else to install.
+
+> **The example has no authentication.** If you deploy it, its URL is public: send test data only, and delete the application when you finish.
 
 ## Decline a card
 
@@ -89,15 +89,6 @@ These are the files of the example that take part in an error.
 
 {{sample}}
 
-## Without Studio or an Anypoint account
-
-The example also runs on Mule Community Edition, in Docker. You need Maven 3.9:
-
-```bash
-mvn clean package
-docker compose -f .docker/compose.yaml up --build
-```
-
 ## Next
 
-Ready to see it there? [Deploy it to CloudHub](cloudhub.md). Already have an API? [Add it there](existing-application.md). To change what a failure answers, [define your own errors](your-own-errors.md).
+Already have an API? [Add it to your application](existing-application.md). To change what a failure answers, [define your own errors](your-own-errors.md).

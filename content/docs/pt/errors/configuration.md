@@ -2,7 +2,7 @@
 
 ## Propriedades
 
-Defina em um arquivo de propriedades que a aplicação carrega, ou na aba Properties [do CloudHub](cloudhub.md#2-publique). A aba vence o arquivo. Uma propriedade de sistema também funciona.
+Defina em um arquivo de propriedades que a aplicação carrega, ou na aba Properties [do CloudHub](https://docs.mulesoft.com/cloudhub-2/ch2-manage-props). A aba vence o arquivo. Uma propriedade de sistema também funciona.
 
 | Propriedade | Obrigatória | Padrão | O que faz |
 |---|---|---|---|

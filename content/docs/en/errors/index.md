@@ -9,7 +9,6 @@ New here? Start with [your first handled failure](first-application.md). You run
 | Maven coordinates | `com.tenavu:tenavu-errors-connector`, classifier `mule-plugin` |
 | Version | `1.0.0-SNAPSHOT`. 1.0.0 is not released yet |
 | Mule runtime | 4.9.0 or later |
-| Runs on | [CloudHub 2.0](cloudhub.md) and Mule Community Edition |
 | Java | 17 |
 | XML namespace | `http://tenavu.com/schema/mule/tenavu-errors`, prefix `tenavu-errors` |
 | Licence | Apache-2.0 |
@@ -19,8 +18,7 @@ New here? Start with [your first handled failure](first-application.md). You run
 | I want to | Read |
 |---|---|
 | see it work in an application | [Your first handled failure](first-application.md) |
-| deploy it to CloudHub | [Deploy to CloudHub 2.0](cloudhub.md) |
-| add it to an API that already has error handlers | [Add it to an existing application](existing-application.md) |
+| add it to an API that already has error handlers | [Add it to your application](existing-application.md) |
 | give my own errors a status and a code | [Define your own errors](your-own-errors.md) |
 | show my client the error of another API of ours | [Pass up another API's error](another-api.md) |
 | have the message and the causes in the log | [Use it with tenavu-logger](with-logger.md) |

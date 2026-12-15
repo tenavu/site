@@ -28,6 +28,4 @@ Ele entrega a linha ao log do Mule e segue. Ele não sabe se a linha chegou: uma
 
 Se a sua empresa não pode perder nenhuma linha, grave o registro também em um banco de dados, no mesmo flow.
 
-## O que foi testado
-
-Em 13 de dezembro de 2026, no CloudHub 2.0 com Mule 4.13.2, as linhas de uma chamada foram para outra aplicação nossa, e a linha de auditoria estava entre elas. Nenhuma ferramenta comercial de log foi testada.
+[Limites](limits.md#o-que-foi-testado) diz o que foi testado.

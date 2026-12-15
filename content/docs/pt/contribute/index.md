@@ -59,7 +59,7 @@ O que cada classe faz está no repositório de cada um, em inglês: [tenavu-logg
 
 ## Teste
 
-Você precisa do Java 17 e do Maven 3.9. Sem licença e sem senha: o build roda no Mule Community Edition. Na pasta do conector:
+Você precisa do Java 17 e do Maven 3.9. O build não pede licença nem senha. Na pasta do conector:
 
 ```bash
 mvn clean verify

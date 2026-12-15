@@ -9,7 +9,6 @@ Um error handler global para o Mule 4. Quando um flow falha, ele escolhe o statu
 | Coordenadas Maven | `com.tenavu:tenavu-errors-connector`, classifier `mule-plugin` |
 | Versão | `1.0.0-SNAPSHOT`. A 1.0.0 ainda não saiu |
 | Mule runtime | 4.9.0 ou mais novo |
-| Roda em | [CloudHub 2.0](cloudhub.md) e Mule Community Edition |
 | Java | 17 |
 | Namespace XML | `http://tenavu.com/schema/mule/tenavu-errors`, prefixo `tenavu-errors` |
 | Licença | Apache-2.0 |
@@ -19,8 +18,7 @@ Um error handler global para o Mule 4. Quando um flow falha, ele escolhe o statu
 | Eu quero | Leia |
 |---|---|
 | ver funcionando em uma aplicação | [O primeiro erro tratado](first-application.md) |
-| publicar no CloudHub | [Publicar no CloudHub 2.0](cloudhub.md) |
-| colocar em uma API que já tem error handlers | [Em uma aplicação que já existe](existing-application.md) |
+| colocar em uma API que já tem error handlers | [Colocar na sua aplicação](existing-application.md) |
 | dar um status e um código aos meus erros | [Criar os seus erros](your-own-errors.md) |
 | mostrar ao meu cliente o erro de outra API nossa | [Repassar o erro de outra API](another-api.md) |
 | ter a mensagem e as causas no log | [Usar com o tenavu-logger](with-logger.md) |
