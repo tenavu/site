@@ -13,7 +13,7 @@
 On CloudHub 2.0 the persistent Object Store is shared between the replicas of an application, so a circuit opened by one replica is open for the others. With two limits:
 
 - **No lock between replicas.** Two replicas that write the same key at about the same time can overwrite each other: the last one wins.
-- **The first write of a key.** If two replicas write a key for the very first time at the same moment, each can keep its own copy. In a test with 2 replicas, two first calls at the same time gave no error, and afterwards the circuit needed 8 failures to open instead of 5. That fits this limit, but it cannot be proved from outside the replicas.
+- **The first write of a key.** If two replicas write a key for the very first time at the same moment, each can keep its own copy. In a test with 2 replicas, two first calls at the same time gave no error, and afterwards the circuit needed 8 failures to open instead of 5. That fits this limit, and it also fits a separate state per replica.
 
 [How these were found](https://github.com/tenavu/tenavu-circuit-breaker#limits-of-shared-state), in the repository of the connector.
 
@@ -24,7 +24,7 @@ Each call that goes through reads and writes the Object Store twice; a blocked c
 ## What was tested
 
 - **Mule 4.9.1 Community Edition:** the connector's own tests, the example's test of a circuit that opens and closes, and [whole applications](../contribute/tests.md): an error outside the list, two keys that do not affect each other, a failed test call that opens the circuit again, and the scope with no global element.
-- **On CloudHub 2.0, with 2 replicas, on 25 September 2026:** the time above. The circuit opened and blocked calls on both replicas, but each replica had seen 5 failures before it blocked, so that run does not prove the state is shared: it is consistent with it. This ran with a 1.x version of `mule4-circuit-breaker`, the same code under its old names. [The evidence](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
+- **On CloudHub 2.0, with 2 replicas, on 25 September 2026:** the time above. Each replica blocked calls only after its own fifth failure, which is what a separate state per replica gives, so that run does not show that the state is shared. This ran with a 1.x version of `mule4-circuit-breaker`, the same code under its old names. [The evidence](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
 
 ## What was not tested
 
