@@ -6,7 +6,7 @@ O circuito guarda o resultado das últimas chamadas com a mesma chave. Ele abre 
 
 1. Ele guarda os últimos `windowSize` resultados. Cada um é uma falha (um erro de `failureErrorTypes`) ou não.
 2. Até ter `minimumCalls` resultados, ele não abre.
-3. Depois, ele abre quando a porcentagem de falhas é maior que `failureRateThreshold`. Com 50, 5 falhas em 10 chamadas não o abrem; 6 abrem.
+3. Depois, ele abre quando a porcentagem de falhas, arredondada para baixo, é maior que `failureRateThreshold`. Com 50, 5 falhas em 10 chamadas não o abrem; 6 abrem.
 4. Ele fica aberto por `resetTimeout` milissegundos.
 5. Depois, deixa passar `permittedCallsInHalfOpen` chamadas de teste. Quando `successThreshold` delas funcionam, ele fecha. Uma que falha o abre de novo.
 

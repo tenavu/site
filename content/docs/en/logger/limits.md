@@ -54,7 +54,7 @@ The connector remembers up to 10,000 requests at a time, for their time and thei
 - A run in Anypoint Studio or in Anypoint Code Builder: none is recorded.
 - Versions of Mule other than 4.9.0, 4.9.17, 4.9.24, 4.10.5, 4.11, 4.12.6 and 4.13.2.
 
-## The same for the three connectors
+## The same for every connector
 
 - [The time they add to a call](../connectors/time.md).
 - [What to look at when something is missing](../connectors/index.md).

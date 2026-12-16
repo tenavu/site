@@ -6,7 +6,7 @@ The circuit keeps the outcome of the last calls with the same key. It opens when
 
 1. It keeps the last `windowSize` outcomes. Each one is a failure (an error of `failureErrorTypes`) or not.
 2. Until there are `minimumCalls` outcomes, it does not open.
-3. Then it opens when the percentage of failures is greater than `failureRateThreshold`. With 50, 5 failures in 10 calls do not open it; 6 do.
+3. Then it opens when the percentage of failures, rounded down to a whole number, is greater than `failureRateThreshold`. With 50, 5 failures in 10 calls do not open it; 6 do.
 4. It stays open for `resetTimeout` milliseconds.
 5. Then it lets `permittedCallsInHalfOpen` test calls through. After `successThreshold` of them work, it closes. One that fails opens it again.
 

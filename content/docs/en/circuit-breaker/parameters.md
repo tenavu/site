@@ -9,7 +9,7 @@
 | `circuitBreakerKey` | required | The name of the circuit. Calls with the same key share it |
 | `windowSize` | `20` | How many of the last outcomes it keeps |
 | `minimumCalls` | `10` | How many outcomes it needs before it can open |
-| `failureRateThreshold` | `50` | It opens when the percentage of failures is greater than this |
+| `failureRateThreshold` | `50` | It opens when the percentage of failures, rounded down, is greater than this |
 | `resetTimeout` | `30000` | Milliseconds open before a test call |
 | `permittedCallsInHalfOpen` | `1` | Test calls allowed after `resetTimeout` |
 | `successThreshold` | `1` | Test calls that must work to close it |
@@ -19,7 +19,7 @@
 
 | Type | When |
 |---|---|
-| `TENAVU-CIRCUIT-BREAKER:OPEN` | The circuit is open, or its test calls are all in use. What is inside the scope did not run |
+| `TENAVU-CIRCUIT-BREAKER:OPEN` | The circuit is open, or all its test calls were already given. What is inside the scope did not run |
 
 An error of what runs inside the scope reaches your flow as it was, whether it counts as a failure or not.
 
