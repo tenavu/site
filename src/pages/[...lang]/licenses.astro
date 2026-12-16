@@ -1,0 +1,54 @@
+---
+import { readFileSync } from "node:fs";
+import { LANGS, type Lang } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+
+// The licence that comes with each font package, so the page follows the version the site serves.
+const fonts = ["Sans", "Mono", "Serif"].map((family) => {
+  const file = readFileSync(`node_modules/@fontsource/ibm-plex-${family.toLowerCase()}/LICENSE`, "utf8");
+  return {
+    name: `IBM Plex ${family}`,
+    copyright: file.match(/Copyright \d{4} IBM Corp\. All rights reserved\./)![0],
+    // Everything from the statement of the licence on, the same for the three families.
+    licence: file.slice(file.indexOf("This Font Software is licensed")).trim(),
+  };
+});
+if (new Set(fonts.map((font) => font.licence)).size !== 1) throw new Error("The IBM Plex families no longer share one licence: show each one");
+
+const en = {
+  name: "Licences",
+  description: "The licence of the fonts that tenavu.com serves.",
+  lead: "The fonts that this site serves, and their licence.",
+  fonts: "Fonts",
+  licence: "SIL Open Font License, Version 1.1",
+};
+const pt: typeof en = {
+  name: "Licenças",
+  description: "A licença das fontes que o tenavu.com entrega.",
+  lead: "As fontes que este site entrega, e a licença delas (o texto da licença é em inglês).",
+  fonts: "Fontes",
+  licence: "SIL Open Font License, Version 1.1",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/licenses/" title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="dhome">
+    <div class="w simple">
+      <h1>{t.name}</h1>
+      <p class="lead">{t.lead}</p>
+    </div>
+  </section>
+  <div class="edge thin" aria-hidden="true"></div>
+  <section class="w sec text">
+    <h2>{t.fonts}</h2>
+    <ul>
+      {fonts.map((font) => <li>{font.name}: <span lang="en">{font.copyright}</span></li>)}
+    </ul>
+    <h2 lang="en">{t.licence}</h2>
+    <pre class="licence" lang="en">{fonts[0]!.licence}</pre>
+  </section>
+</Page>

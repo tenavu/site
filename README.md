@@ -2,7 +2,7 @@
 
 The website and the documentation of [tenavu](https://github.com/tenavu), the open-source connectors for Mule 4. It is made for `tenavu.com`, in English at the root and in Portuguese under `/pt/`.
 
-Today it has the docs of the three connectors (tenavu-errors, tenavu-logger and tenavu-audit) and of the skills for Claude Code. It also has the home, the catalogue of the connectors and a page for each one, the story of a 401 that becomes a 502, a page about the project and who makes it, a page with four ways to start, a page about the example application and what its tests check, the page of the skills, the catalogue of the tools and the page of Secure Properties, a blog page that lists the Mule articles of brunosouzas.com, the pages that are the same for the three connectors, and the pages for people who want to change a connector, with the contract explained.
+Today it has the docs of the three connectors (tenavu-errors, tenavu-logger and tenavu-audit) and of the skills for Claude Code. It also has the home, the catalogue of the connectors and a page for each one, the story of a 401 that becomes a 502, a page about the project and who makes it, the privacy page and the font licences, a page with four ways to start, a page about the example application and what its tests check, the page of the skills, the catalogue of the tools and the page of Secure Properties, a blog page that lists the Mule articles of brunosouzas.com, the pages that are the same for the three connectors, and the pages for people who want to change a connector, with the contract explained.
 
 ## Run it
 
