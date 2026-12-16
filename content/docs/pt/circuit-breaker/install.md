@@ -37,7 +37,7 @@ O scope não precisa de elemento global. O exemplo tem um, `tenavu-circuit-break
 
 O conector não pede mais nada. Faça o deploy da aplicação como você já faz, com o guia da MuleSoft, [no Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) ou [com o Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2), no Mule 4.9.1 ou mais novo.
 
-O estado de cada circuito fica no Object Store persistente do runtime, que o CloudHub 2.0 divide entre as réplicas de uma aplicação. [O que isso quer dizer](limits.md#entre-replicas).
+O estado de cada circuito fica no Object Store persistente do runtime. No CloudHub 2.0, as réplicas de uma aplicação só o dividem com o Object Store v2 ou em Runtime Cluster Mode. [O que isso quer dizer](limits.md#entre-replicas).
 
 ## Depois
 

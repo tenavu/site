@@ -31,7 +31,7 @@ Ele funciona sozinho. Com o [tenavu-errors](../errors/index.md), o circuito aber
 | | |
 |---|---|
 | Coordenadas Maven | `com.tenavu:tenavu-circuit-breaker-connector`, classifier `mule-plugin` |
-| Versão | `2.1.0`, no Maven Central |
+| Versão | `2.1.1`, no Maven Central |
 | Mule runtime | 4.9.1 ou mais novo |
 | Java | 17 |
 | Namespace XML | `http://tenavu.com/schema/mule/tenavu-circuit-breaker`, prefixo `tenavu-circuit-breaker` |

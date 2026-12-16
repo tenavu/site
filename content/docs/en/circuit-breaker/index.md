@@ -31,7 +31,7 @@ It works alone. With [tenavu-errors](../errors/index.md), the open circuit gets 
 | | |
 |---|---|
 | Maven coordinates | `com.tenavu:tenavu-circuit-breaker-connector`, classifier `mule-plugin` |
-| Version | `2.1.0`, on Maven Central |
+| Version | `2.1.1`, on Maven Central |
 | Mule runtime | 4.9.1 or later |
 | Java | 17 |
 | XML namespace | `http://tenavu.com/schema/mule/tenavu-circuit-breaker`, prefix `tenavu-circuit-breaker` |

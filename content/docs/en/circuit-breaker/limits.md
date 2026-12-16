@@ -10,7 +10,9 @@
 
 ## Between replicas
 
-On CloudHub 2.0 the persistent Object Store is shared between the replicas of an application, so a circuit opened by one replica is open for the others. With two limits:
+By default, CloudHub 2.0 does not share the persistent Object Store between the replicas of an application: each replica keeps its own circuits, and each one opens only after its own failures. The replicas share it when the application runs with [Object Store v2](https://docs.mulesoft.com/object-store/osv2-guide) or in [Runtime Cluster Mode](https://docs.mulesoft.com/cloudhub-2/ch2-clustering), both set on the deployment; then a circuit opened by one replica is open for the others. Object Store v2 needs version 2.1.1 or later: with 2.1.0, every call through the scope fails there.
+
+With the state shared, two limits:
 
 - **No lock between replicas.** Two replicas that write the same key at about the same time can overwrite each other: the last one wins.
 - **The first write of a key.** If two replicas write a key for the very first time at the same moment, each can keep its own copy. In a test with 2 replicas, two first calls at the same time gave no error, and afterwards the circuit needed 8 failures to open instead of 5. That fits this limit, and it also fits a separate state per replica.
@@ -25,11 +27,12 @@ Each call that goes through reads and writes the Object Store twice; a blocked c
 
 - **Mule 4.9.1 Community Edition:** the connector's own tests, the example's test of a circuit that opens and closes, and [whole applications](../contribute/tests.md): an error outside the list, two keys that do not affect each other, a failed test call that opens the circuit again, and the scope with no global element.
 - **On CloudHub 2.0, with 2 replicas, on 25 September 2026:** the time above. Each replica blocked calls only after its own fifth failure, which is what a separate state per replica gives, so that run does not show that the state is shared. This ran with a 1.x version of `mule4-circuit-breaker`, the same code under its old names. [The evidence](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
+- **On CloudHub 2.0, with 2 replicas, on 16 December 2026:** with version 2.1.0, each replica kept its own state by default, and the state was shared in Runtime Cluster Mode; with Object Store v2, every call failed. With version 2.1.1 and Object Store v2, the state was shared: one replica blocked calls after failures the other had seen. [The evidence](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-replicas-2-1-0).
 
 ## What was not tested
 
-- Version 2.1.0 on CloudHub, and the four tenavu connectors together there.
-- A run on CloudHub that shows one replica blocking calls because of failures the other replica saw.
+- The four tenavu connectors together on CloudHub.
+- The time the connector adds with Object Store v2 or in Runtime Cluster Mode.
 - Many replicas under load at the same time.
 
 ## The same for every connector

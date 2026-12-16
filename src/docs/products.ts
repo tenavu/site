@@ -144,7 +144,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "circuit-breaker",
     sign: "breaker",
-    version: { en: "2.1.0", pt: "2.1.0" },
+    version: { en: "2.1.1", pt: "2.1.1" },
     what: { en: "Stops calling a system that keeps failing.", pt: "Para de chamar um sistema que continua falhando." },
     groups: [
       {
