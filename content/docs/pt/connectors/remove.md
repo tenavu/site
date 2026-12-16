@@ -2,12 +2,12 @@
 
 Os conectores ficam dentro da sua aplicação e não guardam nada fora dela. Para remover um, tire os passos e a dependência dele. As linhas que já estão no seu log continuam lá.
 
-## Em qualquer um dos três
+## Em qualquer um deles
 
 1. Remova dos seus flows os passos do conector, e o elemento global dele.
 2. Remova o `xmlns` e o par dele em `xsi:schemaLocation`.
-3. Remova a dependência do `pom.xml`. Ao tirar o último conector, remova também o `<repository>` dos snapshots.
-4. Remova as propriedades dele. Mantenha `tenavu.environment.name`, `tenavu.service.version` e `tenavu.api.layer` enquanto um dos conectores estiver lá: os três leem essas propriedades.
+3. Remova a dependência do `pom.xml`.
+4. Remova as propriedades dele. Mantenha `tenavu.environment.name`, `tenavu.service.version` e `tenavu.api.layer` enquanto o tenavu-logger, o tenavu-errors ou o tenavu-audit estiver lá: os três leem essas propriedades.
 
 O correlation ID do Mule não vem dos conectores, então ele continua.
 
@@ -30,3 +30,8 @@ O correlation ID do Mule não vem dos conectores, então ele continua.
 
 - Nada mais registra quem fez o quê. Antes de remover, pergunte quem usa essas linhas.
 - Remova o logger `tenavu.audit` do seu `log4j2.xml`, se tiver um.
+
+## tenavu-circuit-breaker
+
+- Remova o scope `execute` e mantenha a chamada que está dentro dele. As chamadas voltam a ser feitas mesmo quando o outro sistema continua falhando.
+- Remova a linha de `TENAVU-CIRCUIT-BREAKER:OPEN` do `tenavu/errors.yaml`, e as propriedades dos números dele.

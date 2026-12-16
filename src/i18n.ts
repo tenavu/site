@@ -21,7 +21,7 @@ export const UI = {
     addLead: "The guide shows what to change, one step at a time.",
     guide: "Follow the guide",
     others: "The other connectors",
-    versionToTry: (version: string) => `Version <code>${version}</code>, to try.`,
+    versionToTry: (version: string) => `Version <code>${version}</code>, on Maven Central.`,
     language: "EN: read in English",
     footer: [
       'Open source, by <a href="https://brunosouzas.com/">Bruno Souza</a>. Connectors and tools under the Apache-2.0 licence, skills under MIT.',
@@ -66,7 +66,7 @@ export const UI = {
     addLead: "O guia mostra o que mudar, um passo de cada vez.",
     guide: "Seguir o guia",
     others: "Os outros conectores",
-    versionToTry: (version: string) => `Versão <code>${version}</code>, para testar.`,
+    versionToTry: (version: string) => `Versão <code>${version}</code>, no Maven Central.`,
     language: "PT: ler em português",
     footer: [
       'Código aberto, por <a href="https://brunosouzas.com/pt/">Bruno Souza</a>. Conectores e ferramentas com licença Apache-2.0, skills com MIT.',

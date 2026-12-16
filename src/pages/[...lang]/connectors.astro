@@ -7,13 +7,12 @@ import Page from "../../layouts/Page.astro";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
 const { lang } = Astro.props as { lang: Lang };
 const ui = UI[lang];
-const version = CONNECTORS[0]!.version;
 
 const en = {
   title: "Connectors",
-  lead: "Each one works on its own. Together, the three write the same ID, from one API to the next.",
-  fine: `For Mule 4.9 or newer and Java 17. The three are at <code>${version}</code>, to try.`,
-  aria: "A board with five sockets: Logger, Errors and Audit plugged in, and two free sockets.",
+  lead: "Each one works on its own. Together, Logger, Errors and Audit write the same ID, from one API to the next.",
+  fine: "On Maven Central, for Mule 4.9.1 or newer and Java 17.",
+  aria: "A board with five sockets: Logger, Errors, Audit and Breaker plugged in, and one free socket.",
   meet: "Meet it",
   missing: "Missing a connector?",
   missingText: "Tell us what you need in an issue. A new connector goes into a free socket.",
@@ -25,9 +24,9 @@ const en = {
 };
 const pt: typeof en = {
   title: "Conectores",
-  lead: "Cada um funciona sozinho. Juntos, os três escrevem o mesmo ID, de uma API para a outra.",
-  fine: `Para Mule 4.9 ou mais novo e Java 17. Os três estão em <code>${version}</code>, para testar.`,
-  aria: "Uma placa com cinco soquetes: Logger, Errors e Audit encaixados, e dois soquetes livres.",
+  lead: "Cada um funciona sozinho. Juntos, Logger, Errors e Audit escrevem o mesmo ID, de uma API para a outra.",
+  fine: "No Maven Central, para Mule 4.9.1 ou mais novo e Java 17.",
+  aria: "Uma placa com cinco soquetes: Logger, Errors, Audit e Breaker encaixados, e um soquete livre.",
   meet: "Conhecer",
   missing: "Falta um conector?",
   missingText: "Conte o que você precisa em uma issue. Um conector novo entra em um soquete livre.",
@@ -38,7 +37,7 @@ const pt: typeof en = {
   layers: "Ver as três APIs",
 };
 const t = { en, pt }[lang];
-const pages = Object.fromEntries(CONNECTORS.map((item) => [item.product, url(lang, item.page)])) as Record<"logger" | "errors" | "audit", string>;
+const pages = Object.fromEntries(CONNECTORS.map((item) => [item.product, url(lang, item.page)])) as Record<"logger" | "errors" | "audit" | "breaker", string>;
 ---
 
 <Page lang={lang} path="/connectors/" title={`tenavu: ${t.title.toLowerCase()}`} description={t.lead}>

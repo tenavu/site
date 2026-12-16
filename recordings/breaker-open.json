@@ -1,0 +1,61 @@
+{
+  "answer": {
+    "type": "urn:tenavu:problem:circuit-open",
+    "title": "Card processor unavailable",
+    "status": 503,
+    "detail": "The circuit for the card processor is open; the call was not attempted.",
+    "correlationId": "dad750f1-6677-4f85-803f-dc85b023544c",
+    "code": "CB-503",
+    "origin": "payments-app"
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-16T13:16:48.685Z",
+      "severity_text": "ERROR",
+      "severity_number": 17,
+      "body": "Card authorisation",
+      "service.name": "payments-app",
+      "service.version": "1.0.0",
+      "deployment.environment.name": "local",
+      "tenavu.contract.version": "1.0",
+      "tenavu.correlation_id": "dad750f1-6677-4f85-803f-dc85b023544c",
+      "tenavu.api.layer": "process",
+      "tenavu.business.key": "ORDER-CIRCUIT-OPEN",
+      "tenavu.flow.name": "charge-card",
+      "otel.event.name": "payments.card_authorisation",
+      "tenavu.trace_point": "client.end",
+      "tenavu.process.stage": "card_authorisation",
+      "tenavu.duration_ms": 1,
+      "error.type": "TENAVU-CIRCUIT-BREAKER:OPEN",
+      "tenavu.connector": "http",
+      "server.service.name": "card-processor",
+      "tenavu.component.path": "charge-card/processors/0/processors/0/processors/0/processors/0",
+      "code.file.path": "impl/payments.xml",
+      "code.line.number": 82
+    },
+    {
+      "timestamp": "2026-12-16T13:16:48.688Z",
+      "severity_text": "ERROR",
+      "severity_number": 17,
+      "body": "Error handled",
+      "service.name": "payments-app",
+      "service.version": "1.0.0",
+      "deployment.environment.name": "local",
+      "tenavu.contract.version": "1.0",
+      "tenavu.correlation_id": "dad750f1-6677-4f85-803f-dc85b023544c",
+      "tenavu.api.layer": "process",
+      "tenavu.business.key": "ORDER-CIRCUIT-OPEN",
+      "tenavu.flow.name": "charge-card",
+      "tenavu.trace_point": "error",
+      "error.type": "TENAVU-CIRCUIT-BREAKER:OPEN",
+      "exception.message": "Circuit 'card-processor' is OPEN; call was not attempted",
+      "tenavu.component.path": "charge-card/processors/0/processors/0/processors/0",
+      "code.file.path": "impl/payments.xml",
+      "code.line.number": 77,
+      "tenavu.problem.type": "urn:tenavu:problem:circuit-open",
+      "tenavu.problem.code": "CB-503",
+      "tenavu.problem.origin": "payments-app",
+      "http.response.status_code": 503
+    }
+  ]
+}

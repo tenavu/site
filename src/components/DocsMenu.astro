@@ -4,8 +4,8 @@ import { one } from "../drawings/board";
 import { type Lang, UI, url } from "../i18n";
 import { CONNECTORS } from "../items";
 
-/** The side of a docs page (SW-441): the three connectors as pieces, then the pages of this product by group. A
- * connector's "How to" ends with the page all three share, "When something is missing". */
+/** The side of a docs page (SW-441): the connectors as pieces, then the pages of this product by group. A
+ * connector's "How to" ends with the page they share, "When something is missing". */
 interface Props {
   lang: Lang;
   product: Product;
@@ -31,7 +31,7 @@ const groups = product.groups.map((group, i) => ({
       CONNECTORS.map((item) => (
         <a href={url(lang, item.docs)} aria-current={item.key === product.key ? "true" : undefined}>
           <Fragment set:html={one(item.product!)} />
-          <span>{item.name.replace("tenavu-", "").replace(/^./, (c) => c.toUpperCase())}</span>
+          <span>{item.name.replace("tenavu-", "").replace("-", " ").replace(/^./, (c) => c.toUpperCase())}</span>
         </a>
       ))
     }

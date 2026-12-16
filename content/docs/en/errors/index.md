@@ -7,7 +7,7 @@ New here? Start with [your first handled failure](first-application.md). You run
 | | |
 |---|---|
 | Maven coordinates | `com.tenavu:tenavu-errors-connector`, classifier `mule-plugin` |
-| Version | `1.0.0-SNAPSHOT`. 1.0.0 is not released yet |
+| Version | `1.0.0`, on Maven Central |
 | Mule runtime | 4.9.0 or later |
 | Java | 17 |
 | XML namespace | `http://tenavu.com/schema/mule/tenavu-errors`, prefix `tenavu-errors` |

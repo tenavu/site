@@ -6,18 +6,19 @@ import { CONNECTORS } from "../items";
 import Page from "../layouts/Page.astro";
 import Copy from "./Copy.astro";
 
-/** The page of a connector, one model for the three (SW-441): its question on its colour, the module in its socket,
- * the sections of the page, and the way into the application with the other two connectors. */
+/** The page of a connector, one model for all of them (SW-441): its question on its colour, the module in its socket,
+ * the sections of the page, and the way into the application with the other connectors. */
 interface Props {
   lang: Lang;
-  product: "errors" | "logger" | "audit";
+  /** The key of the connector: its page, its docs and its colour. */
+  product: "errors" | "logger" | "audit" | "circuit-breaker";
   text: { title: string; lead: string; description: string };
 }
 const { lang, product: key, text } = Astro.props;
 const item = CONNECTORS.find((one) => one.key === key)!;
 const ui = UI[lang];
 /** The guide that puts it in an application that already exists. */
-const GUIDE = { logger: "install", audit: "install", errors: "existing-application" } as const;
+const GUIDE = { logger: "install", audit: "install", errors: "existing-application", "circuit-breaker": "install" } as const;
 const add = url(lang, "/start/#application");
 ---
 
@@ -34,7 +35,7 @@ const add = url(lang, "/start/#application");
         </div>
         <p class="fine" set:html={ui.versionToTry(item.version)} />
       </div>
-      <div class="art" set:html={heroModule(key)} />
+      <div class="art" set:html={heroModule(item.product!)} />
     </div>
   </div>
   <div class="edge" aria-hidden="true"></div>
@@ -56,7 +57,7 @@ const add = url(lang, "/start/#application");
             CONNECTORS.filter((other) => other.key !== key).map((other) => (
               <a href={url(lang, other.page)}>
                 <Fragment set:html={one(other.product!)} />
-                <span>{other.name.replace("tenavu-", "").replace(/^./, (c) => c.toUpperCase())}</span>
+                <span>{other.name.replace("tenavu-", "").replace("-", " ").replace(/^./, (c) => c.toUpperCase())}</span>
               </a>
             ))
           }

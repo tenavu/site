@@ -2,7 +2,7 @@
 import type { Lang } from "../i18n";
 
 export type Text = Record<Lang, string>;
-export type Product = "logger" | "errors" | "audit";
+export type Product = "logger" | "errors" | "audit" | "breaker";
 
 export interface Item {
   key: string;
@@ -19,5 +19,3 @@ export interface Item {
   docs: string;
   repo: string;
 }
-
-export const SNAPSHOT = "1.0.0-SNAPSHOT";

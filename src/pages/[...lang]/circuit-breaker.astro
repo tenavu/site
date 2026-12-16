@@ -1,0 +1,132 @@
+---
+import open from "../../../recordings/breaker-open.json";
+import Connector from "../../components/Connector.astro";
+import Grid from "../../components/Grid.astro";
+import { shown } from "../../docs/code";
+import { only } from "../../docs/declined";
+import { docPath } from "../../docs/products";
+import { LANGS, type Lang, url } from "../../i18n";
+import { block, cut, tall, uncommented } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+const docs = (slug: string) => url(lang, docPath("circuit-breaker", slug));
+
+const PAYMENTS = "src/main/mule/impl/payments.xml";
+const LOCAL = "src/main/resources/properties/config-local.yaml";
+const scope = tall(uncommented(block(PAYMENTS, "<tenavu-circuit-breaker:execute")));
+const numbers = cut(LOCAL, "circuit:", "resetTimeout:");
+const call = open.events.find((one) => one.body === "Card authorisation");
+if (!call || "http.response.status_code" in call) throw new Error("The page says that the call has no status: it was not made");
+const json = (value: object) => JSON.stringify(value, null, 2);
+
+const en = {
+  title: "The card processor is down. Does your API wait for it?",
+  lead: "tenavu-circuit-breaker stops calling a system that keeps failing. The client gets an answer at once, and the system gets time to recover.",
+  description: "What a client gets while the system behind an API is down, with tenavu-circuit-breaker, and how the circuit opens and closes.",
+  open: "Five failures, then the circuit opens",
+  openLead: "In the example, the card processor failed five times. The sixth payment got this answer at once:",
+  client: "The client gets",
+  log: "In the log, the call, shortened",
+  note: "The call has no HTTP status: it was not made. Recorded in the example's MUnit test, on Mule Community Edition 4.9.1.",
+  scope: "You put the call inside one scope",
+  scopeLead: "Calls with the same key share one circuit. Only the errors you list count as failures: a declined card is an answer, not a failing processor.",
+  numbers: "The numbers are properties. On your machine, five failed calls open it for 10 seconds.",
+  code: `The code is from <a href="https://github.com/tenavu/tenavu-examples">the example application</a>.`,
+  states: "Three states",
+  statesLead: "It opens when too many of the last calls failed, and one test call decides when it closes.",
+  how: "Choose the numbers",
+  head: ["State", "What happens"],
+  closed: "Calls go through. It keeps the outcome of the last ones.",
+  opened: "Calls do not go through. Your flow gets TENAVU-CIRCUIT-BREAKER:OPEN at once.",
+  half: "After resetTimeout, a test call goes through. If it works, the circuit closes; if it fails, it opens again.",
+  replicas: "Between replicas",
+  replicasText:
+    "The state is in the runtime's persistent Object Store, which CloudHub 2.0 shares between the replicas of an application. A circuit opened by one replica is open for the others, with two limits: there is no lock between them, and the first write of a key can diverge.",
+  limits: "Limits",
+  not: "What it does not do",
+  notText: "It does not try the call again, set a time limit on it, or give a fallback answer. Each call adds a few milliseconds of Object Store.",
+};
+const pt: typeof en = {
+  title: "O processador do cartão caiu. A sua API espera por ele?",
+  lead: "O tenavu-circuit-breaker para de chamar um sistema que continua falhando. O cliente recebe uma resposta na hora, e o sistema ganha tempo para voltar.",
+  description: "O que um cliente recebe enquanto o sistema atrás de uma API está fora, com o tenavu-circuit-breaker, e como o circuito abre e fecha.",
+  open: "Cinco falhas, e o circuito abre",
+  openLead: "No exemplo, o processador do cartão falhou cinco vezes. O sexto pagamento recebeu esta resposta na hora:",
+  client: "O cliente recebe",
+  log: "No log, a chamada, encurtada",
+  note: "A chamada não tem status HTTP: ela não foi feita. Gravado no teste MUnit do exemplo, no Mule Community Edition 4.9.1.",
+  scope: "Você põe a chamada dentro de um scope",
+  scopeLead: "Chamadas com a mesma chave dividem um circuito. Só os erros que você lista contam como falha: um cartão recusado é uma resposta, não um processador falhando.",
+  numbers: "Os números são propriedades. Na sua máquina, cinco chamadas que falham o abrem por 10 segundos.",
+  code: `O código é do <a href="https://github.com/tenavu/tenavu-examples">aplicativo de exemplo</a>.`,
+  states: "Três estados",
+  statesLead: "Ele abre quando muitas das últimas chamadas falharam, e uma chamada de teste decide quando ele fecha.",
+  how: "Escolher os números",
+  head: ["Estado", "O que acontece"],
+  closed: "As chamadas passam. Ele guarda o resultado das últimas.",
+  opened: "As chamadas não passam. O seu flow recebe TENAVU-CIRCUIT-BREAKER:OPEN na hora.",
+  half: "Depois de resetTimeout, uma chamada de teste passa. Se ela funciona, o circuito fecha; se falha, ele abre de novo.",
+  replicas: "Entre réplicas",
+  replicasText:
+    "O estado fica no Object Store persistente do runtime, que o CloudHub 2.0 divide entre as réplicas de uma aplicação. Um circuito aberto por uma réplica está aberto para as outras, com dois limites: não há trava entre elas, e a primeira escrita de uma chave pode divergir.",
+  limits: "Limites",
+  not: "O que ele não faz",
+  notText: "Ele não tenta a chamada de novo, não põe limite de tempo nela e não dá uma resposta alternativa. Cada chamada soma alguns milissegundos de Object Store.",
+};
+const t = { en, pt }[lang];
+---
+
+<Connector lang={lang} product="circuit-breaker" text={t}>
+  <section class="w sec">
+    <div class="top">
+      <div>
+        <h2>{t.open}</h2>
+        <p>{t.openLead}</p>
+      </div>
+    </div>
+    <div class="vs">
+      <Fragment set:html={shown(lang, t.client, json(open.answer), { lit: ['"status": 503', '"code": "CB-503"'] })} />
+      <Fragment
+        set:html={shown(lang, t.log, json(only(call, "body", "server.service.name", "error.type", "tenavu.duration_ms", "tenavu.correlation_id")), {
+          lit: ['"TENAVU-CIRCUIT-BREAKER:OPEN"'],
+        })}
+      />
+    </div>
+    <p class="src">{t.note}</p>
+  </section>
+  <section class="band paper">
+    <div class="w sec half2">
+      <div>
+        <h2>{t.scope}</h2>
+        <p>{t.scopeLead}</p>
+        <p>{t.numbers}</p>
+        <Fragment set:html={shown(lang, LOCAL, numbers)} />
+        <p class="src" set:html={t.code} />
+      </div>
+      <Fragment set:html={shown(lang, PAYMENTS, scope, { lit: ['circuitBreakerKey="card-processor"', 'failureErrorTypes'] })} />
+    </div>
+  </section>
+  <section class="w sec">
+    <div class="top">
+      <div>
+        <h2>{t.states}</h2>
+        <p>{t.statesLead} <a href={docs("numbers")}>{t.how}</a></p>
+      </div>
+    </div>
+    <Grid head={t.head} rows={[["CLOSED", t.closed], ["OPEN", t.opened], ["HALF_OPEN", t.half]]} />
+  </section>
+  <section class="band paper">
+    <div class="w sec half2">
+      <div>
+        <h2>{t.replicas}</h2>
+        <p>{t.replicasText}</p>
+        <a class="more" href={docs("limits")}>{t.limits}</a>
+      </div>
+      <div>
+        <h2>{t.not}</h2>
+        <p>{t.notText}</p>
+      </div>
+    </div>
+  </section>
+</Connector>

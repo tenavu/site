@@ -1,4 +1,5 @@
 ---
+import open from "../../../recordings/breaker-open.json";
 import answers from "../../../recordings/errors-answers.json";
 import Copy from "../../components/Copy.astro";
 import { shown } from "../../docs/code";
@@ -10,7 +11,7 @@ import { LANGS, type Lang, UI, url } from "../../i18n";
 import { CONNECTORS } from "../../items";
 import { ARTICLES } from "../../items/blog";
 import Page from "../../layouts/Page.astro";
-import { cut, entry, file, swap, tall } from "../../lib/example";
+import { block, cut, entry, file, swap, tall, uncommented } from "../../lib/example";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
 const { lang } = Astro.props as { lang: Lang };
@@ -18,10 +19,11 @@ const ui = UI[lang];
 const json = (value: object) => JSON.stringify(value, null, 2);
 const SITE = lang === "en" ? "https://brunosouzas.com/" : "https://brunosouzas.com/pt/";
 
-// The three connectors, each with what you write and what comes out: the code of the example and of the test APIs.
+// The connectors, each with what you write and what comes out: the code of the example and of the test APIs.
 const API = "src/main/mule/payments-api.xml";
 const TABLE = "src/main/resources/tenavu/errors.yaml";
 const FLOW = "orders-prc-api/src/main/mule/orders.xml";
+const PAYMENTS = "src/main/mule/impl/payments.xml";
 const start = declined("Payment received");
 const row = swap(entry(TABLE, "PAYMENT:OVER_LIMIT"), /(\n {2}code: .*)[\s\S]*/, "$1").replace(/^/gm, "  ");
 const audited = file(`tenavu-tests:layers/${FLOW}`).match(/<tenavu-audit:audit [^>]*action="cancel"[^>]*outcome="failure"[\s\S]*?\/>/);
@@ -65,7 +67,9 @@ const en = {
     logger: ["One log line for each event, with the ID of the call and the order number.", "You write what happened. The connector fills in who called, when and from where."],
     errors: ["The right error answer for the client, always in the same format.", "The client gets a code and the ID to ask for help. The reason stays in your log."],
     audit: ["One line with who asked, what they asked for, on which record and how it ended.", "You find who tried to cancel the order, and that it did not work."],
+    breaker: ["When a system keeps failing, your application stops calling it for a while.", "The client gets a 503 at once, and the system gets time to recover."],
   },
+  fine: "On Maven Central. Mule 4.9.1 or newer, Java 17.",
   write: "You write",
   inLog: "In the log, shortened",
   client: "The client gets, shortened",
@@ -111,7 +115,7 @@ const en = {
   blog: "Patterns, tests and delivery in Mule, with code. The articles live on brunosouzas.com.",
   allArticles: "All articles",
   paths: [
-    ["example", "I want to see it working", "A payments API with the three connectors, to open in Anypoint Studio.", "Run the example"],
+    ["example", "I want to see it working", "A payments API with the four connectors, to open in Anypoint Studio.", "Run the example"],
     ["application", "I already have an application", "Pick a connector and follow its guide, from the dependency to the first test.", "Pick a connector"],
     ["claude", "I use Claude Code", "Install the plugins and make your first request.", "Install the skills"],
     ["password", "I need to encrypt a password", "Run Secure Properties on your computer.", "Open the tool"],
@@ -135,7 +139,9 @@ const pt: typeof en = {
     logger: ["Uma linha de log para cada evento, com o ID da chamada e o número do pedido.", "Você escreve o que aconteceu. O conector completa quem chamou, quando e de onde."],
     errors: ["Uma resposta de erro certa para o cliente, sempre no mesmo formato.", "O cliente recebe um código e o ID para pedir ajuda. O motivo fica no seu log."],
     audit: ["Uma linha com quem pediu, o que pediu, em qual registro e como terminou.", "Você acha quem tentou cancelar o pedido, e que não deu certo."],
+    breaker: ["Quando um sistema continua falhando, a sua aplicação para de chamá-lo por um tempo.", "O cliente recebe um 503 na hora, e o sistema ganha tempo para voltar."],
   },
+  fine: "No Maven Central. Mule 4.9.1 ou mais novo, Java 17.",
   write: "Você escreve",
   inLog: "No log, encurtado",
   client: "O cliente recebe, encurtado",
@@ -181,7 +187,7 @@ const pt: typeof en = {
   blog: "Padrões, testes e entrega no Mule, com código. Os artigos ficam em brunosouzas.com.",
   allArticles: "Todos os artigos",
   paths: [
-    ["example", "Quero ver funcionando", "Uma API de pagamentos com os três conectores, para abrir no Anypoint Studio.", "Rodar o exemplo"],
+    ["example", "Quero ver funcionando", "Uma API de pagamentos com os quatro conectores, para abrir no Anypoint Studio.", "Rodar o exemplo"],
     ["application", "Já tenho uma aplicação", "Escolha um conector e siga o guia dele, da dependência ao primeiro teste.", "Escolher um conector"],
     ["claude", "Uso o Claude Code", "Instale os plugins e faça o primeiro pedido.", "Instalar as skills"],
     ["password", "Preciso criptografar uma senha", "Rode o Secure Properties no seu computador.", "Abrir a ferramenta"],
@@ -213,11 +219,18 @@ const panels = {
       { lit: ['"cancel"', '"failure"'] },
     ),
   ],
+  breaker: [
+    shown(lang, `${t.write}: ${PAYMENTS.split("/").pop()}`, swap(tall(uncommented(block(PAYMENTS, "<tenavu-circuit-breaker:execute"))), /\n *<http:request[\s\S]*<\/http:request>/, "\n  <!-- the call to the card processor -->"), {
+      lit: ['circuitBreakerKey="card-processor"', "failureErrorTypes"],
+    }),
+    shown(lang, t.client, json(only(open.answer, "title", "status", "code", "correlationId")), { lit: ['"CB-503"'] }),
+  ],
 };
 const pages = {
   logger: url(lang, "/logger/"),
   errors: url(lang, "/errors/"),
   audit: url(lang, "/audit/"),
+  breaker: url(lang, "/circuit-breaker/"),
   skills: url(lang, "/skills/"),
   tools: url(lang, "/tools/"),
   blog: url(lang, "/blog/"),
@@ -227,7 +240,7 @@ const LATEST = ["integration-patterns-in-mulesoft", "circuit-breaker-in-mulesoft
 const latest = LATEST.map((slug) => ARTICLES.find((one) => one.slug === slug)!);
 const date = (day: string) =>
   new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(day));
-const short = (name: string) => name.replace("tenavu-", "").replace(/^./, (c) => c.toUpperCase());
+const short = (name: string) => name.replace("tenavu-", "").replace("-", " ").replace(/^./, (c) => c.toUpperCase());
 ---
 
 <Page lang={lang} path="/" title={t.page} description={t.description}>
@@ -300,7 +313,7 @@ const short = (name: string) => name.replace("tenavu-", "").replace(/^./, (c) =>
           ))
         }
       </div>
-      <p class="fine" set:html={`${ui.versionToTry(CONNECTORS[0]!.version)} Mule 4.9+, Java 17.`} />
+      <p class="fine">{t.fine}</p>
     </div>
   </section>
   <section class="sk" id="skills">

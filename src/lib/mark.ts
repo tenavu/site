@@ -2,7 +2,7 @@ import { symbol } from "@brunosouzas/signwright";
 import { toReact } from "@brunosouzas/signwright/react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-export type Sign = "errors" | "log" | "audit";
+export type Sign = "errors" | "log" | "audit" | "breaker";
 
 /** The family's mark, or the mark of one connector. One drawing for each theme; the style shows one. */
 export const mark = (size: number, sign?: Sign) =>

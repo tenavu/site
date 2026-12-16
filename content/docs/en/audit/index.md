@@ -29,7 +29,7 @@ Use it for the actions that somebody may ask about months later: a payment, a ca
 | | |
 |---|---|
 | Maven coordinates | `com.tenavu:tenavu-audit-connector`, classifier `mule-plugin` |
-| Version | `1.0.0-SNAPSHOT`. 1.0.0 is not released yet |
+| Version | `1.0.0`, on Maven Central |
 | Mule runtime | 4.9.0 or later |
 | Java | 17 |
 | XML namespace | `http://tenavu.com/schema/mule/tenavu-audit`, prefix `tenavu-audit` |

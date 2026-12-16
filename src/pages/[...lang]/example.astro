@@ -29,6 +29,7 @@ const ANSWERS = [
   ["502", test("processor-error", "equalTo(502)", "'ORDER-ERROR', 'failure'")],
   ["502", test("transfer-bank-service-fails", "502", "'failure'")],
   ["503", test("transfer-bank-unreachable", "503", "'failure'")],
+  ["503", test("circuit-opens-and-closes", "[503, 'CB-503', true]", "TENAVU-CIRCUIT-BREAKER:OPEN", "equalTo(201)")],
   ["504", test("processor-timeout", "equalTo(504)", "'ORDER-TIMEOUT', 'failure'")],
 ] as const;
 const HIDDEN = [
@@ -45,8 +46,8 @@ complete([...FOLLOW, ...ANSWERS.map(([, one]) => one), ...HIDDEN, MISSED].map((o
 
 const en = {
   title: "The example application",
-  description: `A payments API with the three tenavu connectors: download it, run it, and see what its ${total} tests check.`,
-  lead: "A payments API that uses the three connectors. Download it, run it and copy what you need.",
+  description: `A payments API with the four tenavu connectors: download it, run it, and see what its ${total} tests check.`,
+  lead: "A payments API that uses the four connectors. Download it, run it and copy what you need.",
   zip: "Download the ZIP",
   github: "See it on GitHub",
   inside: "The database, the queue, the card processor and the bank run inside it. The folder <code>bruno</code> has requests ready to send, for the Bruno application.",
@@ -72,6 +73,7 @@ const en = {
     "The card processor failed",
     "The bank's service failed",
     "The bank cannot be reached",
+    "The card processor failed five times: the circuit is open, and the call does not reach it. After the reset time, one good call closes it",
     "The card processor took too long",
   ],
   hiddenTitle: "What goes to the log, and what does not",
@@ -96,8 +98,8 @@ const en = {
 };
 const pt: typeof en = {
   title: "O aplicativo de exemplo",
-  description: `Uma API de pagamentos com os três conectores do tenavu: baixe, rode e veja o que os ${total} testes dela conferem.`,
-  lead: "Uma API de pagamentos que usa os três conectores. Baixe, rode e copie o que precisar.",
+  description: `Uma API de pagamentos com os quatro conectores do tenavu: baixe, rode e veja o que os ${total} testes dela conferem.`,
+  lead: "Uma API de pagamentos que usa os quatro conectores. Baixe, rode e copie o que precisar.",
   zip: "Baixar o ZIP",
   github: "Ver no GitHub",
   inside: "O banco de dados, a fila, o processador do cartão e o banco das transferências rodam dentro dela. A pasta <code>bruno</code> tem chamadas prontas para enviar, para o aplicativo Bruno.",
@@ -123,6 +125,7 @@ const pt: typeof en = {
     "O processador do cartão falhou",
     "O serviço do banco falhou",
     "Não deu para conectar ao banco da transferência",
+    "O processador do cartão falhou cinco vezes: o circuito está aberto, e a chamada não chega a ele. Depois do tempo de espera, uma chamada boa o fecha",
     "O processador do cartão demorou demais",
   ],
   hiddenTitle: "O que vai para o log, e o que não vai",

@@ -24,10 +24,10 @@ Make your change in `tenavu-errors`. Then, inside `tenavu-tests`:
 TENAVU_ERRORS=../tenavu-errors sh scripts/run.sh
 ```
 
-- For the other connectors, use `TENAVU_LOGGER` and `TENAVU_AUDIT`. You can give more than one.
+- For the other connectors, use `TENAVU_LOGGER`, `TENAVU_AUDIT` and `TENAVU_CIRCUIT_BREAKER`. You can give more than one.
 - You do not need to commit your change first.
-- The connectors that you do not name come from GitHub, at a fixed commit.
-- Keep the version of the connector at `1.0.0-SNAPSHOT`.
+- The connectors that you do not name come from Maven Central, at the versions of its `pom.xml`.
+- Every application is built with the version of your folder, whatever it is.
 
 The first time takes longer: it downloads a lot.
 
@@ -36,7 +36,7 @@ The first time takes longer: it downloads a lot.
 The first lines say where each connector came from. Check that yours came from your folder:
 
 ```text
-tenavu-errors installed from the folder ../tenavu-errors
+tenavu-errors 1.0.1-SNAPSHOT installed from the folder ../tenavu-errors
 ```
 
 Then there is one line for each group of tests, with `passed` or `failed` and the file of its log.
@@ -48,6 +48,7 @@ Then there is one line for each group of tests, with `passed` or `failed` and th
 | tenavu-logger | The automatic events, a data policy from a company's jar, the debug session, the summary and the global element. Wrong properties that stop the application |
 | tenavu-errors | The default table, and a company's table in a jar. A wrong table, or no environment, that stops the application |
 | tenavu-audit | A step with no outcome, no configuration, no environment or an unknown layer. Each one stops the application |
+| tenavu-circuit-breaker | An error that does not count, two independent circuits, a failed test call that opens it again, and the scope with no global element |
 | tenavu-errors and tenavu-logger | One event for each failure, and what happens with the wrong handler |
 
 ## Three applications that call each other
