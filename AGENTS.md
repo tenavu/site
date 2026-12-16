@@ -33,3 +33,4 @@ Article: none
 - A pull request runs with no secret and deploys nothing. The Cloudflare token is in the environment `production`, which accepts only `main`: it can change every Worker of the account. The job that has it runs no code of this repository and takes only `dist` from the build.
 - The site is never connected to Cloudflare by its Git integration (Workers Builds): the deploy is in the CI.
 - Never put an organisation id, the host of a deployed application, an e-mail or a credential in a page or a recording.
+- `overrides.css-what` in `package.json` holds the patched release (three advisories) while `svgo`, which `astro` brings, still asks for `css-what` 7. Remove it when `svgo` itself asks for 8.1.0 or later.
