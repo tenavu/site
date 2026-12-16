@@ -24,11 +24,12 @@ Cada chamada que passa lê e escreve o Object Store duas vezes; uma bloqueada, u
 ## O que foi testado
 
 - **Mule 4.9.1 Community Edition:** os testes do próprio conector, o teste do exemplo de um circuito que abre e fecha, e [aplicações inteiras](../contribute/tests.md): um erro fora da lista, duas chaves que não afetam uma à outra, uma chamada de teste que falha e abre o circuito de novo, e o scope sem elemento global.
-- **No CloudHub 2.0, com 2 réplicas, em 25 de setembro de 2026:** um circuito aberto por uma réplica bloqueou as chamadas da outra, e o tempo acima. Isso rodou com o `mule4-circuit-breaker` 2.0.x, o mesmo código com os nomes antigos. [As evidências](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
+- **No CloudHub 2.0, com 2 réplicas, em 25 de setembro de 2026:** o tempo acima. O circuito abriu e bloqueou chamadas nas duas réplicas, mas cada réplica tinha visto 5 falhas antes de bloquear, então essa execução não prova que o estado é dividido: ela é consistente com isso. Isso rodou com uma versão 1.x do `mule4-circuit-breaker`, o mesmo código com os nomes antigos. [As evidências](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
 
 ## O que não foi testado
 
 - A versão 2.1.0 no CloudHub, e os quatro conectores do tenavu juntos lá.
+- Uma execução no CloudHub que mostre uma réplica bloqueando chamadas por falhas que a outra viu.
 - Muitas réplicas sob carga ao mesmo tempo.
 
 ## O que vale para todos os conectores

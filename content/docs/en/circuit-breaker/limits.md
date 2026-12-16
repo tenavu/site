@@ -24,11 +24,12 @@ Each call that goes through reads and writes the Object Store twice; a blocked c
 ## What was tested
 
 - **Mule 4.9.1 Community Edition:** the connector's own tests, the example's test of a circuit that opens and closes, and [whole applications](../contribute/tests.md): an error outside the list, two keys that do not affect each other, a failed test call that opens the circuit again, and the scope with no global element.
-- **On CloudHub 2.0, with 2 replicas, on 25 September 2026:** a circuit opened by one replica blocked the calls of the other, and the time above. This ran with `mule4-circuit-breaker` 2.0.x, the same code under its old names. [The evidence](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
+- **On CloudHub 2.0, with 2 replicas, on 25 September 2026:** the time above. The circuit opened and blocked calls on both replicas, but each replica had seen 5 failures before it blocked, so that run does not prove the state is shared: it is consistent with it. This ran with a 1.x version of `mule4-circuit-breaker`, the same code under its old names. [The evidence](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
 
 ## What was not tested
 
 - Version 2.1.0 on CloudHub, and the four tenavu connectors together there.
+- A run on CloudHub that shows one replica blocking calls because of failures the other replica saw.
 - Many replicas under load at the same time.
 
 ## The same for every connector
