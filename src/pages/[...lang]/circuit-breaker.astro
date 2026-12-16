@@ -42,7 +42,7 @@ const en = {
   half: "After resetTimeout, a test call goes through. If it works, the circuit closes; if it fails, it opens again.",
   replicas: "Between replicas",
   replicasText:
-    "The state is in the runtime's persistent Object Store. On CloudHub 2.0 the replicas of an application share it when it runs with Object Store v2 or in Runtime Cluster Mode, and not by default. Shared, a circuit opened by one replica is open for the others, with two limits: there is no lock between them, and the first write of a key can diverge.",
+    "The state is in the runtime's persistent Object Store. On CloudHub 2.0 the replicas of an application share it when it runs with Object Store v2 or in Runtime Cluster Mode, and not by default. Shared, a circuit opened by one replica is open for the others, with two limits from the design, not measured in those modes: there is no lock between them, and the first write of a key can diverge.",
   limits: "Limits",
   not: "What it does not do",
   notText: "It does not try the call again, set a time limit on it, or give a fallback answer. Each call adds a few milliseconds of Object Store.",
@@ -69,7 +69,7 @@ const pt: typeof en = {
   half: "Depois de resetTimeout, uma chamada de teste passa. Se ela funciona, o circuito fecha; se falha, ele abre de novo.",
   replicas: "Entre réplicas",
   replicasText:
-    "O estado fica no Object Store persistente do runtime. No CloudHub 2.0, as réplicas de uma aplicação o dividem quando ela roda com o Object Store v2 ou em Runtime Cluster Mode, e não por padrão. Dividido, um circuito aberto por uma réplica está aberto para as outras, com dois limites: não há trava entre elas, e a primeira escrita de uma chave pode divergir.",
+    "O estado fica no Object Store persistente do runtime. No CloudHub 2.0, as réplicas de uma aplicação o dividem quando ela roda com o Object Store v2 ou em Runtime Cluster Mode, e não por padrão. Dividido, um circuito aberto por uma réplica está aberto para as outras, com dois limites do desenho, não medidos nesses modos: não há trava entre elas, e a primeira escrita de uma chave pode divergir.",
   limits: "Limites",
   not: "O que ele não faz",
   notText: "Ele não tenta a chamada de novo, não põe limite de tempo nela e não dá uma resposta alternativa. Cada chamada soma alguns milissegundos de Object Store.",

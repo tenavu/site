@@ -12,7 +12,7 @@
 
 By default, CloudHub 2.0 does not share the persistent Object Store between the replicas of an application: each replica keeps its own circuits, and each one opens only after its own failures. The replicas share it when the application runs with [Object Store v2](https://docs.mulesoft.com/object-store/osv2-guide) or in [Runtime Cluster Mode](https://docs.mulesoft.com/cloudhub-2/ch2-clustering), both set on the deployment; then a circuit opened by one replica is open for the others. Object Store v2 needs version 2.1.1 or later: with 2.1.0, every call through the scope fails there.
 
-With the state shared, two limits:
+With the state shared, two limits follow from the connector's design. They come from the runtime's local store and from runs on the default deployment, and were not measured with Object Store v2 or in Runtime Cluster Mode:
 
 - **No lock between replicas.** Two replicas that write the same key at about the same time can overwrite each other: the last one wins.
 - **The first write of a key.** If two replicas write a key for the very first time at the same moment, each can keep its own copy. In a test with 2 replicas, two first calls at the same time gave no error, and afterwards the circuit needed 8 failures to open instead of 5. That fits this limit, and it also fits a separate state per replica.

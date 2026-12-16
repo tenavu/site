@@ -12,7 +12,7 @@
 
 Por padrão, o CloudHub 2.0 não divide o Object Store persistente entre as réplicas de uma aplicação: cada réplica guarda os seus circuitos, e cada um só abre depois das falhas daquela réplica. As réplicas dividem o store quando a aplicação roda com o [Object Store v2](https://docs.mulesoft.com/object-store/osv2-guide) ou em [Runtime Cluster Mode](https://docs.mulesoft.com/cloudhub-2/ch2-clustering), as duas opções ligadas na implantação; aí um circuito aberto por uma réplica está aberto para as outras. O Object Store v2 pede a versão 2.1.1 ou mais nova: com a 2.1.0, toda chamada pelo scope falha lá.
 
-Com o estado dividido, dois limites:
+Com o estado dividido, dois limites vêm do desenho do conector. Eles saem do store local do runtime e de execuções na implantação padrão, e não foram medidos com o Object Store v2 nem em Runtime Cluster Mode:
 
 - **Sem trava entre réplicas.** Duas réplicas que escrevem a mesma chave quase ao mesmo tempo podem sobrescrever uma à outra: a última vence.
 - **A primeira escrita de uma chave.** Se duas réplicas escrevem uma chave pela primeiríssima vez no mesmo momento, cada uma pode ficar com a sua cópia. Em um teste com 2 réplicas, duas primeiras chamadas ao mesmo tempo não deram erro, e depois o circuito precisou de 8 falhas para abrir em vez de 5. Isso combina com este limite, e também com um estado separado em cada réplica.
