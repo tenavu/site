@@ -10,10 +10,12 @@
 
 ## Entre réplicas
 
-No CloudHub 2.0, o Object Store persistente é dividido entre as réplicas de uma aplicação, então um circuito aberto por uma réplica está aberto para as outras. Com dois limites:
+Por padrão, o CloudHub 2.0 não divide o Object Store persistente entre as réplicas de uma aplicação: cada réplica guarda os seus circuitos, e cada um só abre depois das falhas daquela réplica. As réplicas dividem o store quando a aplicação roda com o [Object Store v2](https://docs.mulesoft.com/object-store/osv2-guide) ou em [Runtime Cluster Mode](https://docs.mulesoft.com/cloudhub-2/ch2-clustering), as duas opções ligadas na implantação; aí um circuito aberto por uma réplica está aberto para as outras. O Object Store v2 pede a versão 2.1.1 ou mais nova: com a 2.1.0, toda chamada pelo scope falha lá.
+
+Com o estado dividido, dois limites vêm do desenho do conector. Eles saem do store local do runtime e de execuções na implantação padrão, e não foram medidos com o Object Store v2 nem em Runtime Cluster Mode:
 
 - **Sem trava entre réplicas.** Duas réplicas que escrevem a mesma chave quase ao mesmo tempo podem sobrescrever uma à outra: a última vence.
-- **A primeira escrita de uma chave.** Se duas réplicas escrevem uma chave pela primeiríssima vez no mesmo momento, cada uma pode ficar com a sua cópia. Em um teste com 2 réplicas, duas primeiras chamadas ao mesmo tempo não deram erro, e depois o circuito precisou de 8 falhas para abrir em vez de 5. Isso combina com este limite, mas não dá para provar de fora das réplicas.
+- **A primeira escrita de uma chave.** Se duas réplicas escrevem uma chave pela primeiríssima vez no mesmo momento, cada uma pode ficar com a sua cópia. Em um teste com 2 réplicas, duas primeiras chamadas ao mesmo tempo não deram erro, e depois o circuito precisou de 8 falhas para abrir em vez de 5. Isso combina com este limite, e também com um estado separado em cada réplica.
 
 [Como isso foi descoberto](https://github.com/tenavu/tenavu-circuit-breaker#limits-of-shared-state), no repositório do conector.
 
@@ -24,11 +26,13 @@ Cada chamada que passa lê e escreve o Object Store duas vezes; uma bloqueada, u
 ## O que foi testado
 
 - **Mule 4.9.1 Community Edition:** os testes do próprio conector, o teste do exemplo de um circuito que abre e fecha, e [aplicações inteiras](../contribute/tests.md): um erro fora da lista, duas chaves que não afetam uma à outra, uma chamada de teste que falha e abre o circuito de novo, e o scope sem elemento global.
-- **No CloudHub 2.0, com 2 réplicas, em 25 de setembro de 2026:** um circuito aberto por uma réplica bloqueou as chamadas da outra, e o tempo acima. Isso rodou com o `mule4-circuit-breaker` 2.0.x, o mesmo código com os nomes antigos. [As evidências](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
+- **No CloudHub 2.0, com 2 réplicas, em 25 de setembro de 2026:** o tempo acima. Cada réplica só bloqueou chamadas depois da sua quinta falha, que é o que um estado separado em cada réplica daria, então essa execução não mostra que o estado é dividido. Isso rodou com uma versão 1.x do `mule4-circuit-breaker`, o mesmo código com os nomes antigos. [As evidências](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-cloudhub-2).
+- **No CloudHub 2.0, com 2 réplicas, em 16 de dezembro de 2026:** com a versão 2.1.0, cada réplica guardou o seu estado por padrão, e o estado foi dividido em Runtime Cluster Mode; com o Object Store v2, toda chamada falhou. Com a versão 2.1.1 e o Object Store v2, o estado foi dividido: uma réplica bloqueou chamadas depois de falhas que a outra viu. [As evidências](https://github.com/tenavu/tenavu-tests/tree/main/evidence/circuit-breaker-replicas-2-1-0).
 
 ## O que não foi testado
 
-- A versão 2.1.0 no CloudHub, e os quatro conectores do tenavu juntos lá.
+- Os quatro conectores do tenavu juntos no CloudHub.
+- O tempo que o conector soma com o Object Store v2 ou em Runtime Cluster Mode.
 - Muitas réplicas sob carga ao mesmo tempo.
 
 ## O que vale para todos os conectores

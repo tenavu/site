@@ -37,7 +37,7 @@ The scope needs no global element. The example has one, `tenavu-circuit-breaker:
 
 The connector asks for nothing else. Deploy the application as you do today, with MuleSoft's guide, [in Runtime Manager](https://docs.mulesoft.com/cloudhub-2/ch2-deploy-shared-space) or [with Maven](https://docs.mulesoft.com/mule-runtime/latest/deploy-to-cloudhub-2), on Mule 4.9.1 or later.
 
-The state of each circuit is in the runtime's persistent Object Store, which CloudHub 2.0 shares between the replicas of an application. [What that means](limits.md#between-replicas).
+The state of each circuit is in the runtime's persistent Object Store. On CloudHub 2.0 the replicas of an application share it only with Object Store v2 or in Runtime Cluster Mode. [What that means](limits.md#between-replicas).
 
 ## Next
 
