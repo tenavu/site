@@ -32,6 +32,15 @@ If you have your own `log4j2.xml`, never put `additivity="false"` on `tenavu.log
 
 Is the log empty? Check that the application still forwards its logs to Anypoint Platform: [Disable or Enable Logging](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#disable-or-enable-logging). It does by default.
 
+## The circuit does not do what you expect
+
+| What you see | Probable cause |
+|---|---|
+| It never opens | `failureErrorTypes` is empty, or does not have the type of the error. [Which errors count](../circuit-breaker/install.md#2-put-the-call-inside-the-scope) |
+| It opens later than you set | Its numbers come from another properties file: [keep them in the file of each environment](../circuit-breaker/numbers.md#one-set-for-each-environment). Or `minimumCalls` is greater than `windowSize` |
+| It never closes again | `successThreshold` is greater than `permittedCallsInHalfOpen`. [Choices that do not work](../circuit-breaker/numbers.md#choices-that-do-not-work) |
+| The client gets a 500 while it is open | `TENAVU-CIRCUIT-BREAKER:OPEN` [has no row](../circuit-breaker/when-open.md#with-tenavu-errors) in `tenavu/errors.yaml` |
+
 ## The application does not start
 
 Here there is an error. These are the usual causes:

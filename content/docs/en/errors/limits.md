@@ -30,7 +30,7 @@
 - `read-composite` with a real Salesforce organisation.
 - The [internal endpoint](https://docs.mulesoft.com/cloudhub-2/ch2-config-endpoints-paths) that an application has in a private space.
 
-## The same for the three connectors
+## The same for every connector
 
 - [The time they add to a call](../connectors/time.md).
 - [What to look at when something is missing](../connectors/index.md).

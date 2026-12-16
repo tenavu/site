@@ -66,7 +66,7 @@ const quiet = (W: number, D: number, tone: BoardTone = "teal") =>
 const label = (text: string, x: number, y: number, size = 24, z = 0, colour?: string) =>
   planeText({ text, x, y, z, size, ...(colour ? { colour } : {}) });
 
-const NAME: Record<Product, string> = { logger: "Logger", errors: "Errors", audit: "Audit" };
+const NAME: Record<Product, string> = { logger: "Logger", errors: "Errors", audit: "Audit", breaker: "Breaker" };
 
 /** One connector in its socket, small: the cards, the docs menu and the home's tabs. Free when there is no product. */
 export const one = (product: Product | null) =>
@@ -84,13 +84,13 @@ export const catalogue = (pages: Record<Product, string>, aria: string) => {
   const D = 230;
   const X = [40, 170, 300, 430, 560];
   let s = board({ width: W, depth: D }) + quiet(W, D);
-  (["logger", "errors", "audit"] as const).forEach((_, i) => (s += trace([[X[i]! + 48, 80], [X[i]! + 48, 200], [X[i]! + 48, 230]], { lit: true, index: i })));
+  (["logger", "errors", "audit", "breaker"] as const).forEach((_, i) => (s += trace([[X[i]! + 48, 80], [X[i]! + 48, 200], [X[i]! + 48, 230]], { lit: true, index: i })));
   for (const x of X) s += socket({ x, y: 60, width: 100 });
-  (["logger", "errors", "audit"] as const).forEach((product, i) => {
+  (["logger", "errors", "audit", "breaker"] as const).forEach((product, i) => {
     const x = X[i]!;
     s += isoLink({ href: pages[product], label: NAME[product], body: connectorModule({ product, x, y: 66, z: 6, scale: 3 }) + label(NAME[product], x + 50, 132) });
   });
-  s += freeSocket({ x: X[3]!, y: 66, z: 6 }) + freeSocket({ x: X[4]!, y: 66, z: 6 });
+  s += freeSocket({ x: X[4]!, y: 66, z: 6 });
   return isoScene({ viewBox: vb(W, D, 150, 30), label: aria, role: "group", body: s, className: "scene" });
 };
 
@@ -268,17 +268,18 @@ export const hero = ({ aria, pages, tools, lines }: HeroWords) => {
     [[96, 112], [96, 120], [182, 206], [232, 206], [236, 220]],
     [[208, 112], [208, 140], [262, 194], [262, 220]],
     [[320, 112], [320, 220]],
+    [[432, 112], [432, 240], [400, 240]],
     [[150, 290], [240, 290]],
     [[530, 270], [440, 270], [380, 270]],
     [[510, 440], [400, 440], [370, 410], [370, 360]],
   ];
   lit.forEach((points, i) => (s += trace(points, { lit: true, index: i })));
   for (const x of X) s += socket({ x, y: 40, width: 96 });
-  (["logger", "errors", "audit"] as const).forEach((product, i) => {
+  (["logger", "errors", "audit", "breaker"] as const).forEach((product, i) => {
     const x = X[i]!;
     s += isoLink({ href: pages[product], label: NAME[product], body: connectorModule({ product, x, y: 46, z: 6, scale: 3 }) + label(NAME[product], x + 48, 94) });
   });
-  s += freeSocket({ x: X[3]!, y: 46, z: 6 }) + freeSocket({ x: X[4]!, y: 46, z: 6 });
+  s += freeSocket({ x: X[4]!, y: 46, z: 6 });
   s += isoLink({ href: pages.skills, label: "Skills", body: laptop({ x: 22, y: 222, width: 138, depth: 84, lines }) + label("Skills", 92, 338, 26) });
   s += processor({ x: 214, y: 206, width: 186, depth: 160, height: 36, mark: true });
   s += capacitor({ x: 440, y: 396, radius: 13, height: 30 }) + capacitor({ x: 470, y: 408, radius: 9, height: 20 });

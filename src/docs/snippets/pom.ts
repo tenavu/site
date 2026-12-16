@@ -9,10 +9,7 @@ export const dependency = (connector: string) => {
   const version = element(POM, property, "").replace(/<[^>]+>/g, "");
   return swap(element(POM, "dependency", `tenavu-${connector}-connector`), new RegExp(`\\$\\{${property}\\}`), version);
 };
-export const REPOSITORY = element(POM, "repository", "central-snapshots");
-
-/** The dependency and the repository of the snapshots, for the docs. */
+/** The dependency, for the docs. */
 export const inPom = (connector: string): Snippets => ({
   dep: (l) => inFile(l, POM, dependency(connector)),
-  repo: (l) => inFile(l, POM, REPOSITORY),
 });

@@ -12,7 +12,7 @@ const { lang } = Astro.props as { lang: Lang };
 const docs = (product: string, slug: string) => url(lang, docPath(product, slug));
 const MULESOFT = "https://docs.mulesoft.com/";
 /** The guide that puts each connector in an application that already exists. */
-const GUIDE = { logger: "install", audit: "install", errors: "existing-application" } as const;
+const GUIDE = { logger: "install", audit: "install", errors: "existing-application", breaker: "install" } as const;
 const PLUGINS = ["api-first", "api-contracts", "integration-patterns", "resilience-patterns", "engineering-profile", "mule-engineering"];
 const SKILLS = ["claude plugin marketplace add tenavu/tenavu-skills", ...PLUGINS.map((name) => `claude plugin install ${name}@tenavu --scope user`)].join("\n");
 const TOOLS = "git clone https://github.com/tenavu/tenavu-tools.git\ncd tenavu-tools/secure-properties\npython3 server.py";
@@ -35,13 +35,13 @@ const en = {
   go: "Go to the steps",
   path: "Path",
   tiles: [
-    ["example", "I want to see it working", "A payments API with the three connectors."],
+    ["example", "I want to see it working", "A payments API with the four connectors."],
     ["application", "I already have an application", "One connector at a time, from the dependency to the first event."],
     ["claude", "I use Claude Code", "The six plugins, installed at once."],
     ["password", "I need to encrypt a password", "Secure Properties, on your computer."],
   ],
   runLead:
-    "It is a payments API with the three connectors. The database, the queue and the card processor run inside it, so there is nothing else to install. You need Mule 4.9 or later and Java 17.",
+    "It is a payments API with the four connectors. The database, the queue and the card processor run inside it, so there is nothing else to install. You need Mule 4.9.1 or later and Java 17.",
   clone: "Clone the example",
   terminal: "In the terminal",
   studio: "Open it in Anypoint Studio",
@@ -79,13 +79,13 @@ const pt: typeof en = {
   go: "Ir para os passos",
   path: "Caminho",
   tiles: [
-    ["example", "Quero ver funcionando", "Uma API de pagamentos com os três conectores."],
+    ["example", "Quero ver funcionando", "Uma API de pagamentos com os quatro conectores."],
     ["application", "Já tenho uma aplicação", "Um conector de cada vez, da dependência ao primeiro evento."],
     ["claude", "Uso o Claude Code", "Os seis plugins, instalados de uma vez."],
     ["password", "Preciso criptografar uma senha", "O Secure Properties, no seu computador."],
   ],
   runLead:
-    "É uma API de pagamentos com os três conectores. O banco, a fila e o processador do cartão rodam dentro dela, então não há mais nada para instalar. Você precisa do Mule 4.9 ou mais novo e do Java 17.",
+    "É uma API de pagamentos com os quatro conectores. O banco, a fila e o processador do cartão rodam dentro dela, então não há mais nada para instalar. Você precisa do Mule 4.9.1 ou mais novo e do Java 17.",
   clone: "Clone o exemplo",
   terminal: "No terminal",
   studio: "Abra no Anypoint Studio",

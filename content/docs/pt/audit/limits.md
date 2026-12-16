@@ -29,7 +29,7 @@
 - As buscas de [Achar quem fez alguma coisa](find-a-line.md) na tela do Runtime Manager. Lemos o log pela API dele.
 - O volume de uma aplicação real.
 
-## O que vale para os três conectores
+## O que vale para todos os conectores
 
 - [O tempo que eles somam a uma chamada](../connectors/time.md).
 - [O que olhar quando falta alguma coisa](../connectors/index.md).

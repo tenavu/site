@@ -32,6 +32,15 @@ Se você tem um `log4j2.xml` próprio, nunca coloque `additivity="false"` em `te
 
 O log está vazio? Confira se a aplicação ainda envia os logs para a Anypoint Platform: [Disable or Enable Logging](https://docs.mulesoft.com/cloudhub-2/ch2-manage-app-logs#disable-or-enable-logging). Por padrão, ela envia.
 
+## O circuito não faz o que você espera
+
+| O que você vê | Causa provável |
+|---|---|
+| Ele nunca abre | `failureErrorTypes` está vazio, ou não tem o tipo do erro. [Quais erros contam](../circuit-breaker/install.md#2-ponha-a-chamada-dentro-do-scope) |
+| Ele abre depois do que você definiu | Os números vêm de outro arquivo de propriedades: [deixe-os no arquivo de cada ambiente](../circuit-breaker/numbers.md#um-conjunto-para-cada-ambiente). Ou `minimumCalls` é maior que `windowSize` |
+| Ele nunca fecha de novo | `successThreshold` é maior que `permittedCallsInHalfOpen`. [Escolhas que não funcionam](../circuit-breaker/numbers.md#escolhas-que-nao-funcionam) |
+| O cliente recebe 500 com ele aberto | `TENAVU-CIRCUIT-BREAKER:OPEN` [não tem linha](../circuit-breaker/when-open.md#com-o-tenavu-errors) no `tenavu/errors.yaml` |
+
 ## A aplicação não sobe
 
 Aqui existe um erro. Estas são as causas comuns:

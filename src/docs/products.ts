@@ -1,6 +1,7 @@
 import type { Lang } from "../i18n";
 import type { Sign } from "../lib/mark";
 import { AUDIT } from "./snippets/audit";
+import { BREAKER } from "./snippets/breaker";
 import { ERRORS } from "./snippets/errors";
 import { LOGGER } from "./snippets/logger";
 import { SKILLS } from "./snippets/skills";
@@ -21,7 +22,7 @@ export interface Product {
   snippets: Snippets;
 }
 
-const SNAPSHOT: Text = { en: "1.0.0-SNAPSHOT", pt: "1.0.0-SNAPSHOT" };
+const RELEASED: Text = { en: "1.0.0", pt: "1.0.0" };
 const START: Text = { en: "Start", pt: "Começar" };
 const HOW_TO: Text = { en: "How to", pt: "Como fazer" };
 const REFERENCE: Text = { en: "Reference", pt: "Referência" };
@@ -32,7 +33,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "errors",
     sign: "errors",
-    version: SNAPSHOT,
+    version: RELEASED,
     what: { en: "The right error answer for the client.", pt: "Uma resposta de erro certa para o cliente." },
     groups: [
       {
@@ -71,7 +72,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "logger",
     sign: "log",
-    version: SNAPSHOT,
+    version: RELEASED,
     what: { en: "One log line for each event, with the id.", pt: "Uma linha de log para cada evento, com o ID." },
     groups: [
       {
@@ -109,7 +110,7 @@ export const PRODUCTS: Product[] = [
   {
     key: "audit",
     sign: "audit",
-    version: SNAPSHOT,
+    version: RELEASED,
     what: { en: "Who did what, and when.", pt: "Quem fez o quê, e quando." },
     groups: [
       {
@@ -141,6 +142,30 @@ export const PRODUCTS: Product[] = [
     snippets: AUDIT,
   },
   {
+    key: "circuit-breaker",
+    sign: "breaker",
+    version: { en: "2.1.0", pt: "2.1.0" },
+    what: { en: "Stops calling a system that keeps failing.", pt: "Para de chamar um sistema que continua falhando." },
+    groups: [
+      {
+        name: START,
+        pages: [page("index", "Overview", "Visão geral"), page("install", "Add it to your application", "Colocar na sua aplicação")],
+      },
+      {
+        name: HOW_TO,
+        pages: [
+          page("when-open", "Answer when the circuit is open", "Responder com o circuito aberto"),
+          page("numbers", "Choose the numbers", "Escolher os números"),
+        ],
+      },
+      {
+        name: REFERENCE,
+        pages: [page("parameters", "Parameters", "Parâmetros"), page("limits", "Limits", "Limites")],
+      },
+    ],
+    snippets: BREAKER,
+  },
+  {
     key: "skills",
     version: { en: "For Claude Code", pt: "Para o Claude Code" },
     what: { en: "Claude Code, from the requirement to the test.", pt: "O Claude Code, do requisito ao teste." },
@@ -158,11 +183,11 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-/** What is the same for the three connectors. The home of the docs and the limits of each one lead to it. */
+/** What is the same for the connectors. The home of the docs and the limits of each one lead to it. */
 export const CONNECTORS: Product = {
   key: "connectors",
-  name: { en: "The three connectors", pt: "Os três conectores" },
-  version: SNAPSHOT,
+  name: { en: "The connectors", pt: "Os conectores" },
+  version: RELEASED,
   what: { en: "What to look at when something is missing, the time they add, and how to remove one.", pt: "O que olhar quando falta alguma coisa, o tempo que eles somam e como remover um." },
   groups: [
     {

@@ -6,10 +6,6 @@ São três lugares para mudar e, depois, um passo onde cada ação termina.
 
 {{dep}}
 
-Até a 1.0.0 sair, adicione isto dentro de `<repositories>` também:
-
-{{repo}}
-
 O elemento `<mule>` também precisa do namespace. Se você escreve o XML à mão, adicione-o, e acrescente o par ao `xsi:schemaLocation` que já está lá:
 
 ```text

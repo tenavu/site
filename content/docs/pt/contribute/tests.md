@@ -24,10 +24,10 @@ Faça a sua mudança em `tenavu-errors`. Depois, dentro de `tenavu-tests`:
 TENAVU_ERRORS=../tenavu-errors sh scripts/run.sh
 ```
 
-- Para os outros conectores, use `TENAVU_LOGGER` e `TENAVU_AUDIT`. Você pode informar mais de um.
+- Para os outros conectores, use `TENAVU_LOGGER`, `TENAVU_AUDIT` e `TENAVU_CIRCUIT_BREAKER`. Você pode informar mais de um.
 - Você não precisa fazer o commit da mudança antes.
-- Os conectores que você não informa vêm do GitHub, em um commit fixo.
-- Mantenha a versão do conector em `1.0.0-SNAPSHOT`.
+- Os conectores que você não informa vêm do Maven Central, nas versões do `pom.xml` dele.
+- Todas as aplicações usam a versão da sua pasta, seja qual for.
 
 A primeira vez demora mais: ele baixa muita coisa.
 
@@ -36,7 +36,7 @@ A primeira vez demora mais: ele baixa muita coisa.
 As primeiras linhas dizem de onde veio cada conector. Confira se o seu veio da sua pasta:
 
 ```text
-tenavu-errors installed from the folder ../tenavu-errors
+tenavu-errors 1.0.1-SNAPSHOT installed from the folder ../tenavu-errors
 ```
 
 Depois há uma linha para cada grupo de testes, com `passed` ou `failed` e o arquivo do log dele.
@@ -48,6 +48,7 @@ Depois há uma linha para cada grupo de testes, com `passed` ou `failed` e o arq
 | tenavu-logger | Os eventos automáticos, uma política de dados em um jar da empresa, a sessão de debug, o resumo e o elemento global. Propriedades erradas que impedem a aplicação de subir |
 | tenavu-errors | A tabela padrão, e a tabela de uma empresa em um jar. Uma tabela errada, ou a falta do ambiente, que impede a aplicação de subir |
 | tenavu-audit | Um passo sem resultado, sem configuração, sem ambiente ou com uma camada desconhecida. Cada um impede a aplicação de subir |
+| tenavu-circuit-breaker | Um erro que não conta, dois circuitos independentes, uma chamada de teste que falha e abre de novo, e o scope sem elemento global |
 | tenavu-errors e tenavu-logger | Um evento para cada falha, e o que acontece com o handler errado |
 
 ## Três aplicações que se chamam

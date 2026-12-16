@@ -19,7 +19,7 @@ const anchor = (text: string) =>
 
 /** A link between two Markdown files becomes the address of the page. */
 const address = (lang: Lang, from: string, href: string) => {
-  const link = href.match(/^(?:\.\.\/([a-z]+)\/)?([a-z-]+)\.md(#.*)?$/);
+  const link = href.match(/^(?:\.\.\/([a-z-]+)\/)?([a-z-]+)\.md(#.*)?$/);
   if (!link) return href;
   const [, product = from, slug, hash = ""] = link;
   if (!GUIDES.some((p) => p.key === product)) throw new Error(`${href}: there are no docs of ${product}`);
