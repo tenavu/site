@@ -21,6 +21,8 @@ interface Props {
 const { lang, path, title, description, missing = false } = Astro.props;
 const ui = UI[lang];
 const CONTRIBUTE = "/docs/contribute/";
+/** The site token of Cloudflare Web Analytics (SW-302). It is in every page, so it is not a secret. */
+const ANALYTICS = "0aa9a5accac448109cd4c84de2d82f9c";
 /** The menu (SW-441): the section a page belongs to is underlined, and named "page" when it is that page. */
 const MENU = [
   { href: "/connectors/", label: ui.connectors, holds: ["/connectors/", "/logger/", "/errors/", "/audit/"] },
@@ -88,6 +90,8 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
         <a href={url(lang, "/about/")}>{ui.about}</a>
         <a href={url(lang, CONTRIBUTE)}>{ui.contributeMenu}</a>
         <a href="https://github.com/tenavu">GitHub</a>
+        <a href={url(lang, "/privacy/")}>{ui.privacy}</a>
+        <a href={url(lang, "/licenses/")}>{ui.licences}</a>
       </nav>
       <a class="to-top" href="#top" aria-label={ui.toTop} title={ui.toTop}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -102,5 +106,6 @@ const absolute = (l: Lang) => new URL(url(l, path), Astro.site).href;
         }
       }
     </script>
+    {ANALYTICS && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS })} />}
   </body>
 </html>

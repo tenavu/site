@@ -1,0 +1,111 @@
+---
+import { LANGS, type Lang, url } from "../../i18n";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+
+const ISSUES = "https://github.com/tenavu/site/issues";
+
+const en = {
+  name: "Privacy",
+  description: "What tenavu.com collects when you visit it, what it does not, and where to ask.",
+  lead: "This site counts visits without cookies. It has no accounts and no forms.",
+  updated: "Last changed on 16 December 2026.",
+  sections: [
+    {
+      title: "Who runs the site",
+      text: ["Bruno Souza, who makes tenavu."],
+    },
+    {
+      title: "What this site does not do",
+      text: ["It sets no cookies and writes nothing to your browser's storage. It shows no advertising. It does not sell data."],
+    },
+    {
+      title: "Visit counts",
+      text: [
+        'The site uses <a href="https://developers.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>. A script in each page sends Cloudflare which page was opened, the page that led there, and how long it took to load. From that request Cloudflare also takes the country, from your IP address, and the type of device, browser and operating system, from what your browser says about itself. The site sees only totals.',
+        'Cloudflare says that it <a href="https://www.cloudflare.com/web-analytics/">uses no cookies or localStorage for this and does not fingerprint visitors</a>. A browser or an extension that blocks the script changes nothing in the site.',
+      ],
+    },
+    {
+      title: "Hosting",
+      text: [
+        'Cloudflare serves the site. To do that and to protect it, it processes your IP address and the data of each request, under <a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>. Your browser may also send it a <a href="https://developers.cloudflare.com/network-error-logging/">report when a connection to the site fails</a>.',
+      ],
+    },
+    {
+      title: "Links to other sites",
+      text: ["GitHub, MuleSoft, brunosouzas.com and the other sites linked here have their own policies."],
+    },
+    {
+      title: "Questions",
+      text: [`Open an <a href="${ISSUES}">issue on GitHub</a>. It is public, so leave personal data out of it.`],
+    },
+  ],
+  fonts: "The fonts of the site are IBM Plex, under the SIL Open Font License.",
+  licences: "Read the licence",
+};
+const pt: typeof en = {
+  name: "Privacidade",
+  description: "O que o tenavu.com coleta quando você o visita, o que ele não coleta e onde perguntar.",
+  lead: "Este site conta as visitas sem cookies. Ele não tem contas nem formulários.",
+  updated: "Última mudança em 16 de dezembro de 2026.",
+  sections: [
+    {
+      title: "Quem mantém o site",
+      text: ["Bruno Souza, que faz o tenavu."],
+    },
+    {
+      title: "O que este site não faz",
+      text: ["Ele não grava cookies nem escreve nada no armazenamento do seu navegador. Não mostra publicidade. Não vende dados."],
+    },
+    {
+      title: "Contagem de visitas",
+      text: [
+        'O site usa o <a href="https://developers.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (em inglês). Um script em cada página envia à Cloudflare qual página foi aberta, a página que levou até ela e quanto tempo levou para carregar. Dessa requisição a Cloudflare também tira o país, pelo seu endereço IP, e o tipo de aparelho, o navegador e o sistema operacional, pelo que o seu navegador informa sobre si. O site vê apenas totais.',
+        'A Cloudflare afirma que <a href="https://www.cloudflare.com/web-analytics/">não usa cookies nem localStorage para isso e não identifica visitantes por fingerprinting</a> (em inglês). Um navegador ou uma extensão que bloqueie o script não muda nada no site.',
+      ],
+    },
+    {
+      title: "Hospedagem",
+      text: [
+        'A Cloudflare entrega o site. Para isso e para protegê-lo, ela processa o seu endereço IP e os dados de cada requisição, conforme <a href="https://www.cloudflare.com/privacypolicy/">a política de privacidade dela</a> (em inglês). O seu navegador também pode enviar a ela um <a href="https://developers.cloudflare.com/network-error-logging/">relatório quando uma conexão com o site falha</a> (em inglês).',
+      ],
+    },
+    {
+      title: "Links para outros sites",
+      text: ["GitHub, MuleSoft, brunosouzas.com e os outros sites apontados aqui têm as suas próprias políticas."],
+    },
+    {
+      title: "Perguntas",
+      text: [`Abra uma <a href="${ISSUES}">issue no GitHub</a> (em inglês ou português). Ela é pública, então não coloque dados pessoais nela.`],
+    },
+  ],
+  fonts: "As fontes do site são as IBM Plex, com a licença SIL Open Font License.",
+  licences: "Ler a licença",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path="/privacy/" title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="dhome">
+    <div class="w simple">
+      <h1>{t.name}</h1>
+      <p class="lead">{t.lead}</p>
+    </div>
+  </section>
+  <div class="edge thin" aria-hidden="true"></div>
+  <section class="w sec text">
+    {
+      t.sections.map(({ title, text }) => (
+        <>
+          <h2>{title}</h2>
+          {text.map((html) => <p set:html={html} />)}
+        </>
+      ))
+    }
+    <p class="fine">{t.fonts} <a href={url(lang, "/licenses/")}>{t.licences}</a></p>
+    <p class="fine">{t.updated}</p>
+  </section>
+</Page>

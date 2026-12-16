@@ -185,3 +185,4 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px
 /* The layers page: the path of the 401 on the board, its steps beside it. */
 .path .w{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px 32px;align-items:center}.path .tell,.path .find{position:static}.path .tell{grid-column:1/-1}.path .scene{width:100%;margin:0}.path .find{width:100%}.path .find li{grid-template-columns:28px minmax(0,1fr)}
 @media(max-width:1000px){.path .w{grid-template-columns:minmax(0,1fr)}}
+.text>*{max-width:760px}.text h2{font-size:24px;margin:36px 0 10px}.text h2:first-child{margin-top:0}.text p{margin:0 0 12px}.licence{white-space:pre-wrap;overflow-wrap:anywhere;padding:0;font-size:13px}

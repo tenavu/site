@@ -47,6 +47,7 @@ Once, by the owner of the Cloudflare account and of the GitHub organisation, bef
    gh secret set CLOUDFLARE_ACCOUNT_ID --env production -R tenavu/site
    ```
 4. **Send `http` to `https`.** In the zone `tenavu.com`, **SSL/TLS** > **Edge Certificates**, turn on [**Always Use HTTPS**](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/).
+5. **Count the visits.** In Cloudflare, **Web Analytics** > **Add a site** > `tenavu.com`, then in **Manage site** choose [**Enable with JS Snippet installation**](https://developers.cloudflare.com/web-analytics/get-started/), so Cloudflare injects nothing on its own and no visit is counted twice. Put the site token of the snippet in `ANALYTICS`, in [`Page.astro`](../src/layouts/Page.astro); the token is in every page, so it is not a secret. A change to what is measured changes the privacy page and its date too.
 
 The first deploy creates the Worker, the DNS record and the certificate of `tenavu.com`. It does not work while the domain has a `CNAME` record of its own. That first run may fail in its last step, while the record and the certificate are created: open the site and, when it answers, run the failed job again.
 
