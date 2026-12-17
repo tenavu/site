@@ -14,8 +14,8 @@ export const dependency = (connector: string) => {
 };
 
 const NOTE = {
-  en: 'With <a href="/bom/">tenavu-app-parent</a>, you leave the version out.',
-  pt: 'Com o <a href="/pt/bom/">tenavu-app-parent</a>, você não escreve a versão.',
+  en: 'With <a href="/tools/bom/">tenavu-app-parent</a>, you leave the version out.',
+  pt: 'Com o <a href="/pt/tools/bom/">tenavu-app-parent</a>, você não escreve a versão.',
 } as const;
 
 /** The dependency, for the docs. */

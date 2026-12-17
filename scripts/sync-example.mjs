@@ -23,6 +23,8 @@ const FILES = {
     "src/main/resources/tenavu/policy.yaml",
     "src/test/munit/payments-test-suite.xml",
   ],
+  // The three POMs of the BOMs and the parent: the page of the tools counts and lists from them.
+  "tenavu-bom": ["tenavu-bom/pom.xml", "tenavu-platform-bom/pom.xml", "tenavu-app-parent/pom.xml"],
   // The handler that the connector brings ready made.
   "tenavu-errors": ["src/main/resources/tenavu/errors.xml"],
   // Three APIs that call each other: what the example, one application, does not have.
