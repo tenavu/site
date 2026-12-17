@@ -1,0 +1,177 @@
+---
+import Copy from "../../components/Copy.astro";
+import { shown } from "../../docs/code";
+import { LANGS, type Lang, url } from "../../i18n";
+import { BOM } from "../../items/bom";
+import Page from "../../layouts/Page.astro";
+import { block, cut } from "../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+
+const PARENT = cut("pom.xml", "<parent>", "</parent>");
+const DEPENDENCY = block("pom.xml", "<dependency>");
+if (!PARENT.includes(`<version>${BOM.version}</version>`)) throw new Error("The page says the version of the parent that the example uses");
+/** A short fragment written for the page: it is not in the example. */
+const OVERRIDE = `<properties>
+  <mule.http.connector.version>1.11.2</mule.http.connector.version>
+</properties>`;
+const IMPORT = `<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.tenavu</groupId>
+      <artifactId>tenavu-platform-bom</artifactId>
+      <version>${BOM.version}</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>`;
+
+const en = {
+  title: "Stop choosing a version for each connector",
+  name: "the parent and the BOMs",
+  lead: "tenavu-app-parent gives your Mule application the versions of the tenavu and MuleSoft connectors, and of the Mule and MUnit plugins. You write the dependencies without a version.",
+  description: "tenavu-app-parent and the two BOMs, on Maven Central: the versions of the tenavu and MuleSoft connectors for a Mule 4 application.",
+  fine: `Version <code>${BOM.version}</code> of the three, on Maven Central.`,
+  inPom: "Two blocks in your pom.xml",
+  inPomLead: "The parent, and the dependencies of the connectors you use. The version of each one comes from the parent.",
+  parent: "The parent",
+  dependency: "A dependency, with no version",
+  inPomNote: `The code is from the <a href="https://github.com/tenavu/tenavu-examples">example application</a>. Its pom.xml has the parent, and no version on its connectors. The parent is found on Maven Central by its coordinates, so the pom.xml needs no repository for it.`,
+  which: "Three artifacts, pick one",
+  whichLead: "They have the same version. The parent includes the platform BOM, and the platform BOM includes tenavu-bom.",
+  head: ["Artifact", "Use it when", "How"],
+  rows: [
+    ["tenavu-app-parent", "You start an application and want the versions, the plugins and MUnit set up.", "As the parent of your pom.xml."],
+    ["tenavu-platform-bom", "You keep your own parent, and want the MuleSoft and tenavu versions.", "Imported. It brings versions only: the plugins are yours."],
+    ["tenavu-bom", "You want only the versions of the four tenavu connectors.", "Imported, the same way."],
+  ],
+  central: "On Maven Central",
+  imported: "Or import one",
+  importedLead: "To keep your own parent, import the platform BOM in your dependencyManagement. Import tenavu-bom the same way.",
+  other: "Another version",
+  otherLead: "When you inherit the parent, set the property of a MuleSoft version in your pom.xml. For a tenavu connector, or when you import, write the version on the dependency.",
+  otherNote: "The property is named after the artifact, such as mule.http.connector.version.",
+  tested: "What we tested",
+  testedList: [
+    "An application that takes only the parent from Maven Central, with no repository in its pom.xml and an empty settings.xml, was built and deployed to CloudHub 2.0, and answered. It used version 1.1.0 of the parent.",
+    "The example application builds with the parent, and its 22 MUnit tests pass.",
+    "A property that changes a MuleSoft version changes it in the build.",
+  ],
+  notTested: "Not tested: a Mule Enterprise runtime, and opening an application with the parent in Anypoint Studio or Code Builder.",
+  noDeploy: "The parent does not deploy. Your pipeline does, with the version of the application you published.",
+  code: "The BOMs and the parent, on GitHub",
+  connectors: "See the connectors",
+};
+const pt: typeof en = {
+  title: "Deixe de escolher uma versão para cada conector",
+  name: "o parent e os BOMs",
+  lead: "O tenavu-app-parent dá à sua aplicação Mule as versões dos conectores do tenavu e da MuleSoft, e dos plugins do Mule e do MUnit. Você escreve as dependências sem versão.",
+  description: "O tenavu-app-parent e os dois BOMs, no Maven Central: as versões dos conectores do tenavu e da MuleSoft para uma aplicação Mule 4.",
+  fine: `Versão <code>${BOM.version}</code> dos três, no Maven Central.`,
+  inPom: "Dois blocos no seu pom.xml",
+  inPomLead: "O parent, e as dependências dos conectores que você usa. A versão de cada um vem do parent.",
+  parent: "O parent",
+  dependency: "Uma dependência, sem versão",
+  inPomNote: `O código é do <a href="https://github.com/tenavu/tenavu-examples">aplicativo de exemplo</a>. O pom.xml dele tem o parent, e nenhuma versão nos conectores. O parent é achado no Maven Central pelas coordenadas, então o pom.xml não precisa de repositório para ele.`,
+  which: "Três artefatos, escolha um",
+  whichLead: "Têm a mesma versão. O parent inclui o BOM da plataforma, e o BOM da plataforma inclui o tenavu-bom.",
+  head: ["Artefato", "Use quando", "Como"],
+  rows: [
+    ["tenavu-app-parent", "Você começa uma aplicação e quer as versões, os plugins e o MUnit prontos.", "Como o parent do seu pom.xml."],
+    ["tenavu-platform-bom", "Você mantém o seu parent e quer as versões da MuleSoft e do tenavu.", "Importado. Traz só versões: os plugins são seus."],
+    ["tenavu-bom", "Você quer só as versões dos quatro conectores do tenavu.", "Importado, do mesmo jeito."],
+  ],
+  central: "No Maven Central",
+  imported: "Ou importe um",
+  importedLead: "Para manter o seu parent, importe o BOM da plataforma no seu dependencyManagement. Importe o tenavu-bom do mesmo jeito.",
+  other: "Outra versão",
+  otherLead: "Quando você herda o parent, defina no seu pom.xml a propriedade da versão da MuleSoft. Para um conector do tenavu, ou quando você importa, escreva a versão na dependência.",
+  otherNote: "A propriedade tem o nome do artefato, como mule.http.connector.version.",
+  tested: "O que testamos",
+  testedList: [
+    "Uma aplicação que usa só o parent do Maven Central, sem repositório no pom.xml e com um settings.xml vazio, foi compilada e publicada no CloudHub 2.0, e respondeu. Ela usou a versão 1.1.0 do parent.",
+    "O aplicativo de exemplo compila com o parent, e os 22 testes de MUnit dele passam.",
+    "Uma propriedade que muda uma versão da MuleSoft muda essa versão no build.",
+  ],
+  notTested: "Não testamos: um runtime Mule Enterprise, e abrir uma aplicação com o parent no Anypoint Studio ou no Code Builder.",
+  noDeploy: "O parent não publica. Quem publica é a sua pipeline, com a versão da aplicação que você publicou.",
+  code: "Os BOMs e o parent, no GitHub",
+  connectors: "Ver os conectores",
+};
+const t = { en, pt }[lang];
+---
+
+<Page lang={lang} path={BOM.page} title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="dhome">
+    <div class="w simple">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <p class="fine" set:html={t.fine} />
+    </div>
+  </section>
+  <section class="w sec">
+    <div class="top">
+      <div>
+        <h2>{t.inPom}</h2>
+        <p>{t.inPomLead}</p>
+      </div>
+    </div>
+    <div class="pair">
+      <Fragment set:html={shown(lang, t.parent, PARENT, { copy: true, lit: ["tenavu-app-parent"] })} />
+      <span class="join" aria-hidden="true"></span>
+      <Fragment set:html={shown(lang, t.dependency, DEPENDENCY, { copy: true })} />
+    </div>
+    <p class="src" set:html={t.inPomNote} />
+  </section>
+  <section class="band paper">
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{t.which}</h2>
+          <p>{t.whichLead}</p>
+        </div>
+      </div>
+      <div class="trio">
+        {
+          t.rows.map(([name, when, how], i) => (
+            <div>
+              <h3>{name}</h3>
+              <p>{when}</p>
+              <p>{how}</p>
+              <a href={BOM.artifacts[i]!.central}>{t.central}</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="w sec half2">
+    <div>
+      <h2>{t.imported}</h2>
+      <p>{t.importedLead}</p>
+    </div>
+    <Fragment set:html={shown(lang, "pom.xml", IMPORT, { copy: true, lit: ["tenavu-platform-bom"] })} />
+  </section>
+  <section class="w sec half2">
+    <div>
+      <h2>{t.other}</h2>
+      <p>{t.otherLead}</p>
+      <p class="fine">{t.otherNote}</p>
+    </div>
+    <Fragment set:html={shown(lang, "pom.xml", OVERRIDE, { copy: true })} />
+  </section>
+  <section class="band paper">
+    <div class="w sec">
+      <div class="top"><h2>{t.tested}</h2></div>
+      <ul>{t.testedList.map((line) => <li>{line}</li>)}</ul>
+      <p class="src">{t.notTested} {t.noDeploy}</p>
+      <div class="go">
+        <a class="btn on" href={BOM.repo}>{t.code}</a>
+        <a class="btn" href={url(lang, "/connectors/")}>{t.connectors}</a>
+      </div>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>

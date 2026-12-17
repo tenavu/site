@@ -18,4 +18,6 @@ export interface Item {
   /** Its documentation, without the language. */
   docs: string;
   repo: string;
+  /** Its page on Maven Central, when it is published there. */
+  central?: string;
 }

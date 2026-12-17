@@ -9,4 +9,5 @@ export const LOGGER: Item = {
   page: "/logger/",
   docs: "/docs/logger/",
   repo: "https://github.com/tenavu/tenavu-logger",
+  central: "https://central.sonatype.com/artifact/com.tenavu/tenavu-logger-connector",
 };

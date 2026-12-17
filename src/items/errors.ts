@@ -9,4 +9,5 @@ export const ERRORS: Item = {
   page: "/errors/",
   docs: "/docs/errors/",
   repo: "https://github.com/tenavu/tenavu-errors",
+  central: "https://central.sonatype.com/artifact/com.tenavu/tenavu-errors-connector",
 };
