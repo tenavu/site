@@ -94,12 +94,15 @@ const en = {
     "mule-engineering": "writes flows, DataWeave and MUnit tests",
   },
   tools: "Tools",
-  toolsText: "Small programs that run on your computer.",
+  toolsText: "Small programs that run on your computer, and the files that keep your versions in one place.",
   secure: "Encrypts the value of a property. The key and the value never leave your machine.",
   typed: "You type",
   typedText: "Value      some value to encrypt\nAlgorithm  Blowfish, CBC",
   ready: "Ready to paste",
   useSecure: "Use Secure Properties",
+  bom: "BOMs and parent",
+  bomText: "Three files on Maven Central keep the versions of your connectors and plugins in one place, so a dependency in your Mule application needs no version.",
+  useBom: "See the three files",
   case: "The payment went through. The delivery did not.",
   caseText: "The client got “order received”. After the answer, the carrier refused the delivery request. The client calls with the order number, and one search for that number shows where it stopped.",
   follow: "Follow the order",
@@ -166,12 +169,15 @@ const pt: typeof en = {
     "mule-engineering": "escreve flows, DataWeave e testes MUnit",
   },
   tools: "Ferramentas",
-  toolsText: "Programas pequenos que rodam no seu computador.",
+  toolsText: "Programas pequenos que rodam no seu computador, e os arquivos que guardam suas versões num lugar só.",
   secure: "Criptografa o valor de uma propriedade. A chave e o valor não saem da sua máquina.",
   typed: "Você digita",
   typedText: "Valor      some value to encrypt\nAlgoritmo  Blowfish, CBC",
   ready: "Pronto para colar",
   useSecure: "Usar o Secure Properties",
+  bom: "BOMs e parent",
+  bomText: "Três arquivos no Maven Central guardam num lugar só as versões dos conectores e dos plugins, e uma dependência na sua aplicação Mule não precisa de versão.",
+  useBom: "Conhecer os três arquivos",
   case: "O pagamento passou. A entrega não saiu.",
   caseText: "O cliente recebeu “pedido recebido”. Depois da resposta, a transportadora recusou o pedido de entrega. Ele liga com o número do pedido, e uma busca por esse número mostra onde parou.",
   follow: "Seguir o pedido",
@@ -372,6 +378,9 @@ const short = (name: string) => name.replace("tenavu-", "").replace("-", " ").re
           <Fragment set:html={shown(lang, t.ready, `db.password=${RESULT}`, { lit: [RESULT] })} />
         </div>
         <a class="more" href={url(lang, "/tools/secure-properties/")}>{t.useSecure}</a>
+        <h3 class="gap">{t.bom}</h3>
+        <p>{t.bomText}</p>
+        <a class="more" href={url(lang, "/tools/bom/")}>{t.useBom}</a>
       </div>
     </div>
   </section>

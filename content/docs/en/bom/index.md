@@ -19,6 +19,11 @@ tenavu publishes three, with the same version number. Each one has everything of
 
 {{stack}}
 
+## Where to start
+
+- **New to Maven, or to Mule on Maven:** read this page, then [your first application on the parent](first-application.md). Nothing else needs configuring: [repositories and settings](repositories-and-settings.md) says why.
+- **You run the platform of a company:** read [use it with your company's parent](with-your-parent.md), [repositories and settings](repositories-and-settings.md) and the three reference pages, then [check the versions](check-the-versions.md).
+
 ## Which one to use
 
 - **You are starting an application:** use the parent. [Your first application on the parent](first-application.md) has a complete `pom.xml`, and [tenavu-app-template](https://github.com/tenavu/tenavu-app-template) is a small API that already uses it.

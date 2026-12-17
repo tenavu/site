@@ -168,7 +168,7 @@ export const miniToolbox = () => isoScene({ viewBox: "-90 -60 220 200", classNam
 /** The BOMs and the parent: files stacked, each on the one it builds on. */
 export const miniFiles = () =>
   isoScene({
-    viewBox: "-95 -125 235 215",
+    viewBox: "-103 -65 250 250",
     className: "scene mini",
     body: papers({ x: 0, y: 0, width: 130, depth: 100 }) + papers({ x: 14, y: 8, width: 130, depth: 100 }) + papers({ x: 28, y: 16, width: 130, depth: 100 }),
   });
