@@ -28,7 +28,7 @@ interface Props {
 }
 const { lang, product, slug, name, before, next } = Astro.props;
 const ui = UI[lang];
-const title = `${product.name ? "tenavu" : nameOf(product, lang)}: ${name}`;
+const title = `${product.name && !product.titled ? "tenavu" : nameOf(product, lang)}: ${name}`;
 const { html, headings } = render(lang, product, slug);
 const turn = [
   { label: ui.before, page: before },
