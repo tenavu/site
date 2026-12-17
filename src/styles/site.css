@@ -202,3 +202,4 @@ nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px
 .say2 h3{margin:0 0 6px}.say2 p{margin:0;font-size:17px}
 @media(max-width:860px){.stack3,.say2{grid-template-columns:minmax(0,1fr)}}
 .file .inside{font-size:15px;color:var(--mute)}.file .inside b{color:var(--k)}
+.tl h3.gap{margin-top:40px}

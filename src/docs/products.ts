@@ -248,6 +248,7 @@ export const BOMS: Product = {
       name: HOW_TO,
       pages: [
         page("change-a-version", "Change a version", "Mudar uma versão"),
+        page("repositories-and-settings", "Repositories and settings", "Repositórios e settings"),
         page("with-your-parent", "Use it with your company's parent", "Usar com o parent da sua empresa"),
         page("check-the-versions", "See which versions you get", "Ver quais versões você recebe"),
       ],

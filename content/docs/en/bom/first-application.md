@@ -18,6 +18,8 @@ This is the smallest `pom.xml` that builds a Mule application on the parent. It 
 
 ## Build it
 
+You do not need to configure Maven first: no `settings.xml` entry and no `<repositories>` block. [Repositories and settings](repositories-and-settings.md) explains where Maven downloads from, and what to do behind a company repository manager.
+
 ```bash
 mvn clean verify
 ```

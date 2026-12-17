@@ -107,6 +107,15 @@ const PLUGIN_REPOSITORY = `<pluginRepositories>\n  <pluginRepository>\n    <id>m
 const OVERRIDE_PROPERTY = `<properties>\n  <mule.http.connector.version>1.11.2</mule.http.connector.version>\n</properties>`;
 const OVERRIDE_VERSION = `<dependency>\n  <groupId>com.tenavu</groupId>\n  <artifactId>tenavu-logger-connector</artifactId>\n  <version>1.0.0</version>\n  <classifier>mule-plugin</classifier>\n</dependency>`;
 const LOGGER_DEP = `<dependency>\n  <groupId>com.tenavu</groupId>\n  <artifactId>tenavu-logger-connector</artifactId>\n  <classifier>mule-plugin</classifier>\n</dependency>`;
+const MIRROR = `<settings>
+  <mirrors>
+    <mirror>
+      <id>company-repository</id>
+      <url>https://repository.your-company.example/maven-public/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>`;
 const EE_PROPERTIES = `<properties>\n  <mule.product>MULE_EE</mule.product>\n  <mule.coverage>true</mule.coverage>\n</properties>`;
 const EE_REPOSITORY = `<repositories>\n  <repository>\n    <id>company-mule-ee</id>\n    <url>https://repository.example.com/mule-ee</url>\n  </repository>\n</repositories>`;
 const EE_SERVER = `<servers>\n  <server>\n    <id>company-mule-ee</id>\n    <username>\${env.MULE_EE_USER}</username>\n    <password>\${env.MULE_EE_PASSWORD}</password>\n  </server>\n</servers>`;
@@ -193,6 +202,7 @@ export const BOM_SNIPPETS: Snippets = {
   "company-parent-pom": (l) => shown(l, say(l, ["pom.xml of the company's parent", "pom.xml do parent da empresa"]), COMPANY_PARENT_POM, { copy: true, lit: [NAMES.parent] }),
   "ee-properties": (l) => shown(l, "pom.xml", EE_PROPERTIES, { copy: true }),
   "ee-repository": (l) => shown(l, "pom.xml", EE_REPOSITORY, { copy: true }),
+  "mirror": (l) => shown(l, "settings.xml", MIRROR, { copy: true }),
   "ee-server": (l) => shown(l, "settings.xml", EE_SERVER, { copy: true }),
 
   "bom-table": (l) => managedTable(l, TENAVU),

@@ -18,6 +18,8 @@ Este é o menor `pom.xml` que faz o build de uma aplicação Mule no parent. Ele
 
 ## Faça o build
 
+Você não precisa configurar o Maven antes: nenhuma entrada no `settings.xml` e nenhum bloco `<repositories>`. [Repositórios e settings](repositories-and-settings.md) explica de onde o Maven baixa, e o que fazer atrás de um gerenciador de repositórios da empresa.
+
 ```bash
 mvn clean verify
 ```
