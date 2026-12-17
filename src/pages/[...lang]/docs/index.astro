@@ -1,5 +1,5 @@
 ---
-import { CONNECTORS, PRODUCTS, docPath } from "../../../docs/products";
+import { BOMS, CONNECTORS, PRODUCTS, docPath } from "../../../docs/products";
 import { LANGS, type Lang, UI, url } from "../../../i18n";
 import Page from "../../../layouts/Page.astro";
 import { miniLaptop, one } from "../../../drawings/board";
@@ -14,6 +14,8 @@ const CONTRIBUTE = url(lang, docPath("contribute", "index"));
 const CONTRACT = url(lang, docPath("contribute", "contract"));
 const t = {
   en: {
+    bom: "BOMs and parent",
+    bomText: "Three files on Maven Central keep the versions of the connectors and the plugins of your Mule application in one place, so a dependency needs no version.",
     example: "The example application",
     exampleText: "A payments API with the four connectors, ready to download and run. See what its tests check.",
     exampleLink: "See the example",
@@ -27,6 +29,8 @@ const t = {
     contractLink: "See what each field means",
   },
   pt: {
+    bom: "BOMs e parent",
+    bomText: "Três arquivos no Maven Central guardam num lugar só as versões dos conectores e os plugins da sua aplicação Mule, e uma dependência não precisa de versão.",
     example: "O aplicativo de exemplo",
     exampleText: "Uma API de pagamentos com os quatro conectores, pronta para baixar e rodar. Veja o que os testes dela conferem.",
     exampleLink: "Ver o exemplo",
@@ -100,6 +104,23 @@ const t = {
         <p>{t.exampleText}</p>
         <p><a class="more" href={url(lang, "/example/")}>{t.exampleLink}</a></p>
       </div>
+    </div>
+  </section>
+  <section class="w sec sides2">
+    <div id="bom">
+      <h2>{t.bom}</h2>
+      <p>{t.bomText}</p>
+      <ul class="tasks">
+        {
+          BOMS.groups
+            .flatMap((group) => group.pages)
+            .map((page) => (
+              <li>
+                <a href={url(lang, docPath(BOMS.key, page.slug))}>{page.name[lang]}</a>
+              </li>
+            ))
+        }
+      </ul>
     </div>
   </section>
   <section class="w sec sides2">

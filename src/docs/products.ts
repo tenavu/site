@@ -1,6 +1,7 @@
 import type { Lang } from "../i18n";
 import type { Sign } from "../lib/mark";
 import { AUDIT } from "./snippets/audit";
+import { BOM_SNIPPETS } from "./snippets/bom";
 import { BREAKER } from "./snippets/breaker";
 import { ERRORS } from "./snippets/errors";
 import { LOGGER } from "./snippets/logger";
@@ -13,6 +14,8 @@ export interface Product {
   /** What the pages call it, when it is not tenavu-<key>. */
   name?: Text;
   sign?: Sign;
+  /** The title of its pages names it, instead of "tenavu". */
+  titled?: boolean;
   /** What the menu says under the name. */
   version: Text;
   /** One line for the home of the docs. */
@@ -222,7 +225,47 @@ export const CONTRIBUTE: Product = {
 };
 
 /** Everything that has pages in content/docs. */
-export const GUIDES: Product[] = [...PRODUCTS, CONNECTORS, CONTRIBUTE];
+/** The BOMs and the parent (SW-451): three POMs on Maven Central, so no connector and no sign. */
+export const BOMS: Product = {
+  key: "bom",
+  titled: true,
+  name: { en: "BOMs and parent", pt: "BOMs e parent" },
+  version: { en: "On Maven Central", pt: "No Maven Central" },
+  what: {
+    en: "The versions of the connectors and the plugins of your Mule application, in one place.",
+    pt: "As versões dos conectores e os plugins da sua aplicação Mule, num lugar só.",
+  },
+  groups: [
+    {
+      name: START,
+      pages: [
+        page("index", "Overview", "Visão geral"),
+        page("first-application", "Your first application on the parent", "A primeira aplicação no parent"),
+        page("existing-application", "Add it to an application you have", "Colocar numa aplicação que você já tem"),
+      ],
+    },
+    {
+      name: HOW_TO,
+      pages: [
+        page("change-a-version", "Change a version", "Mudar uma versão"),
+        page("with-your-parent", "Use it with your company's parent", "Usar com o parent da sua empresa"),
+        page("check-the-versions", "See which versions you get", "Ver quais versões você recebe"),
+      ],
+    },
+    {
+      name: REFERENCE,
+      pages: [
+        page("tenavu-bom", "tenavu-bom", "tenavu-bom"),
+        page("tenavu-platform-bom", "tenavu-platform-bom", "tenavu-platform-bom"),
+        page("tenavu-app-parent", "tenavu-app-parent", "tenavu-app-parent"),
+        page("limits", "What we tested", "O que testamos"),
+      ],
+    },
+  ],
+  snippets: BOM_SNIPPETS,
+};
+
+export const GUIDES: Product[] = [...PRODUCTS, CONNECTORS, CONTRIBUTE, BOMS];
 
 export const nameOf = (product: Product, lang: Lang) => product.name?.[lang] ?? `tenavu-${product.key}`;
 

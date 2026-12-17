@@ -1,7 +1,8 @@
 ---
 import { shown } from "../../../docs/code";
-import { miniSafe, toolsBoard } from "../../../drawings/board";
+import { miniFiles, miniSafe, toolsBoard } from "../../../drawings/board";
 import { LANGS, type Lang, url } from "../../../i18n";
+import { DEP_WITHOUT_VERSION, DEP_WITH_VERSION } from "../../../docs/snippets/bom";
 import { BOM } from "../../../items/bom";
 import Page from "../../../layouts/Page.astro";
 
@@ -22,7 +23,10 @@ const en = {
   meet: "Meet it",
   use: "Use it now",
   bomName: "BOMs and parent",
-  bomWhat: "Three files on Maven Central give your Mule application the versions of the tenavu and MuleSoft connectors, so each dependency has no version.",
+  bomWhat: "Three files on Maven Central keep the versions of the connectors and the plugins of your Mule application in one place. Your dependencies no longer carry a version.",
+  bomFrom: "With the version",
+  bomTo: "Without it, the parent gives it",
+  bomDocs: "Documentation",
 };
 const pt: typeof en = {
   title: "Ferramentas",
@@ -34,7 +38,10 @@ const pt: typeof en = {
   meet: "Conhecer",
   use: "Usar agora",
   bomName: "BOMs e parent",
-  bomWhat: "Três arquivos no Maven Central dão à sua aplicação Mule as versões dos conectores do tenavu e da MuleSoft, e cada dependência fica sem versão.",
+  bomWhat: "Três arquivos no Maven Central guardam num lugar só as versões dos conectores e os plugins da sua aplicação Mule. Suas dependências deixam de carregar versão.",
+  bomFrom: "Com a versão",
+  bomTo: "Sem ela, o parent dá a versão",
+  bomDocs: "Documentação",
 };
 const t = { en, pt }[lang];
 ---
@@ -70,11 +77,21 @@ const t = { en, pt }[lang];
         </div>
       </article>
       <article class="card wide">
+        <span class="pic" aria-hidden="true" set:html={miniFiles()} />
         <div>
           <h2 class="h3"><a href={url(lang, BOM.page)}>{t.bomName}</a></h2>
           <p>{t.bomWhat}</p>
+          <div class="pair">
+            <Fragment set:html={shown(lang, t.bomFrom, DEP_WITH_VERSION)} />
+            <span class="join" aria-hidden="true"></span>
+            <Fragment set:html={shown(lang, t.bomTo, DEP_WITHOUT_VERSION)} />
+          </div>
+          <p class="chips">
+            {BOM.artifacts.map((one) => <a href={one.central}>{one.name}</a>)}
+          </p>
           <p class="links">
             <a href={url(lang, BOM.page)}>{t.meet}</a>
+            <a href={url(lang, "/docs/bom/")}>{t.bomDocs}</a>
             <a href={BOM.repo}>GitHub</a>
           </p>
         </div>

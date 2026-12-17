@@ -6,8 +6,8 @@ export const BOM = {
   repo: "https://github.com/tenavu/tenavu-bom",
   page: "/tools/bom/",
   artifacts: [
-    { name: "tenavu-app-parent", central: `${CENTRAL}tenavu-app-parent` },
-    { name: "tenavu-platform-bom", central: `${CENTRAL}tenavu-platform-bom` },
     { name: "tenavu-bom", central: `${CENTRAL}tenavu-bom` },
+    { name: "tenavu-platform-bom", central: `${CENTRAL}tenavu-platform-bom` },
+    { name: "tenavu-app-parent", central: `${CENTRAL}tenavu-app-parent` },
   ],
 } as const;

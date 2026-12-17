@@ -165,6 +165,13 @@ export const toolsBoard = () => {
 export const miniLaptop = (lines: ScreenLine[]) =>
   isoScene({ viewBox: "-110 -120 260 230", className: "scene mini", body: laptop({ x: 0, y: 0, width: 138, depth: 84, lines }) });
 export const miniToolbox = () => isoScene({ viewBox: "-90 -60 220 200", className: "scene mini", body: toolbox({ x: 0, y: 0 }) });
+/** The BOMs and the parent: files stacked, each on the one it builds on. */
+export const miniFiles = () =>
+  isoScene({
+    viewBox: "-95 -125 235 215",
+    className: "scene mini",
+    body: papers({ x: 0, y: 0, width: 130, depth: 100 }) + papers({ x: 14, y: 8, width: 130, depth: 100 }) + papers({ x: 28, y: 16, width: 130, depth: 100 }),
+  });
 export const miniSafe = () => isoScene({ viewBox: "-110 -110 250 250", className: "scene mini", body: safe({ x: 0, y: 0 }) });
 
 /** The example application: three APIs on one board. */
