@@ -9,4 +9,5 @@ export const AUDIT: Item = {
   page: "/audit/",
   docs: "/docs/audit/",
   repo: "https://github.com/tenavu/tenavu-audit",
+  central: "https://central.sonatype.com/artifact/com.tenavu/tenavu-audit-connector",
 };

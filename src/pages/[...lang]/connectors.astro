@@ -21,6 +21,9 @@ const en = {
   togetherText: "An order goes through three APIs. The payment went through, and the delivery failed after the answer. One search for the order number shows where it stopped.",
   example: "See the example",
   layers: "See the three APIs",
+  versions: "One parent for the versions",
+  versionsText: "Your application can take the versions of the four connectors, and of the MuleSoft connectors it uses, from one parent.",
+  bom: "See the parent and the BOMs",
 };
 const pt: typeof en = {
   title: "Conectores",
@@ -35,6 +38,9 @@ const pt: typeof en = {
   togetherText: "Um pedido passa por três APIs. O pagamento passou, e a entrega falhou depois da resposta. Uma busca pelo número do pedido mostra onde parou.",
   example: "Ver o exemplo",
   layers: "Ver as três APIs",
+  versions: "Um parent para as versões",
+  versionsText: "Sua aplicação pode tirar de um parent só as versões dos quatro conectores e dos conectores da MuleSoft que ela usa.",
+  bom: "Ver o parent e os BOMs",
 };
 const t = { en, pt }[lang];
 const pages = Object.fromEntries(CONNECTORS.map((item) => [item.product, url(lang, item.page)])) as Record<"logger" | "errors" | "audit" | "breaker", string>;
@@ -67,6 +73,7 @@ const pages = Object.fromEntries(CONNECTORS.map((item) => [item.product, url(lan
                 <a href={url(lang, item.page)}>{t.meet}</a>
                 <a href={url(lang, item.docs)}>{ui.docs}</a>
                 <a href={item.repo}>GitHub</a>
+                {item.central && <a href={item.central}>{ui.central}</a>}
               </p>
             </div>
           </article>
@@ -93,5 +100,12 @@ const pages = Object.fromEntries(CONNECTORS.map((item) => [item.product, url(lan
         <a class="btn" href={url(lang, "/layers/")}>{t.layers}</a>
       </div>
     </div>
+  </section>
+  <section class="w sec half2">
+    <div>
+      <h2>{t.versions}</h2>
+      <p>{t.versionsText}</p>
+    </div>
+    <div class="go"><a class="btn" href={url(lang, "/bom/")}>{t.bom}</a></div>
   </section>
 </Page>

@@ -9,4 +9,5 @@ export const BREAKER: Item = {
   page: "/circuit-breaker/",
   docs: "/docs/circuit-breaker/",
   repo: "https://github.com/tenavu/tenavu-circuit-breaker",
+  central: "https://central.sonatype.com/artifact/com.tenavu/tenavu-circuit-breaker-connector",
 };

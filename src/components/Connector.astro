@@ -48,6 +48,7 @@ const add = url(lang, "/start/#application");
         <div class="go">
           <a class="btn on" href={url(lang, docPath(key, GUIDE[key]))}>{ui.guide}</a>
           <a class="btn" href={item.repo}>GitHub</a>
+          {item.central && <a class="btn" href={item.central}>{ui.central}</a>}
         </div>
       </div>
       <div class="others">
