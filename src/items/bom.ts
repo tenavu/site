@@ -4,7 +4,7 @@ const CENTRAL = "https://central.sonatype.com/artifact/com.tenavu/";
 export const BOM = {
   version: "1.1.1",
   repo: "https://github.com/tenavu/tenavu-bom",
-  page: "/bom/",
+  page: "/tools/bom/",
   artifacts: [
     { name: "tenavu-app-parent", central: `${CENTRAL}tenavu-app-parent` },
     { name: "tenavu-platform-bom", central: `${CENTRAL}tenavu-platform-bom` },

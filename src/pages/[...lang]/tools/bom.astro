@@ -1,0 +1,454 @@
+---
+import Copy from "../../../components/Copy.astro";
+import Grid from "../../../components/Grid.astro";
+import { inFile, shown } from "../../../docs/code";
+import { LANGS, type Lang, url } from "../../../i18n";
+import { BOM } from "../../../items/bom";
+import Page from "../../../layouts/Page.astro";
+import { type Managed, managed, plugins, properties, repositories, version } from "../../../lib/bom";
+import { block, cut } from "../../../lib/example";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
+const { lang } = Astro.props as { lang: Lang };
+
+const V = version();
+if (V !== BOM.version) throw new Error(`The page says ${BOM.version} and the POMs are ${V}`);
+const GITHUB = `${BOM.repo}/blob/v${V}/`;
+const [parent, platform, bom] = BOM.artifacts;
+
+// What the POMs have.
+const groups = managed("platform");
+const tenavuBom = managed("bom")[0]!.items;
+const open = groups.find((g) => g.title.startsWith("MuleSoft connectors"))!.items;
+const maybeEe = groups.find((g) => g.title.startsWith("Connectors that may need"))!.items;
+const modules = groups.find((g) => g.title === "Modules")!.items;
+const munit = groups.find((g) => g.title === "MUnit")!.items;
+const labels = [open, maybeEe, modules, munit].map((items) => [...new Set(items.map((one) => one.group))].join(", "));
+const total = open.length + maybeEe.length + modules.length + munit.length;
+const repos = repositories("platform");
+const set = properties("parent");
+const tools = plugins("parent");
+const kind = (items: Managed[]) => items.map((one) => [one.group, one.artifact, one.property ?? "", one.version]);
+if (tenavuBom.length !== 4) throw new Error("The page says four connectors");
+
+// The code: the example application's pom.xml, and short fragments written for the page.
+const PARENT = cut("pom.xml", "<parent>", "</parent>");
+const DEPENDENCY = block("pom.xml", "<dependency>");
+const IMPORT = (artifact: string) => `<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.tenavu</groupId>
+      <artifactId>${artifact}</artifactId>
+      <version>${V}</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>`;
+const REPOSITORIES = `<repositories>\n${repos.map((r) => `  <repository>\n    <id>${r.id}</id>\n    <url>${r.url}</url>\n  </repository>`).join("\n")}\n</repositories>`;
+const NEWER = `<properties>\n  <mule.http.connector.version>1.11.2</mule.http.connector.version>\n</properties>`;
+const COMPANY_REPO = `<repositories>\n  <repository>\n    <id>company-mule-ee</id>\n    <url>https://your-company.example/mule-ee</url>\n  </repository>\n</repositories>`;
+const ON_DEPENDENCY = `<dependency>
+  <groupId>org.mule.connectors</groupId>
+  <artifactId>mule-http-connector</artifactId>
+  <version>1.11.2</version>
+  <classifier>mule-plugin</classifier>
+</dependency>`;
+const MINIMAL = `<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.tenavu</groupId>
+    <artifactId>tenavu-app-parent</artifactId>
+    <version>${V}</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.example</groupId>
+  <artifactId>orders-app</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>mule-application</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>org.mule.connectors</groupId>
+      <artifactId>mule-http-connector</artifactId>
+      <classifier>mule-plugin</classifier>
+    </dependency>
+    <dependency>
+      <groupId>com.tenavu</groupId>
+      <artifactId>tenavu-logger-connector</artifactId>
+      <classifier>mule-plugin</classifier>
+    </dependency>
+    <dependency>
+      <groupId>com.mulesoft.munit</groupId>
+      <artifactId>munit-runner</artifactId>
+      <classifier>mule-plugin</classifier>
+    </dependency>
+    <dependency>
+      <groupId>com.mulesoft.munit</groupId>
+      <artifactId>munit-tools</artifactId>
+      <classifier>mule-plugin</classifier>
+    </dependency>
+  </dependencies>
+</project>`;
+const COMPANY = `<properties>
+  <mule.product>MULE_EE</mule.product>
+  <mule.coverage>true</mule.coverage>
+</properties>`;
+
+const en = {
+  title: "The BOMs and the parent: the versions of a Mule application",
+  name: "the BOMs and the parent",
+  lead: "Three files on Maven Central give your application the versions of the connectors, so you write each dependency without a version. Use one: the parent for a new application, a BOM when you keep your own parent.",
+  description: "tenavu-bom, tenavu-platform-bom and tenavu-app-parent: what each one has, what it does and how to use it in a Mule 4 application.",
+  fine: `The same version, <code>${V}</code>, for the three. On Maven Central, and the source on GitHub.`,
+  which: "Which one do I use?",
+  whichLead: "Each one has everything of the file in the row below it, and adds its own.",
+  head: ["File", "Use it when", "How it enters your pom.xml"],
+  rows: [
+    [parent.name, "You start an application and want the versions, the plugins and MUnit set up.", "As the parent."],
+    [platform.name, "You keep your own parent and want the tenavu and MuleSoft versions.", "Imported."],
+    [bom.name, "You want only the versions of the four tenavu connectors.", "Imported."],
+  ],
+  chain: `${parent.name} inherits ${platform.name}, which imports ${bom.name}.`,
+  central: "On Maven Central",
+  source: "The POM, on GitHub",
+  importHow: "To import it",
+  noVersion: "A dependency with no version",
+  classifier: "A dependency takes the classifier of what is managed: every connector here is a Mule plugin, so write <code>&lt;classifier&gt;mule-plugin&lt;/classifier&gt;</code>.",
+
+  bomTitle: `${bom.name}: the four tenavu connectors`,
+  bomLead: "The smallest of the three. It gives a version to each tenavu connector, and nothing else.",
+  bomHas: "What it has",
+  bomHead: ["Connector", "Version", "Property"],
+  bomDoes: "What it does",
+  bomDoesText:
+    "When your pom.xml imports it, a dependency on one of these connectors needs no version: Maven reads it here. It brings no repository and no plugin. The connectors are on Maven Central, which Maven already uses.",
+  bomUse: "How to use it",
+  bomUseText: "Import it, then write the dependencies of the connectors you use.",
+  bomChange: "To use another version of a connector, write the version on the dependency.",
+
+  platTitle: `${platform.name}: ${total} MuleSoft artifacts, with the tenavu ones`,
+  platLead: `It imports ${bom.name} and adds the versions of the public MuleSoft connectors, modules and MUnit that a Mule 4.9 application uses.`,
+  platHas: "What it has",
+  platHead: ["Group", "Artifacts", "What they are"],
+  platRows: [
+    ["", String(open.length), "MuleSoft connectors that run on any runtime, resolved from public repositories: HTTP, Sockets, Database, File, FTP, SFTP, Email, JMS, VM, Object Store and Web Service Consumer."],
+    ["", String(maybeEe.length), "The POM marks these as connectors that may need a Mule Enterprise runtime or licence to run: Anypoint MQ, Salesforce, SAP, Kafka, Amazon S3 and others."],
+    ["", String(modules.length), "APIkit, Validation, JSON, XML, Java, Scripting, Compression, Aggregators, OAuth, Tracing, Secure Configuration Properties and Cryptography."],
+    ["", String(munit.length), "munit-runner and munit-tools, with scope test."],
+  ],
+  all: "The artifacts, with their versions",
+  allHead: ["Group", "Artifact", "Property", "Version"],
+  platNote: "Managing a version downloads nothing. Your application gets only the dependencies it declares.",
+  platRepos: "The repositories it declares",
+  platReposText:
+    "The artifacts above are not all on Maven Central, so the POM declares the repositories of MuleSoft. Maven reads them when you inherit the POM, as the parent does. An import brings versions only: if you import it, declare them in your own pom.xml.",
+  platUse: "How to use it",
+  platUseText: "Import it, declare the repositories, then write the dependencies. You also keep your own Mule Maven Plugin, MUnit plugin and plugin repository: an import brings none of them.",
+
+  parTitle: `${parent.name}: plus the build of a Mule application`,
+  parLead: `It inherits ${platform.name}, so it has every version above, and adds the plugins and the settings that a Mule application builds with.`,
+  parProps: "The main properties it sets",
+  parPropsHead: ["Property", "Value", "What it does"],
+  parWhat: {
+    "app.runtime": "The Mule runtime that MUnit starts. The runtime of a deployment is the pipeline's to choose.",
+    "mule.product": "The edition of the Mule runtime that MUnit starts on your machine or in the pipeline, not the one you deploy to: MULE is Community Edition, MULE_EE is Enterprise. Any other value makes MUnit look for the Enterprise runtime.",
+    "mule.coverage": "MUnit's coverage report and its minimum. Off by default.",
+    "mule.coverage.minimum": "The coverage a build needs when coverage is on.",
+    "mule.maven.plugin.version": "The version of the Mule Maven Plugin.",
+    "maven.compiler.release": "The Java version the code compiles for.",
+  } as Record<string, string>,
+  parPlugins: "The plugins it manages",
+  parPluginsHead: ["Plugin", "Version"],
+  parWhen: "When each one runs",
+  parWhenText: `The Mule Maven Plugin and the MUnit plugin run in a project that has a <code>mule-artifact.json</code>. Without one, the parent builds as an ordinary POM, which is what lets a company parent inherit from it. The enforcer plugin always runs: it requires Maven 3.9, because the Mule Maven Plugin does not run on 3.10.`,
+  parNot: "What it does not have",
+  parNotList: [
+    "No deployment. The pipeline deploys the version you published, so a change of a deployment setting does not need a new version of your application.",
+    "No Mule Enterprise. The defaults are for Community Edition, with public repositories only. A company with Mule EE sets its own values in its own parent, which inherits this one.",
+  ],
+  parInherit: "As with any parent, your application also inherits its <code>url</code>, <code>licenses</code>, <code>developers</code> and <code>scm</code>. Declare your own if you publish it.",
+  parUse: "How to use it",
+  parUseText: "A complete pom.xml, the smallest one that builds. The parent gives the version of every dependency, so none has one. A project becomes a Mule application with the packaging below; the Mule Maven Plugin and the MUnit plugin turn on when the project has a mule-artifact.json. The MUnit dependencies are managed with scope test.",
+  parent: "The parent",
+  dependency: "A dependency, with no version",
+  parRepo: "The parent resolves from Maven Central by its coordinates, so the pom.xml needs no repository for it.",
+  parChange: "To use another version of a MuleSoft artifact, set its property; of a tenavu connector, write the version on the dependency. \"To change a version\" below shows both.",
+  company: "In the company's parent: the edition",
+  companyRepo: "In the company's parent: the repository",
+  companyLead: "A company with Mule Enterprise puts its own values in its own parent, which inherits this one.",
+  companyText: "The credential goes in settings.xml, in a <server> with the id of that repository. A profile active in settings.xml that sets mule.product wins over every POM.",
+
+  changeTitle: "To change a version",
+  changeRows: [
+    ["A MuleSoft artifact, with the parent", "Set its property in your pom.xml. The names are in the tables above; most follow the artifact, but not all: munit.version sets both MUnit artifacts and the MUnit plugin.", NEWER],
+    ["A tenavu connector, or any artifact when you import a BOM", "Write the version on the dependency. The property of a tenavu connector does not reach your application: a BOM imported by another BOM brings versions, not properties.", ON_DEPENDENCY],
+  ],
+  changeHead: ["When", "Do this"],
+
+  tested: "What we tested",
+  testedList: [
+    "An application that takes only the parent from Maven Central, with no repository in its pom.xml and an empty settings.xml, was built and deployed to CloudHub 2.0, and answered. It used version 1.1.0 of the parent.",
+    `The example application builds with version ${V} of the parent, and its 22 MUnit tests pass on Mule Community Edition.`,
+    "A property that changes a MuleSoft version changes it in the build.",
+    "A script checks that every version managed by the platform BOM is on a public repository.",
+  ],
+  notTested: "Not tested: a Mule Enterprise runtime, and opening an application with the parent in Anypoint Studio or Code Builder.",
+  connectors: "See the connectors",
+};
+const pt: typeof en = {
+  title: "Os BOMs e o parent: as versões de uma aplicação Mule",
+  name: "os BOMs e o parent",
+  lead: "Três arquivos no Maven Central dão à sua aplicação as versões dos conectores, e você escreve cada dependência sem versão. Use um: o parent para uma aplicação nova, um BOM quando você mantém o seu parent.",
+  description: "tenavu-bom, tenavu-platform-bom e tenavu-app-parent: o que cada um tem, o que faz e como usar numa aplicação Mule 4.",
+  fine: `A mesma versão, <code>${V}</code>, nos três. No Maven Central, e o código no GitHub.`,
+  which: "Qual eu uso?",
+  whichLead: "Cada um tem tudo o que o arquivo da linha de baixo tem, e acrescenta o seu.",
+  head: ["Arquivo", "Use quando", "Como entra no seu pom.xml"],
+  rows: [
+    [parent.name, "Você começa uma aplicação e quer as versões, os plugins e o MUnit prontos.", "Como o parent."],
+    [platform.name, "Você mantém o seu parent e quer as versões do tenavu e da MuleSoft.", "Importado."],
+    [bom.name, "Você quer só as versões dos quatro conectores do tenavu.", "Importado."],
+  ],
+  chain: `${parent.name} herda ${platform.name}, que importa ${bom.name}.`,
+  central: "No Maven Central",
+  source: "O POM, no GitHub",
+  importHow: "Para importar",
+  noVersion: "Uma dependência sem versão",
+  classifier: "Uma dependência leva o classifier do que está gerenciado: todo conector aqui é um plugin Mule, então escreva <code>&lt;classifier&gt;mule-plugin&lt;/classifier&gt;</code>.",
+
+  bomTitle: `${bom.name}: os quatro conectores do tenavu`,
+  bomLead: "O menor dos três. Dá uma versão a cada conector do tenavu, e mais nada.",
+  bomHas: "O que tem",
+  bomHead: ["Conector", "Versão", "Propriedade"],
+  bomDoes: "O que faz",
+  bomDoesText:
+    "Quando o seu pom.xml o importa, uma dependência de um desses conectores não precisa de versão: o Maven a lê aqui. Ele não traz repositório nem plugin. Os conectores estão no Maven Central, que o Maven já usa.",
+  bomUse: "Como usar",
+  bomUseText: "Importe, e escreva as dependências dos conectores que você usa.",
+  bomChange: "Para usar outra versão de um conector, escreva a versão na dependência.",
+
+  platTitle: `${platform.name}: ${total} artefatos da MuleSoft, com os do tenavu`,
+  platLead: `Importa o ${bom.name} e acrescenta as versões dos conectores, módulos e MUnit públicos da MuleSoft que uma aplicação Mule 4.9 usa.`,
+  platHas: "O que tem",
+  platHead: ["Grupo", "Artefatos", "O que são"],
+  platRows: [
+    ["org.mule.connectors", String(open.length), "Conectores da MuleSoft que rodam em qualquer runtime, resolvidos em repositórios públicos: HTTP, Sockets, Database, File, FTP, SFTP, Email, JMS, VM, Object Store e Web Service Consumer."],
+    ["", String(maybeEe.length), "O POM os marca como conectores que podem precisar de um runtime ou de uma licença do Mule Enterprise para rodar: Anypoint MQ, Salesforce, SAP, Kafka, Amazon S3 e outros."],
+    ["", String(modules.length), "APIkit, Validation, JSON, XML, Java, Scripting, Compression, Aggregators, OAuth, Tracing, Secure Configuration Properties e Cryptography."],
+    ["", String(munit.length), "munit-runner e munit-tools, com escopo test."],
+  ],
+  all: "Os artefatos, com as versões",
+  allHead: ["Grupo", "Artefato", "Propriedade", "Versão"],
+  platNote: "Gerenciar uma versão não baixa nada. Sua aplicação recebe só as dependências que ela declara.",
+  platRepos: "Os repositórios que ele declara",
+  platReposText:
+    "Os artefatos acima não estão todos no Maven Central, então o POM declara os repositórios da MuleSoft. O Maven os lê quando você herda o POM, como faz o parent. Um import traz só versões: se você importar, declare os repositórios no seu pom.xml.",
+  platUse: "Como usar",
+  platUseText: "Importe, declare os repositórios e escreva as dependências. Você também mantém o seu Mule Maven Plugin, o plugin do MUnit e o repositório de plugins: um import não traz nenhum deles.",
+
+  parTitle: `${parent.name}: e mais o build de uma aplicação Mule`,
+  parLead: `Herda o ${platform.name}, então tem todas as versões acima, e acrescenta os plugins e as configurações com que uma aplicação Mule compila.`,
+  parProps: "As principais propriedades que ele define",
+  parPropsHead: ["Propriedade", "Valor", "O que faz"],
+  parWhat: {
+    "app.runtime": "O runtime do Mule que o MUnit sobe. O runtime de um deploy é a pipeline que escolhe.",
+    "mule.product": "A edição do runtime Mule que o MUnit sobe na sua máquina ou na pipeline, não a do deploy: MULE é a Community Edition, MULE_EE é a Enterprise. Qualquer outro valor faz o MUnit procurar o runtime Enterprise.",
+    "mule.coverage": "O relatório de cobertura do MUnit e o mínimo exigido. Desligado por padrão.",
+    "mule.coverage.minimum": "A cobertura que o build exige quando a cobertura está ligada.",
+    "mule.maven.plugin.version": "A versão do Mule Maven Plugin.",
+    "maven.compiler.release": "A versão do Java para a qual o código compila.",
+  },
+  parPlugins: "Os plugins que ele gerencia",
+  parPluginsHead: ["Plugin", "Versão"],
+  parWhen: "Quando cada um roda",
+  parWhenText: `O Mule Maven Plugin e o plugin do MUnit rodam num projeto que tem um <code>mule-artifact.json</code>. Sem ele, o parent compila como um POM comum, e é isso que permite a um parent de empresa herdar dele. O enforcer sempre roda: exige o Maven 3.9, porque o Mule Maven Plugin não roda no 3.10.`,
+  parNot: "O que ele não tem",
+  parNotList: [
+    "Nenhum deploy. A pipeline faz o deploy da versão que você publicou, então mudar uma configuração de deploy não pede uma versão nova da sua aplicação.",
+    "Nenhum Mule Enterprise. Os padrões são da Community Edition, só com repositórios públicos. Uma empresa com Mule EE define os valores dela no parent dela, que herda deste.",
+  ],
+  parInherit: "Como em qualquer parent, sua aplicação também herda o <code>url</code>, as <code>licenses</code>, os <code>developers</code> e o <code>scm</code> dele. Declare os seus se você publicar a aplicação.",
+  parUse: "Como usar",
+  parUseText: "Um pom.xml completo, o menor que compila. O parent dá a versão de cada dependência, então nenhuma tem versão. O projeto vira uma aplicação Mule pelo packaging abaixo; o Mule Maven Plugin e o plugin do MUnit ligam quando o projeto tem um mule-artifact.json. As dependências do MUnit são gerenciadas com escopo test.",
+  parent: "O parent",
+  dependency: "Uma dependência, sem versão",
+  parRepo: "O parent é achado no Maven Central pelas coordenadas, então o pom.xml não precisa de repositório para ele.",
+  parChange: "Para usar outra versão de um artefato da MuleSoft, defina a propriedade dele; de um conector do tenavu, escreva a versão na dependência. \"Para mudar uma versão\", abaixo, mostra os dois.",
+  company: "No parent da empresa: a edição",
+  companyRepo: "No parent da empresa: o repositório",
+  companyLead: "Uma empresa com Mule Enterprise põe os valores dela no parent dela, que herda deste.",
+  companyText: "A credencial vai no settings.xml, num <server> com o id desse repositório. Um profile ativo no settings.xml que defina mule.product vale mais que qualquer POM.",
+
+  changeTitle: "Para mudar uma versão",
+  changeRows: [
+    ["Um artefato da MuleSoft, com o parent", "Defina a propriedade dele no seu pom.xml. Os nomes estão nas tabelas acima; a maioria segue o artefato, mas nem todos: munit.version define os dois artefatos do MUnit e o plugin do MUnit.", NEWER],
+    ["Um conector do tenavu, ou qualquer artefato quando você importa um BOM", "Escreva a versão na dependência. A propriedade de um conector do tenavu não chega à sua aplicação: um BOM importado por outro BOM traz versões, não propriedades.", ON_DEPENDENCY],
+  ],
+  changeHead: ["Quando", "Faça isto"],
+
+  tested: "O que testamos",
+  testedList: [
+    "Uma aplicação que usa só o parent do Maven Central, sem repositório no pom.xml e com um settings.xml vazio, foi compilada, implantada no CloudHub 2.0 e respondeu. Ela usou a versão 1.1.0 do parent.",
+    `A aplicação de exemplo compila com a versão ${V} do parent, e os 22 testes de MUnit dele passam na Mule Community Edition.`,
+    "Uma propriedade que muda uma versão da MuleSoft muda essa versão no build.",
+    "Um script confere que toda versão gerenciada pelo BOM da plataforma está num repositório público.",
+  ],
+  notTested: "Não testamos: um runtime Mule Enterprise, e abrir uma aplicação com o parent no Anypoint Studio ou no Code Builder.",
+  connectors: "Ver os conectores",
+};
+const t = { en, pt }[lang];
+const link = (item: (typeof BOM.artifacts)[number]) => item.central;
+const props = ["app.runtime", "mule.product", "mule.coverage", "mule.coverage.minimum", "mule.maven.plugin.version", "maven.compiler.release"];
+const propRows = props.map((name) => {
+  if (set[name] === undefined) throw new Error(`The parent has no ${name}`);
+  if (!t.parWhat[name]) throw new Error(`No text for ${name}`);
+  return [name, set[name]!, t.parWhat[name]!];
+});
+const parts = (items: Managed[]) => kind(items) as string[][];
+---
+
+<Page lang={lang} path="/tools/bom/" title={`tenavu: ${t.name}`} description={t.description}>
+  <section class="dhome">
+    <div class="w simple">
+      <p class="kick"><a href={url(lang, "/tools/")}>{lang === "pt" ? "Ferramentas" : "Tools"}</a> / BOM</p>
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <p class="fine" set:html={t.fine} />
+    </div>
+  </section>
+
+  <section class="w sec" id="which">
+    <div class="top">
+      <div>
+        <h2>{t.which}</h2>
+        <p>{t.whichLead}</p>
+      </div>
+    </div>
+    <Grid head={t.head} rows={t.rows} mono />
+    <p class="src">{t.chain}</p>
+    <p class="links">
+      {BOM.artifacts.map((item) => <a href={link(item)}>{item.name}: {t.central}</a>)}
+    </p>
+  </section>
+
+  <section class="band paper" id="bom">
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{t.bomTitle}</h2>
+          <p>{t.bomLead}</p>
+        </div>
+      </div>
+      <h3 class="h3">{t.bomHas}</h3>
+      <Grid head={t.bomHead} rows={tenavuBom.map((one) => [one.artifact, one.version, one.property ?? ""])} mono />
+      <h3 class="h3">{t.bomDoes}</h3>
+      <p>{t.bomDoesText}</p>
+      <h3 class="h3">{t.bomUse}</h3>
+      <p>{t.bomUseText}</p>
+      <div class="pair">
+        <Fragment set:html={shown(lang, t.importHow, IMPORT(bom.name), { copy: true, lit: [bom.name] })} />
+        <span class="join" aria-hidden="true"></span>
+        <Fragment set:html={shown(lang, t.noVersion, DEPENDENCY, { copy: true })} />
+      </div>
+      <p class="src" set:html={t.classifier} />
+      <p class="src">{t.bomChange}</p>
+      <p class="links"><a href={`${GITHUB}tenavu-bom/pom.xml`}>{t.source}</a><a href={link(bom)}>{t.central}</a></p>
+    </div>
+  </section>
+
+  <section class="w sec" id="platform">
+    <div class="top">
+      <div>
+        <h2>{t.platTitle}</h2>
+        <p>{t.platLead}</p>
+      </div>
+    </div>
+    <h3 class="h3">{t.platHas}</h3>
+    <Grid head={t.platHead} rows={t.platRows.map((row, i) => [labels[i]!, row[1]!, row[2]!])} mono />
+    <p class="src">{t.platNote}</p>
+    {
+      [
+        [labels[0], open],
+        [labels[1], maybeEe],
+        [labels[2], modules],
+        [labels[3], munit],
+      ].map(([name, items]) => (
+        <details>
+          <summary>{`${t.all}: ${name} (${(items as unknown[]).length})`}</summary>
+          <Grid head={t.allHead} rows={parts(items as Managed[])} mono />
+        </details>
+      ))
+    }
+    <h3 class="h3">{t.platRepos}</h3>
+    <p>{t.platReposText}</p>
+    <h3 class="h3">{t.platUse}</h3>
+    <p>{t.platUseText}</p>
+    <div class="pair">
+      <Fragment set:html={shown(lang, t.importHow, IMPORT(platform.name), { copy: true, lit: [platform.name] })} />
+      <span class="join" aria-hidden="true"></span>
+      <Fragment set:html={shown(lang, "pom.xml", REPOSITORIES, { copy: true })} />
+    </div>
+    <p class="links"><a href={`${GITHUB}tenavu-platform-bom/pom.xml`}>{t.source}</a><a href={link(platform)}>{t.central}</a></p>
+  </section>
+
+  <section class="band paper" id="parent">
+    <div class="w sec">
+      <div class="top">
+        <div>
+          <h2>{t.parTitle}</h2>
+          <p>{t.parLead}</p>
+        </div>
+      </div>
+      <h3 class="h3">{t.parProps}</h3>
+      <Grid head={t.parPropsHead} rows={propRows} mono />
+      <h3 class="h3">{t.parPlugins}</h3>
+      <Grid head={t.parPluginsHead} rows={tools.map((one) => [one.artifact, one.version])} mono />
+      <h3 class="h3">{t.parWhen}</h3>
+      <p set:html={t.parWhenText} />
+      <h3 class="h3">{t.parNot}</h3>
+      <ul>{t.parNotList.map((line) => <li>{line}</li>)}</ul>
+      <p class="src" set:html={t.parInherit} />
+      <h3 class="h3">{t.parUse}</h3>
+      <p>{t.parUseText}</p>
+      <Fragment set:html={shown(lang, "pom.xml", MINIMAL, { copy: true, lit: [parent.name] })} />
+      <p class="src">{t.parRepo}</p>
+      <p>{t.parChange}</p>
+      <p>{t.companyLead}</p>
+      <div class="pair">
+        <Fragment set:html={shown(lang, t.company, COMPANY, { copy: true })} />
+        <span class="join" aria-hidden="true"></span>
+        <Fragment set:html={shown(lang, t.companyRepo, COMPANY_REPO, { copy: true })} />
+      </div>
+      <p class="src">{t.companyText}</p>
+      <p class="links"><a href={`${GITHUB}tenavu-app-parent/pom.xml`}>{t.source}</a><a href={link(parent)}>{t.central}</a></p>
+    </div>
+  </section>
+
+  <section class="w sec" id="change">
+    <div class="top"><h2>{t.changeTitle}</h2></div>
+    <div class="trio">
+      {
+        t.changeRows.map(([when, how, code]) => (
+          <div>
+            <h3>{when}</h3>
+            <p>{how}</p>
+            <Fragment set:html={inFile(lang, "pom.xml", code!)} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="w sec">
+      <div class="top"><h2>{t.tested}</h2></div>
+      <ul>{t.testedList.map((line) => <li>{line}</li>)}</ul>
+      <p class="src">{t.notTested}</p>
+      <div class="go">
+        <a class="btn on" href={BOM.repo}>GitHub</a>
+        <a class="btn" href={url(lang, "/connectors/")}>{t.connectors}</a>
+      </div>
+    </div>
+  </section>
+  <Copy lang={lang} />
+</Page>

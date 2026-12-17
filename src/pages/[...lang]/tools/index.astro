@@ -2,6 +2,7 @@
 import { shown } from "../../../docs/code";
 import { miniSafe, toolsBoard } from "../../../drawings/board";
 import { LANGS, type Lang, url } from "../../../i18n";
+import { BOM } from "../../../items/bom";
 import Page from "../../../layouts/Page.astro";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang: lang === "en" ? undefined : lang }, props: { lang } }));
@@ -13,23 +14,27 @@ const PAGE = "/tools/secure-properties/";
 
 const en = {
   title: "Tools",
-  lead: "Small programs that run on your computer.",
+  lead: "Small programs and files for your computer and your build.",
   description: "The tools of tenavu: small programs that run on your computer.",
   what: "Encrypts the value of a Mule property, with MuleSoft's tool. The key and the value never leave your machine.",
   typed: "You type",
   ready: "Ready to paste",
   meet: "Meet it",
   use: "Use it now",
+  bomName: "BOMs and parent",
+  bomWhat: "Three files on Maven Central give your Mule application the versions of the tenavu and MuleSoft connectors, so each dependency has no version.",
 };
 const pt: typeof en = {
   title: "Ferramentas",
-  lead: "Programas pequenos que rodam no seu computador.",
+  lead: "Programas e arquivos pequenos para o seu computador e o seu build.",
   description: "As ferramentas do tenavu: programas pequenos que rodam no seu computador.",
   what: "Criptografa o valor de uma propriedade do Mule, com a ferramenta da MuleSoft. A chave e o valor não saem da sua máquina.",
   typed: "Você digita",
   ready: "Pronto para colar",
   meet: "Conhecer",
   use: "Usar agora",
+  bomName: "BOMs e parent",
+  bomWhat: "Três arquivos no Maven Central dão à sua aplicação Mule as versões dos conectores do tenavu e da MuleSoft, e cada dependência fica sem versão.",
 };
 const t = { en, pt }[lang];
 ---
@@ -61,6 +66,16 @@ const t = { en, pt }[lang];
             <a href={url(lang, PAGE)}>{t.meet}</a>
             <a href={`${url(lang, PAGE)}#use`}>{t.use}</a>
             <a href="https://github.com/tenavu/tenavu-tools">GitHub</a>
+          </p>
+        </div>
+      </article>
+      <article class="card wide">
+        <div>
+          <h2 class="h3"><a href={url(lang, BOM.page)}>{t.bomName}</a></h2>
+          <p>{t.bomWhat}</p>
+          <p class="links">
+            <a href={url(lang, BOM.page)}>{t.meet}</a>
+            <a href={BOM.repo}>GitHub</a>
           </p>
         </div>
       </article>
